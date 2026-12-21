@@ -2,7 +2,7 @@
 *{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.45}button,input,select,textarea,a{-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--primary);outline-offset:2px}button{border:0;background:none}svg{flex:none;vertical-align:middle}h1,h2,h3,p{margin:0}button strong{font-weight:650}.logo{width:34px;height:34px;border-radius:9px;object-fit:contain;flex:none}.icon-btn{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border-radius:8px;color:var(--muted);flex:none}.icon-btn:hover,.ghost:hover{background:var(--soft);color:var(--primary)}.primary,.secondary,.ghost{min-height:36px;border-radius:8px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;font-weight:600}.primary{background:var(--primary);color:var(--surface)}.primary:hover{background:var(--primary)}.secondary{background:var(--surface);border:1px solid var(--line)}.secondary:hover{border-color:var(--focus-line);color:var(--primary)}.ghost{color:var(--muted)}.tag{display:inline-flex;align-items:center;gap:5px;border-radius:5px;background:var(--base-soft);color:var(--muted);padding:4px 8px;font-size:11px;white-space:nowrap}.tag.good{color:color-mix(in srgb, var(--ink) 70%, #08785d);background:color-mix(in srgb, var(--surface) 85%, #e4f7f1)}.tag.blue{color:var(--primary);background:var(--base-soft)}.tag.warn{color:color-mix(in srgb, var(--ink) 70%, #9c4d19);background:color-mix(in srgb, var(--surface) 85%, #fff1e3)}.tag.bad{color:#b13c4b;background:color-mix(in srgb, var(--surface) 85%, #feebef)}.dot{width:7px;height:7px;background:currentColor;border-radius:50%;display:inline-block}.field{display:grid;gap:7px;margin:14px 0;color:var(--muted);font-size:13px}.field input,.field select,.field textarea,.filter-input{border:1px solid var(--line);border-radius:8px;min-height:37px;padding:8px 10px;background:var(--surface);color:var(--ink);width:100%}.actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:17px}dialog{border:1px solid var(--line);border-radius:16px;padding:20px;width:min(540px,calc(100% - 28px));max-height:84dvh;color:var(--ink);box-shadow:0 24px 100px #0c244944}dialog::backdrop{background:var(--dialog-scrim)}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.dialog-head h2{font-size:18px}.dialog-note{font-size:13px;color:var(--muted);line-height:1.65}.dialog-result{white-space:pre-wrap;line-height:1.7;background:var(--base-soft);padding:14px;border-radius:9px;margin-top:12px;overflow-wrap:anywhere}:is(#toast,.attachment-lightbox-toast){position:fixed;bottom:24px;left:50%;transform:translate(-50%,10px);background:var(--ink);color:var(--surface);border-radius:9px;padding:11px 18px;opacity:0;transition:.18s;pointer-events:none;z-index:100;max-width:calc(100% - 24px);text-align:center}:is(#toast,.attachment-lightbox-toast).visible{opacity:1;transform:translate(-50%,0)}[hidden]{display:none!important}.muted{color:var(--muted)}.empty{padding:28px 15px;text-align:center;color:var(--muted);line-height:1.6}.nowrap{white-space:nowrap}
 
 html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;display:grid;grid-template-columns:80px clamp(236px,25vw,380px) minmax(0,1fr);position:relative;background:var(--surface)}.host-rail{background:linear-gradient(168deg,var(--ink),var(--ink) 80%);color:var(--quiet);display:flex;flex-direction:column;align-items:center;z-index:3}.window-dots{display:flex;gap:5px;margin:13px 0 26px}.window-dots i{width:12px;height:12px;border-radius:50%;background:#ff665f}.window-dots i:nth-child(2){background:#ffc44a}.window-dots i:nth-child(3){background:color-mix(in srgb, var(--ink) 70%, #11b93e)}.host-avatar{width:48px;height:48px;border-radius:15px;margin-bottom:29px;object-fit:cover}.host-rail nav{display:grid;gap:10px;width:100%;padding:0 8px}.host-tool,.host-hq{display:grid;justify-items:center;align-content:center;gap:6px;color:inherit;min-height:61px;white-space:nowrap;border-radius:11px;font-size:12px;padding:5px 0}.host-tool:hover,.host-tool.on{background:var(--ink);color:var(--base-soft)}.host-hq{color:var(--base-soft);background:linear-gradient(145deg,var(--muted),var(--muted));outline:1px solid #769ada79;outline-offset:-1px;font-weight:600}.host-hq:hover{background:var(--primary)}.entry-logo{width:29px;height:29px;border-radius:8px;display:block}.rail-footer{margin:auto 0 17px;display:grid;justify-items:center;gap:7px;font-size:11px}.host-list{overflow:hidden;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column}.host-list>div:first-child{display:flex;align-items:center;gap:9px;padding:21px 17px 18px;background:var(--surface)}.host-search{display:flex;gap:8px;align-items:center;border:1px solid var(--focus-line);border-radius:11px;padding:0 10px;height:38px;color:var(--muted);background:var(--surface);min-width:0;flex:1}.host-search input{min-width:0;width:100%;border:0;outline:none;background:transparent}.host-list>div:first-child>button{border:1px solid var(--focus-line);height:38px;width:38px}.host-list #contacts{overflow:auto;flex:1}.contact{width:100%;display:flex;gap:13px;text-align:left;align-items:center;padding:14px 16px;background:var(--surface);min-height:72px}.contact:nth-child(2n){background:var(--base-soft)}.contact:hover{background:var(--base-soft)}.contact.picked{background:var(--line)}.contact-avatar{width:44px;height:44px;border-radius:13px;object-fit:cover;flex:none}.contact-info{overflow:hidden;display:grid;gap:5px;flex:1;line-height:1.35}.contact-info strong,.contact-info>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.contact-info strong{font-size:15px;font-weight:600}.contact-info>span,.contact time{color:var(--muted);font-size:12px}.contact time{align-self:flex-start;margin-top:3px;white-space:nowrap}.host-main{display:flex;min-width:0;overflow:hidden}.host-chat{display:flex;flex-direction:column;min-width:0;flex:1;height:100%;background:var(--surface)}.host-chat header{height:76px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid var(--line)}.host-chat header strong{font-size:18px}.host-pin{margin:9px 10px;display:flex;align-items:center;gap:9px;padding:12px 10px;background:var(--line);border-radius:8px;text-align:left}.host-pin small{margin-left:auto;color:var(--muted)}.pin-list{margin:0 10px;padding:16px;background:var(--base-soft);border:1px solid var(--line);border-radius:8px}.host-thread{overflow:auto;flex:1;padding:18px 21px}.host-time{text-align:center;color:var(--quiet);font-size:11px;margin-bottom:22px}.host-line{display:flex;align-items:flex-start;gap:10px;margin:0 0 19px}.host-line small{color:var(--muted)}.host-line p,.host-own{background:var(--base-soft);border-radius:9px;line-height:1.55;padding:9px 13px;margin-top:4px;color:var(--ink)}.host-own{white-space:pre-wrap;background:var(--base-soft);margin:0 0 12px auto;max-width:85%;width:max-content;overflow-wrap:anywhere}.host-compose{min-height:133px;border-top:1px solid var(--line);display:flex;align-items:flex-end;gap:10px;position:relative;padding:10px 18px 15px}.host-compose>div{display:flex;gap:14px;position:absolute;top:13px;color:var(--muted)}.host-compose input{flex:1;border:0;outline:0;min-width:0;padding:11px 0}.host-members{width:clamp(150px,20vw,290px);flex:none;border-left:1px solid var(--line);padding:17px 16px;overflow:auto}.host-members h3{font-size:14px;color:var(--muted);font-weight:500;margin:4px 0 12px}.host-members p{margin-bottom:19px;line-height:1.6;padding-bottom:14px;border-bottom:1px solid var(--line)}.host-members>div{display:flex;align-items:center;gap:8px;margin:11px 0;font-size:13px}.host-members svg{color:var(--primary)}.host-members .org-label{color:#d67423;font-weight:600;margin-top:17px}
-.work-scrim{position:absolute;inset:0 0 0 80px;z-index:5;background:#1a36522d;display:flex;justify-content:flex-end;padding:16px 17px 16px 38px}.work-window{width:min(1170px,100%);height:100%;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 18px 80px #142d5b4a}.work-scrim.maximized{padding:0}.maximized .work-window{width:100%;border-radius:0}.work-head{display:flex;align-items:center;gap:9px;height:62px;flex:none;padding:0 15px;border-bottom:1px solid var(--line);background:var(--surface)}.work-brand{display:grid;gap:2px}.work-brand strong{font-size:17px;letter-spacing:-.25px}.work-brand span{font-size:11px;color:var(--muted)}.work-body{display:flex;min-height:0;flex:1}.work-side{width:190px;flex:none;display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--line);padding:14px 11px 10px}.sidebar-nav{display:grid;gap:6px}.nav-item{display:flex;align-items:center;gap:9px;min-height:38px;text-align:left;padding:0 9px;color:var(--muted);border-radius:8px;width:100%;white-space:nowrap}.nav-item:hover,.nav-item.selected{background:var(--base-soft);color:var(--primary)}.nav-item.selected{font-weight:650}.nav-history{margin-top:25px;flex:1;min-height:48px;overflow:auto}.nav-label{color:var(--muted);font-size:11px;margin:0 8px 7px}.history-item{font-size:12px}.history-item span{text-overflow:ellipsis;overflow:hidden}.side-account{display:flex;align-items:center;gap:7px;border-top:1px solid var(--line);padding:11px 0 0;margin-top:auto}.side-account strong,.side-account small{display:block;font-size:11px;white-space:nowrap}.side-account small{margin-top:3px;color:var(--muted);font-size:10px}.side-account button{margin-left:auto;width:28px}.account-avatar{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--base-soft);color:var(--primary);flex:none}.work-main{min-width:0;flex:1;overflow:auto;background:linear-gradient(180deg,var(--surface) 0,var(--surface) 280px)}.home-content,.inner-page{width:min(760px,100%);margin:0 auto;padding:30px clamp(18px,4vw,52px) 22px}.hero{min-height:157px;border:1px solid var(--line);background:radial-gradient(ellipse at 92% 1%,var(--line) 0,transparent 57%),radial-gradient(ellipse at 2% 100%,var(--base-soft) 0,transparent 64%),linear-gradient(115deg,var(--base-soft),var(--base-soft));border-radius:17px;display:flex;align-items:center;position:relative;overflow:hidden}.hero:after,.hero:before{content:"";height:230px;width:330px;border:1px solid #fff9;border-radius:50%;position:absolute;right:-104px;top:-115px;transform:rotate(-30deg);pointer-events:none}.hero:before{right:-58px;top:-106px;box-shadow:0 0 0 28px #ffffff30}.hero-inner{display:flex;align-items:center;gap:18px;padding:20px 23px;position:relative;z-index:1}.hero-logo{width:63px;height:63px;border-radius:18px;box-shadow:0 8px 25px #4a76bc23;flex:none}.hero-kicker{color:var(--muted);letter-spacing:.045em;font-size:11px;font-weight:650;margin-bottom:6px}.hero h1{font-size:clamp(26px,3vw,40px);letter-spacing:-.055em;line-height:1.2;color:var(--ink)}.hero p{font-size:13px;margin-top:8px;color:var(--muted);line-height:1.55}.composer{margin:17px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:11px;box-shadow:0 9px 22px #2f5b9e0a}.composer:focus-within{border-color:var(--quiet)}.composer textarea{resize:vertical;width:100%;min-height:66px;max-height:205px;border:0;outline:none;padding:7px 8px;color:var(--ink);line-height:1.6;display:block}.composer textarea:focus-visible{outline:none}.composer-bar{display:flex;align-items:center;gap:4px}.space-btn{display:flex;align-items:center;gap:7px;border-radius:7px;color:var(--muted);background:var(--base-soft);padding:7px 8px;font-size:12px}.space-btn:hover{background:var(--soft)}.send-btn{height:37px;width:37px;display:grid;place-items:center;border-radius:10px;background:var(--primary);color:var(--surface)}.send-btn:hover{background:var(--primary)}.composer-files{display:flex;flex-wrap:wrap;gap:5px}.file-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;background:var(--base-soft);color:var(--muted);border-radius:6px;padding:4px 5px 4px 7px;font-size:11px}.file-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-chip button{padding:0;display:grid;place-items:center}.starter{margin-top:15px}.section-line{display:flex;align-items:center;justify-content:space-between;margin:0 0 7px}.section-line h2{font-size:15px}.section-line .ghost{font-size:12px;padding:0 3px;flex-direction:row-reverse}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sample-card{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;text-align:left;padding:10px;background:var(--surface);min-width:0;min-height:65px}.sample-card:hover{border-color:var(--focus-line);background:var(--surface)}.sample-card>span:nth-child(2){min-width:0}.sample-card strong,.sample-card small,.item-list small{display:block}.sample-card strong{font-size:13px}.sample-card small{font-size:11px;color:var(--muted);margin-top:4px}.sample-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:9px;flex:none}.sample-icon.blue{background:var(--base-soft);color:var(--primary)}.sample-icon.purple{background:color-mix(in srgb, var(--surface) 85%, #f0ecff);color:#7253d7}.sample-icon.green{background:color-mix(in srgb, var(--surface) 85%, #e5f6f2);color:color-mix(in srgb, var(--ink) 70%, #118467)}.sample-icon.orange{background:color-mix(in srgb, var(--surface) 85%, #fff2e4);color:color-mix(in srgb, var(--ink) 70%, #aa5c21)}.card-arrow{margin-left:auto;color:var(--muted)}.home-note{font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;margin:17px 0 0;text-align:center;line-height:1.5}.inner-page h1{font-size:24px}.inner-page>p{color:var(--muted);margin:8px 0 19px}.item-list{border:1px solid var(--line);border-radius:11px;background:var(--surface);overflow:hidden}.item-list>button{display:flex;width:100%;align-items:center;gap:12px;padding:14px;text-align:left;border-bottom:1px solid var(--line)}.item-list>button:last-child{border-bottom:0}.item-list>button:hover{background:var(--base-soft)}.item-list>button>span:nth-child(2){flex:1}.item-list small{color:var(--muted);font-size:11px;margin-top:5px}.work-detail{flex:none;width:218px;background:var(--surface);border-left:1px solid var(--line);padding:18px 14px;overflow:auto;font-size:12px}.work-detail h3,.app-task-detail h3{font-size:14px}.detail-label{font-size:11px;color:var(--muted);margin:18px 0 8px}.source-row{display:flex;align-items:center;gap:6px;padding:8px 5px;background:var(--base-soft);border-radius:7px;width:100%;text-align:left;margin-bottom:6px;font-size:11px}.source-row span{flex:1;overflow:hidden;text-overflow:ellipsis}.source-row:hover{color:var(--primary)}.env-label{display:flex;align-items:center;gap:6px;color:color-mix(in srgb, var(--ink) 70%, #16735f)}.detail-note{font-size:11px;color:var(--muted);margin:9px 0;line-height:1.6}.task-page{height:100%;display:flex;flex-direction:column}.task-top{border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--surface)}.task-top h2{font-size:15px;line-height:1.4;overflow-wrap:anywhere}.task-top small{color:var(--muted);font-size:11px}.task-stream{flex:1;overflow:auto;padding:18px clamp(12px,3vw,30px);line-height:1.65}.user-request{margin:0 0 17px auto;padding:8px 12px;background:var(--base-soft);border-radius:10px;max-width:92%;width:max-content;white-space:pre-wrap;overflow-wrap:anywhere}.assistant-heading{margin-bottom:8px}.step-box,.result-card{padding:11px;border:1px solid var(--line);background:var(--surface);border-radius:10px;margin:0 0 11px}.step{display:flex;align-items:center;gap:8px;color:var(--muted);margin-top:3px;font-size:12px}.step svg{color:var(--primary)}.task-hint{color:var(--muted);font-size:12px;margin:7px 0}.step-box .secondary+.secondary{margin-left:6px}.result-heading{display:flex;align-items:center;gap:9px}.result-heading>div{flex:1;min-width:0;overflow-wrap:anywhere}.result-heading small{display:block;color:var(--muted);font-size:11px}.result-body{font-size:13px;margin:10px 0;background:var(--base-soft);border-radius:8px;padding:8px 11px;max-height:205px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.result-actions{display:flex;gap:6px;flex-wrap:wrap}.result-actions .secondary{font-size:12px;padding:0 8px;min-height:33px}.task-foot{padding:9px 13px;display:flex;justify-content:flex-end;background:var(--surface);border-top:1px solid var(--line)}
+.work-scrim{position:absolute;inset:0 0 0 80px;z-index:5;background:#1a36522d;display:flex;justify-content:flex-end;padding:16px 17px 16px 38px}.work-window{width:min(1170px,100%);height:100%;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 18px 80px #142d5b4a}.work-scrim.maximized{padding:0}.maximized .work-window{width:100%;border-radius:0}.work-head{display:flex;align-items:center;gap:9px;height:62px;flex:none;padding:0 15px;border-bottom:1px solid var(--line);background:var(--surface)}.work-brand{display:grid;gap:2px}.work-brand strong{font-size:17px;letter-spacing:-.25px}.work-brand span{font-size:11px;color:var(--muted)}.work-body{display:flex;min-height:0;flex:1}.work-side{width:190px;flex:none;display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--line);padding:14px 11px 10px}.sidebar-nav{display:grid;gap:6px}.nav-item{display:flex;align-items:center;gap:9px;min-height:38px;text-align:left;padding:0 9px;color:var(--muted);border-radius:8px;width:100%;white-space:nowrap}.nav-item:hover,.nav-item.selected{background:var(--base-soft);color:var(--primary)}.nav-item.selected{font-weight:650}.nav-history{margin-top:25px;flex:1;min-height:48px;overflow:auto}.nav-label{color:var(--muted);font-size:11px;margin:0 8px 7px}.history-item{font-size:12px}.history-item span{text-overflow:ellipsis;overflow:hidden}.side-account{display:flex;align-items:center;gap:7px;border-top:1px solid var(--line);padding:11px 0 0;margin-top:auto}.side-account strong,.side-account small{display:block;font-size:11px;white-space:nowrap}.side-account small{margin-top:3px;color:var(--muted);font-size:10px}.side-account button{margin-left:auto;width:28px}.account-avatar{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--base-soft);color:var(--primary);flex:none}.work-main{min-width:0;flex:1;overflow:auto;background:linear-gradient(180deg,var(--surface) 0,var(--surface) 280px)}.home-content,.inner-page{width:min(760px,100%);margin:0 auto;padding:30px clamp(18px,4vw,52px) 22px}.hero{min-height:157px;border:1px solid var(--line);background:radial-gradient(ellipse at 92% 1%,var(--line) 0,transparent 57%),radial-gradient(ellipse at 2% 100%,var(--base-soft) 0,transparent 64%),linear-gradient(115deg,var(--base-soft),var(--base-soft));border-radius:17px;display:flex;align-items:center;position:relative;overflow:hidden}.hero:after,.hero:before{content:"";height:230px;width:330px;border:1px solid #fff9;border-radius:50%;position:absolute;right:-104px;top:-115px;transform:rotate(-30deg);pointer-events:none}.hero:before{right:-58px;top:-106px;box-shadow:0 0 0 28px #ffffff30}.hero-inner{display:flex;align-items:center;gap:18px;padding:20px 23px;position:relative;z-index:1}.hero-logo{width:63px;height:63px;border-radius:18px;box-shadow:0 8px 25px #4a76bc23;flex:none}.hero-kicker{color:var(--muted);letter-spacing:.045em;font-size:11px;font-weight:650;margin-bottom:6px}.hero h1{font-size:clamp(26px,3vw,40px);letter-spacing:-.055em;line-height:1.2;color:var(--ink)}.hero p{font-size:13px;margin-top:8px;color:var(--muted);line-height:1.55}.composer{margin:17px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:11px;box-shadow:0 9px 22px #2f5b9e0a}.composer:focus-within{border-color:var(--quiet)}.composer textarea{resize:vertical;width:100%;min-height:66px;max-height:205px;border:0;outline:none;padding:7px 8px;color:var(--ink);line-height:1.6;display:block}.composer textarea:focus-visible{outline:none}.composer-bar{display:flex;align-items:center;gap:4px}.space-btn{display:flex;align-items:center;gap:7px;border-radius:7px;color:var(--muted);background:var(--base-soft);padding:7px 8px;font-size:12px}.space-btn:hover{background:var(--soft)}.send-btn{height:37px;width:37px;display:grid;place-items:center;border-radius:10px;background:var(--primary);color:var(--surface)}.send-btn:hover{background:var(--primary)}.composer-files{display:flex;flex-wrap:wrap;gap:5px}.file-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;background:var(--base-soft);color:var(--muted);border-radius:6px;padding:4px 5px 4px 7px;font-size:11px}.file-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-chip button{padding:0;display:grid;place-items:center}.starter{margin-top:15px}.section-line{display:flex;align-items:center;justify-content:space-between;margin:0 0 7px}.section-line h2{font-size:15px}.section-line .ghost{font-size:12px;padding:0 3px;flex-direction:row-reverse}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sample-card{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;text-align:left;padding:10px;background:var(--surface);min-width:0;min-height:65px}.sample-card:hover{border-color:var(--focus-line);background:var(--surface)}.sample-card>span:nth-child(2){min-width:0}.sample-card strong,.sample-card small,.item-list small{display:block}.sample-card strong{font-size:13px}.sample-card small{font-size:11px;color:var(--muted);margin-top:4px}.sample-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:9px;flex:none}.sample-icon.blue{background:var(--base-soft);color:var(--primary)}.sample-icon.purple{background:color-mix(in srgb, var(--surface) 85%, #f0ecff);color:#7253d7}.sample-icon.green{background:color-mix(in srgb, var(--surface) 85%, #e5f6f2);color:color-mix(in srgb, var(--ink) 70%, #118467)}.sample-icon.orange{background:color-mix(in srgb, var(--surface) 85%, #fff2e4);color:color-mix(in srgb, var(--ink) 70%, #aa5c21)}.card-arrow{margin-left:auto;color:var(--muted)}.home-note{font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;margin:17px 0 0;text-align:center;line-height:1.5}.inner-page h1{font-size:24px}.inner-page>p{color:var(--muted);margin:8px 0 19px}.item-list{border:1px solid var(--line);border-radius:11px;background:var(--surface);overflow:hidden}.item-list>button{display:flex;width:100%;align-items:center;gap:12px;padding:14px;text-align:left;border-bottom:1px solid var(--line)}.item-list>button:last-child{border-bottom:0}.item-list>button:hover{background:var(--base-soft)}.item-list>button>span:nth-child(2){flex:1}.item-list small{color:var(--muted);font-size:11px;margin-top:5px}.work-detail{flex:none;width:218px;background:var(--surface);border-left:1px solid var(--line);padding:18px 14px;overflow:auto;font-size:12px}.work-detail h3,.app-task-detail h3{font-size:14px}.detail-label{font-size:11px;color:var(--muted);margin:18px 0 8px}.source-row{display:flex;align-items:center;gap:6px;padding:8px 5px;background:var(--base-soft);border-radius:7px;width:100%;text-align:left;margin-bottom:6px;font-size:11px}.source-row span{flex:1;overflow:hidden;text-overflow:ellipsis}.source-row:hover{color:var(--primary)}.env-label{display:flex;align-items:center;gap:6px;color:color-mix(in srgb, var(--ink) 70%, #16735f)}.detail-note{font-size:11px;color:var(--muted);margin:9px 0;line-height:1.6}.task-page{height:100%;display:flex;flex-direction:column}.task-top{border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--surface)}.task-top h2,.cron-history-panel .v12-tabbar h2{font-size:15px;line-height:1.4;overflow-wrap:anywhere}.task-top small{color:var(--muted);font-size:11px}.task-stream{flex:1;overflow:auto;padding:18px clamp(12px,3vw,30px);line-height:1.65}.user-request{margin:0 0 17px auto;padding:8px 12px;background:var(--base-soft);border-radius:10px;max-width:92%;width:max-content;white-space:pre-wrap;overflow-wrap:anywhere}.assistant-heading{margin-bottom:8px}.step-box,.result-card{padding:11px;border:1px solid var(--line);background:var(--surface);border-radius:10px;margin:0 0 11px}.step{display:flex;align-items:center;gap:8px;color:var(--muted);margin-top:3px;font-size:12px}.step svg{color:var(--primary)}.task-hint{color:var(--muted);font-size:12px;margin:7px 0}.step-box .secondary+.secondary{margin-left:6px}.result-heading{display:flex;align-items:center;gap:9px}.result-heading>div{flex:1;min-width:0;overflow-wrap:anywhere}.result-heading small{display:block;color:var(--muted);font-size:11px}.result-body{font-size:13px;margin:10px 0;background:var(--base-soft);border-radius:8px;padding:8px 11px;max-height:205px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.result-actions{display:flex;gap:6px;flex-wrap:wrap}.result-actions .secondary{font-size:12px;padding:0 8px;min-height:33px}.task-foot{padding:9px 13px;display:flex;justify-content:flex-end;background:var(--surface);border-top:1px solid var(--line)}
 .phone-stage{height:100%;display:grid;place-items:center;background:radial-gradient(ellipse at 45% 18%,var(--surface),var(--base-soft) 58%,var(--line));padding:15px}.phone{height:min(855px,100%);width:min(420px,100%);min-height:0;background:linear-gradient(155deg,var(--line),var(--focus-line) 35%,var(--base-soft) 67%);border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 60px #14396638;position:relative;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}.ios-status{display:flex;justify-content:space-between;align-items:center;padding:12px 27px 0;height:41px;flex:none;font-size:14px}.mobile-host-head{height:62px;padding:0 17px;display:flex;align-items:center;gap:7px;flex:none}.mobile-host-head strong{font-size:23px}.mobile-host-head button{color:var(--ink)}.mobile-host-head svg{width:23px;height:23px}.phone>.host-search{margin:0 13px 7px;flex:none}.mobile-contacts{background:var(--surface);flex:1;min-height:0;overflow:auto;border-radius:15px 15px 0 0}.app .contact{height:68px;min-height:68px;background:var(--surface);padding:10px 12px;gap:11px}.app .contact:nth-child(-n+5){background:var(--base-soft)}.app .contact-avatar{width:45px;height:45px;border-radius:13px}.app .contact-info strong{font-weight:550;font-size:15px}.app .contact-info>span{font-size:12px}.app .contact time{color:var(--muted)}.mobile-nav{height:60px;display:flex;justify-content:space-around;border-top:1px solid var(--line);background:var(--surface);flex:none}.mobile-nav .host-tool{min-height:54px;width:57px;color:var(--primary);background:none;font-size:11px;gap:3px}.mobile-nav .host-tool.on{color:var(--primary);font-weight:650}.home-indicator{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);height:4px;border-radius:4px;background:var(--ink);width:104px;z-index:10;pointer-events:none}.phone:after{content:'';height:15px;background:var(--surface);flex:none}.mobile-entry{position:absolute;bottom:84px;left:12px;z-index:2}.mobile-entry .host-hq{background:var(--surface);color:var(--primary);border:1px solid var(--line);box-shadow:0 3px 13px #18355529;outline:0;display:flex;align-items:center;gap:6px;min-height:40px;padding:5px 10px 5px 6px;border-radius:22px}.mobile-entry .entry-logo{width:28px;height:28px}.mobile-chat{position:absolute;inset:41px 0 0;background:var(--surface);z-index:3}.app .host-chat header{height:55px;padding:0 8px}.app .host-chat header strong{font-size:15px}.app .host-compose{min-height:90px;padding-bottom:17px}.app .work-scrim{inset:41px 0 0;background:none;padding:0;display:block}.app .work-window{width:100%;height:100%;border-radius:18px 18px 0 0;border:0;box-shadow:0 -4px 20px #0d294824;padding-bottom:14px}.app .work-head{height:54px;padding:0 9px;gap:4px}.app .work-head .icon-btn{margin-right:2px}.app .work-brand strong{font-size:15px}.app .work-brand span{font-size:10px}.app .home-content,.app .inner-page{padding:15px 14px 15px}.app .hero{min-height:117px}.app .hero-inner{gap:11px;padding:13px}.app .hero-logo{width:44px;height:44px;border-radius:12px}.app .hero h1{font-size:24px}.app .hero p{font-size:11px;margin-top:6px}.app .hero-kicker{font-size:10px}.app .composer{margin-top:11px;padding:7px}.app .composer textarea{min-height:60px;padding:6px 6px;font-size:13px}.app .starter{margin-top:10px}.app .sample-card{min-height:58px;padding:7px;gap:6px}.app .sample-icon{width:29px;height:29px}.app .sample-icon svg{height:17px;width:17px}.app .sample-card strong{font-size:12px}.app .sample-card small{font-size:10px}.app .card-arrow{display:none}.app .home-note{font-size:10px;margin-top:11px}.app-menu{display:flex;flex-direction:column;height:100%;padding:13px 16px}.app-task-detail{border-top:1px solid var(--line);margin-top:12px;padding:10px 1px;font-size:12px}.app .task-stream{padding:11px}.app .task-foot{padding:6px 10px}
 @media(max-width:1000px){.pc .work-detail{width:171px}.pc .work-side{width:157px}.pc .host-members{display:none}}
 @media(max-width:715px){.pc-host{grid-template-columns:62px minmax(146px,32vw) minmax(0,1fr)}.work-scrim{left:62px;padding:5px}.pc .work-side{width:44px;padding:8px 3px;overflow:hidden}.pc .work-side .nav-item{font-size:0;gap:0;justify-content:center}.pc .work-side .nav-history,.pc .work-side .side-account{display:none}.pc .work-detail{display:none}.pc .home-content,.pc .inner-page{padding:14px 11px}.pc .hero-inner{padding:10px;gap:8px}.pc .hero-logo{width:35px;height:35px}.pc .card-arrow{display:none}.pc .cards{grid-template-columns:1fr}.pc .host-list>div:first-child{padding:8px}.pc .contact{padding:7px;gap:6px}.pc .contact-avatar{width:33px;height:33px}.pc .contact time{display:none}.pc .host-chat header strong{font-size:14px}}
@@ -328,6 +328,14 @@ html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;
 .cron-card-actions > .cron-menu[open]{opacity:1;pointer-events:auto}
 @media (hover:none){.cron-card-actions > .cron-menu{opacity:1;pointer-events:auto}}
 .cron-card-actions .cron-icon{width:22px;min-height:22px}
+.cron-card .cron-card-actions{gap:8px}
+.cron-card .cron-card-actions .cron-icon{width:24px;min-height:24px}
+.cron-card .cron-card-actions > button.cron-icon{opacity:0;pointer-events:none}
+.cron-card:is(:hover,:focus-within,:has(.cron-menu[open])) .cron-card-actions > :is(button.cron-icon,.cron-menu){opacity:1;pointer-events:auto}
+@media (hover:none){.cron-card .cron-card-actions > button.cron-icon{opacity:1;pointer-events:auto}}
+.cron-card:has(.cron-menu[open]){z-index:3}
+.cron-card .cron-menu.above .cron-pop{top:auto;bottom:calc(100% + 4px)}
+.hq-web .cron-card .cron-pop .composer-option[data-action=cron-delete-task]{color:var(--dialog-danger)}
 .cron-card .cron-prompt-preview{margin:2px 0 0;color:var(--quiet);line-height:18px;font-size:13px}
 .cron-card-foot{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;margin-top:16px;border-top:.5px solid var(--line);padding-top:var(--cron-footer-inset);color:var(--neutral-45);font-size:13px;line-height:21px}
 .cron-card-foot > span{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}
@@ -944,6 +952,7 @@ html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;
 .hq-web .composer-options.tool-picker-panel .composer-option small {
   flex:1; min-width:0; font-size:13px; color:var(--neutral-45); white-space:nowrap;
 }
+.hq-web .composer-options.group-picker .composer-option strong { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .tool-picker-panel .composer-option > svg { flex:none; }
 .tool-picker-panel > .composer-option { flex:none; }
 .tool-picker-panel > .composer-option > svg { scale:.875; }
@@ -998,6 +1007,44 @@ html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;
   height:var(--top-nav-height); min-height:0; padding-block:0;
   border-block-end:0; padding-inline-start:16px;
 }
+.hq-web .task-page > .cron-thread-head{box-shadow:inset 0 -1px var(--line);position:relative;z-index:5}
+.cron-thread-head .cron-menu{flex:none}
+.cron-thread-head .cron-pop{top:calc(100% + 4px)}
+.cron-thread-head .cron-switch{margin-inline:4px}
+.hq-web .cron-thread-head .thread-nav-action[aria-pressed=true],.hq-web .cron-thread-head details[open] summary{background:var(--neutral-05);color:var(--ink)}
+.hq-web .v12-preview.cron-history-panel{background:var(--surface)}
+.cron-history-panel .v12-tabbar{display:flex;align-items:center;justify-content:space-between;padding-inline:16px}
+.cron-history-panel .v12-tabbar h2{margin:0}
+.cron-history-list{min-height:0;overflow:auto;padding:16px;overscroll-behavior:contain}
+.cron-history-row{display:block;text-align:left;width:100%;padding:16px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);background:var(--surface);color:var(--ink)}
+.cron-history-item{position:relative}
+.cron-history-item + .cron-history-item,.cron-archive{margin-top:16px}
+.cron-archive summary{cursor:pointer;color:var(--muted);font-size:14px;line-height:24px}
+.cron-archive[open] summary{margin-bottom:12px}
+.cron-history-actions{position:absolute;inset-inline-end:12px;top:14px;display:flex;gap:4px;opacity:0;pointer-events:none}
+.cron-history-actions .cron-icon{width:24px;min-height:24px}
+.cron-history-actions [data-action=cron-delete-run]:hover{color:var(--dialog-danger)}
+.cron-history-item:is(:hover,:focus-within) .cron-history-actions{opacity:1;pointer-events:auto}
+.cron-history-item:is(:hover,:focus-within) time::after{visibility:hidden}
+.cron-history-row time span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cron-history-item:is(:hover,:focus-within) time span{max-width:calc(100% - 56px)}
+@media(hover:none){
+ .cron-history-actions{opacity:1;pointer-events:auto}
+ .cron-history-item time{padding-inline-end:56px}
+ .cron-history-item:is(:hover,:focus-within) time::after{visibility:visible}
+ .cron-history-item:is(:hover,:focus-within) time span{max-width:none}
+}
+.cron-history-row:hover{background:var(--neutral-03)}
+.cron-history-row[aria-current=true]{background:var(--neutral-05)}
+.cron-history-row time{display:flex;gap:8px;align-items:center;font-size:14px;line-height:20px;font-weight:600;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cron-history-row time::after{content:"";margin-inline-start:auto;border-radius:50%;width:8px;height:8px;flex:none;background:var(--quiet)}
+.cron-history-row[data-state=done] time::after{background:var(--primary)}
+.cron-history-row[data-state=failed] time::after{background:var(--dialog-danger)}
+.cron-history-row[data-state=running] time::after{background:var(--primary);box-shadow:0 0 0 4px var(--soft)}
+.cron-history-row > span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;margin-top:12px;font-size:14px;line-height:22px}
+.cron-history-note{margin:20px 8px;color:var(--quiet);font-size:13px;line-height:20px}
+.cron-history-panel .thread-nav-action{display:none}
+@media(max-width:760px){.cron-history-panel .thread-nav-action{display:grid}}
 .hq-web .task-page { --thread-fade-height:40px; background:var(--surface); }
 .hq-web .task-page:has(.thread-rail) { --thread-inline-padding:48px; }
 .thread-stage { position:relative; display:flex; flex:1; min-height:0; min-width:0; }
@@ -1749,7 +1796,7 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .cron-page select:focus-visible,.composer-rich-input:focus {
   outline:none; border-color:var(--neutral-25);
 }
-:is(.picker-search:not(.connector-picker > .picker-search),.sidebar-search-form,.shelf-search,.resource-market .market-search,.cron-search,.v12-inline-search):has(input:focus),
+:is(.picker-search:not(:is(.connector-picker,.group-picker) > .picker-search),.sidebar-search-form,.shelf-search,.resource-market .market-search,.cron-search,.v12-inline-search):has(input:focus),
 .cron-prompt:has(:is(textarea,select):focus) {
   border-color:var(--neutral-25);
 }
@@ -1898,6 +1945,7 @@ cronRunDone:'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',
 cronRunFailed:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',
 cronRunStopped:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/>',
 sendArrow:'<path d="M10.7 3.1a1.5 1.5 0 0 1 2.6 0l8.35 15.3a1.25 1.25 0 0 1-1.6 1.77L12 16.7l-8.05 3.47a1.25 1.25 0 0 1-1.6-1.77Z" fill="currentColor" stroke="none"/>',
+cronPlay:'<path d="M6 4.8a1.2 1.2 0 0 1 1.8-1L20 11a1.2 1.2 0 0 1 0 2L7.8 20.2A1.2 1.2 0 0 1 6 19.2Z"/>',
 cronNext:'<path d="m4 4 16 8-16 8 3-8-3-8Z"/>',
 scheduledAlarm:'<g transform="translate(12 12) scale(1.09) translate(-12 -12)"><circle cx="12" cy="12" r="8.4"/><path d="m9 12 2 2 4-4M5.5 2.8 2.8 5.5m15.7-2.7 2.7 2.7M6 18.3l-1.9 2.6m13.9-2.6 1.9 2.6"/></g>',
 hubAttach:'<path d="M6.5 12v2.5a5.5 5.5 0 0 0 11 0V7a3.5 3.5 0 0 0-7 0v7.5a1.5 1.5 0 0 0 3 0V8"/>',
@@ -2239,7 +2287,7 @@ function applyPreviewWidth(value=previewWidth){
  const handle=$('.preview-resize');
  if(!handle||!handle.getClientRects().length)return;
  const {panel,min,max}=previewWidthRange();
- const defaultWidth=Math.min(560,Math.max(285,panel.parentElement.clientWidth*0.38));
+ const defaultWidth=panel.classList.contains('cron-history-panel')?Math.max(288,Math.min(400,panel.parentElement.clientWidth*.32)):Math.min(560,Math.max(285,panel.parentElement.clientWidth*0.38));
  const width=Math.round(Math.max(min,Math.min(max,Number.isFinite(value)?value:defaultWidth)));
  panel.style.flexBasis=width+'px';
  handle.setAttribute('aria-valuemin',String(min));
@@ -2409,6 +2457,7 @@ const englishUI={
  "选择技能": "Select skill",
  "选择分组": "Select group",
  "搜索分组": "Search groups",
+ "未找到匹配的分组": "No matching groups",
  "前往专家市场": "Expert marketplace",
  "前往技能市场": "Skill marketplace",
  "前往连接器市场": "Connector marketplace",
@@ -2605,6 +2654,26 @@ const englishUI={
  "没有匹配的定时任务": "No matching scheduled tasks",
  "任务操作": "Task actions",
  "立即运行": "Run now",
+ "不指定专家": "No expert assigned",
+ "立即执行": "Run now",
+ "查看运行记录": "View run history",
+ "打开任务": "Open task",
+ "暂无运行记录": "No runs yet",
+ "归档": "Archive",
+ "取消归档": "Unarchive",
+ "已归档": "Archived",
+ "已取消归档": "Unarchived",
+ "无法保存归档状态": "Could not save archive state",
+ "暂无未归档的运行记录": "No unarchived runs",
+ "可展开「已归档」查看历史记录。": "Expand Archived to view previous runs.",
+ "下次运行": "Next run",
+ "昨天": "Yesterday",
+ "明天": "Tomorrow",
+ "收起运行记录": "Hide run history",
+ "展开运行记录": "Show run history",
+ "任务尚未运行，可通过右上角的更多菜单立即执行。": "No runs yet. Use the More menu to run this task.",
+ "即将执行": "Starting soon",
+ "暂无实际运行会话": "No run conversation yet",
  "编辑任务": "Edit task",
  "删除任务": "Delete task",
  "暂停任务": "Pause task",
@@ -2942,7 +3011,8 @@ document.addEventListener('pointerdown',event=>{
  if(accountMenuTrigger&&!accountMenuTrigger.contains(event.target)&&!accountMenu.contains(event.target)&&!accountOptions.contains(event.target))closeAppearance();
 });
 window.addEventListener('resize',()=>closeAppearance());
-const active=()=>tasks.find(t=>t.id===activeId);
+let cronPreview=null,cronHistoryOpen=true;
+const active=()=>tasks.find(t=>t.id===activeId)||(section==='task'&&cronPreview?.id===activeId?cronPreview:undefined);
 const phases={running:'执行中',done:'已完成',cancelled:'已停止',confirm:'待确认',shared:'已完成',failed:'执行失败'};
 const discoverButtonSelector='.discover-nav > [data-action="discover-toggle"]';
 function animateSidebarRotation(icon,from,to){
@@ -2963,6 +3033,8 @@ function render(){
  if(!open){closeWorkSurface(target);return}
  const oldTrack=target.querySelector('.attachment-track');
  const attachmentOffset=oldTrack?.dataset.slot===draftSlot()?oldTrack.scrollLeft:0;
+ const oldRuns=target.querySelector('.cron-history-list');
+ const runsOffset=oldRuns?.scrollTop;
  const oldTabStrip=target.querySelector('.v12-tabstrip');
  const tabOffset=oldTabStrip&&oldTabStrip.dataset.thread===threadId(active())?oldTabStrip.scrollLeft:0;
  const firstOpen=!target.querySelector('.work-window')||target.classList.contains('leaving');
@@ -2972,6 +3044,7 @@ function render(){
  if(!sidebarCollapsed)sidebarScrollTop=$('.sidebar-scroll')?.scrollTop||0;
  target.classList.remove('leaving');
  const now=active();
+ if(section!=='task'||now!==cronPreview)cronPreview=null;
  if(messageEdit&&(section!=='task'||messageEdit.thread!==threadId(now)))messageEdit=null;
  markViewedConversationRead();
  const sectionTitle={home:'新建任务',history:'历史任务',skills:'办公技能',files:'资料库',task:historyTitle(threadRoot(now)),nav:'HQ Work',group:'分组',settings:'设置',...featureTitles};
@@ -2989,6 +3062,14 @@ function render(){
  spaceInlineTools($('#prompt.composer-rich-input'));
  initDraftAttachments(attachmentOffset);
  initPreviewTabs(tabOffset);
+ const newRuns=target.querySelector('.cron-history-list');
+ if(newRuns){
+  if(oldRuns?.dataset.selected===newRuns.dataset.selected)newRuns.scrollTop=runsOffset;
+  else{
+   const selected=newRuns.querySelector('[aria-current=true]');
+   newRuns.scrollTop=selected&&selected.closest('.cron-history-item').nextElementSibling?.matches('.cron-history-item')?selected.getBoundingClientRect().top-newRuns.getBoundingClientRect().top-16:newRuns.scrollHeight;
+  }
+ }
  updateInlineComposer();
  resizeHomePrompt();
  positionComposerMenu();
@@ -3335,7 +3416,7 @@ function useProject(p){
  closeDialog();render();
 }
 function createTask(request,opts={}){
- const x=findExpert(opts.expert||expertId);
+ const x=opts.scheduled&&!opts.expert?{id:'',name:'HQ Work'}:findExpert(opts.expert||expertId);
  if(!x){toast('当前账号暂无可用办公专家');return null}
  const available=modelsAvailable();
  const preferred=opts.model!==undefined?opts.model:modelName;
@@ -3351,7 +3432,7 @@ function createTask(request,opts={}){
  if(!opts.exactMaterials&&project?.knowledge&&!linked)context.push({name:'项目绑定资料',blocked:true});
  if(!materialSubmission(context.map(f=>({f})),request))return null;
  const delivery=inferDelivery(request);
- return {sentAt:new Date().toISOString(),threadId:opts.threadId,localFolder:opts.localFolder,output:delivery==='chat'?'chat':'file',id:typeof crypto.randomUUID==='function'?crypto.randomUUID():String(Date.now()),title:opts.title||(useSample==null?request.trim().slice(0,26):samples[useSample].title),prompt:request.trim(),sample:useSample,phase:'running',space:targetSpace,files:context,date:new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric'}),expert:x.id,expertName:x.name,members:x.members,mode:opts.mode||taskMode,skillId:skill?.id,skillName:skill?.name,format:delivery==='chat'?'txt':delivery,model:configuredModel,rules:[x.rules,skill?.rules,project?.rules,memory.on?memory.rules:''].filter(Boolean),parent:opts.parent,scheduled:opts.scheduled};
+ return {sentAt:new Date().toISOString(),threadId:opts.threadId,localFolder:opts.localFolder,output:delivery==='chat'?'chat':'file',id:typeof crypto.randomUUID==='function'?crypto.randomUUID():String(Date.now()),title:opts.title||(useSample==null?request.trim().slice(0,26):samples[useSample].title),prompt:request.trim(),sample:useSample,phase:'running',space:targetSpace,files:context,date:new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric'}),expert:x.id,expertName:x.name,members:x.members,mode:opts.mode||taskMode,skillId:skill?.id,skillName:skill?.name,format:delivery==='chat'?'txt':delivery,model:configuredModel,rules:[x.rules,skill?.rules,project?.rules,memory.on?memory.rules:''].filter(Boolean),parent:opts.parent,scheduled:opts.scheduled,cronSource:opts.cronSource};
 }
 function startRequest(request,opts={}){
  const t=createTask(request,opts);if(!t)return;
@@ -4041,14 +4122,14 @@ function composerPanel(menu,inside=false){
    rows=filterableRows('skill',usableResources('skills'),x=>pickerChoice('skill',x,selectedSkill===x.id),
     resourceLink('skills'));break;
  }
- return '<div class="composer-options '+(inside?'cascade-detail composer-hub-panel':menu==='model'?'composer-options-right':'')+ (menu==='connector'?' connector-picker':'')+(compact?' composer-options-compact':'')+(compact&&menu==='model'?' model-picker-menu':'')+(['expert','skill','connector','threadfiles'].includes(menu)?' tool-picker-panel':'')+'" id="'+(inside?'composer-cascade-detail':'composer-single-panel')+'" aria-label="'+taskToolNames[menu]+'">'+(compact&&menu==='model'?'<div class="model-picker-heading">集团自有模型</div>':'')+(compact||inside?'':'<div class="composer-options-head">'+'<span>'+taskToolNames[menu]+'</span>' +'<button type="button" data-action="composer-dismiss" aria-label="收起任务选项">'+I('x',15)+'</button>'+'</div>')+rows+'</div>';
+ return '<div class="composer-options '+(inside?'cascade-detail composer-hub-panel':menu==='model'?'composer-options-right':'')+(menu==='connector'?' connector-picker':menu==='workspace'?' group-picker':'')+(compact?' composer-options-compact':'')+(compact&&menu==='model'?' model-picker-menu':'')+(['expert','skill','connector','threadfiles','workspace'].includes(menu)?' tool-picker-panel':'')+'" id="'+(inside?'composer-cascade-detail':'composer-single-panel')+'" aria-label="'+taskToolNames[menu]+'">'+(compact&&menu==='model'?'<div class="model-picker-heading">集团自有模型</div>':'')+(compact||inside?'':'<div class="composer-options-head">'+'<span>'+taskToolNames[menu]+'</span>' +'<button type="button" data-action="composer-dismiss" aria-label="收起任务选项">'+I('x',15)+'</button>'+'</div>')+rows+'</div>';
 }
 function composerCascade(){
  return '<div class="composer-cascade"><div class="composer-options cascade-main composer-hub-panel" aria-label="添加工具">'+hubOptions()+'</div>'+(hubChild?composerPanel(composerMenu,true):'')+'</div>';
 }
 function positionToolPicker(){
  const cascade=$('.composer-cascade > .tool-picker-panel');
- const direct=['expert','connector'].includes(composerMenu)&&!hubChild;
+ const direct=['expert','connector','workspace'].includes(composerMenu)&&!hubChild;
  const panel=cascade||(direct?$('.handoff-compose #composer-single-panel.tool-picker-panel'):null);
  if(!panel)return;
  const anchor=cascade?panel.parentElement.querySelector('[data-hub-branch][aria-expanded=true]'):
@@ -4061,7 +4142,8 @@ function positionToolPicker(){
  panel.style.removeProperty('--tool-picker-offset');
  const bounds=panel.getBoundingClientRect();
  const trigger=anchor.getBoundingClientRect();
- const below=trigger.bottom+6,above=trigger.top-bounds.height-6;
+ const gap=composerMenu==='workspace'?2:6;
+ const below=trigger.bottom+gap,above=trigger.top-bounds.height-gap;
  const desired=cascade?trigger.top:below+bounds.height>safeBottom&&above>=safeTop?above:below;
  const target=Math.max(safeTop,Math.min(desired,safeBottom-bounds.height));
  panel.style.setProperty('--tool-picker-offset',(target-bounds.top)+'px');
@@ -4169,7 +4251,13 @@ function v4Action(action,id,el){
   case 'open-examples':go('guide');break;
   case 'composer-menu':
    const same=composerTriggerExpanded(id);hubChild=false;popupQuery='';composerMenu=same?'':id;mention=null;refreshComposerOptions();
-   if(composerMenu==='hub')$('.cascade-main .composer-option')?.focus();break;
+   if(composerMenu==='hub')$('.cascade-main .composer-option')?.focus();
+   if(composerMenu==='workspace'){
+    const panel=$('#composer-single-panel');
+    panel.style.height=panel.offsetHeight+'px';
+    $('#picker-query')?.focus({preventScroll:true});
+   }
+   break;
   case 'toggle-connector':toggleComposerConnector(id,el);break;
   case 'clear-expert':
    expertId='general';closeComposer(false);render();$('#prompt')?.focus();break;
@@ -4270,8 +4358,9 @@ function submitConversation(){
  if(authorKind){creatorSubmission(draft,authorKind,root);return}
  const context=rows.map(({f})=>({...f}));
  const carry=prior&&finished(prior)&&historyScope(prior)&&!skipPriorReply&&prior.files.every(f=>context.some(x=>materialKey(x)===materialKey(f)));
- const parent=carry?{title:prior.title,body:resultText(prior),prompt:prior.prompt}:undefined;
- startRequest(draft,{threadId:root?.id,localFolder,files:context,exactMaterials:true,...(root?{sample:null,parent}:{} )});
+ const parent=carry?{title:prior.title,body:resultText(prior),prompt:prior.prompt}:root&&root===cronPreview?{title:root.title,prompt:root.prompt,body:root.demoReply||root.prompt}:undefined;
+ const preview=!!root&&root===cronPreview;
+ startRequest(draft,{threadId:preview?undefined:root?.id,...(preview?{cronSource:root.cronSource,title:root.title}:{}),localFolder,files:context,exactMaterials:true,...(root?{sample:null,parent}:{} )});
 }
 function showTask(id){
  stashDraft();
@@ -4716,7 +4805,7 @@ function renderTurn(t,latest){
  if(t.withdrawn)return '<article class="conversation-turn withdrawn-turn" data-turn="'+E(t.id)+'"><p>这条消息已撤回</p></article>';
  const final=finished(t), artifacts=turnAssets(t), sources=turnSourceRows(t);
  let body=turnStatus(t);
- if(final&&isChat(t))body='<div class="assistant-text">'+renderAssistantParagraphs(resultText(t))+'</div>'+creatorCard(t);
+ if(final&&(isChat(t)||t.scheduled))body='<div class="assistant-text">'+renderAssistantParagraphs(resultText(t))+'</div>'+creatorCard(t);
  if(artifacts.length)body+=(artifacts.length>1?'<div class="assistant-text artifact-intro">已整理出以下试点周报及配套资料。</div>':'')+'<div class="turn-artifact-grid">'+artifacts.slice(0,4).map(artifactProductCard).join('')+'</div>';
  else if(hasFile(t))body+='<p class="artifact-note">此产物的源资料已不可用。</p>';
  const links=(artifacts.length>4?'<button type="button" class="quick-link" data-action="v12-asset-all" data-id="'+E(t.id)+'">'+E(uiText('查看所有产物'))+' ('+artifacts.length+')'+I('sidebarHeadingChevron',15)+'</button>':'')+(sources.length?act('v12-sources',sources.length+' 个来源','link','quick-link',t.id):'');
@@ -4727,10 +4816,10 @@ function renderTurn(t,latest){
 }
 function taskPage(t){
  if(!t)return history();
- const root=threadRoot(t),turns=turnsFor(t);
+ const root=threadRoot(t),turns=turnsFor(t),plan=threadSchedule(root);
  const latest=turns.findLast(turn=>!turn.withdrawn&&historyScope(turn));
- return '<div class="task-page"><div class="task-top v12-task-top"><div class="v12-task-title"><h2>'+E(root.withdrawn?'已撤回的会话':historyTitle(root))+'</h2></div><div class="spacer"></div>'+threadSearchBar()+(conversationFilesOpen?'':sidebarTooltipButton('thread-files','打开右侧面板','sidebarPanel','icon-btn thread-nav-action v12-panel-toggle'))+'</div>'+
- '<div class="thread-stage"><div class="task-stream" id="task-stream" aria-label="会话消息" tabindex="-1"><div class="thread-content">'+turns.map(turn=>renderTurn(turn,turn===latest)).join('')+'</div></div>'+threadRail(turns)+'</div>'+
+ return '<div class="task-page"><div class="task-top v12-task-top'+(plan?' cron-thread-head':'')+'"><div class="v12-task-title"><h2>'+E(plan?plan.name:root.withdrawn?'已撤回的会话':historyTitle(root))+'</h2></div><div class="spacer"></div>'+threadSearchBar()+(plan?cronThreadTools(plan):'')+(conversationFilesOpen||plan&&cronHistoryOpen?'':sidebarTooltipButton('thread-files','打开右侧面板','sidebarPanel','icon-btn thread-nav-action v12-panel-toggle'))+'</div>'+
+ '<div class="thread-stage"><div class="task-stream" id="task-stream" aria-label="会话消息" tabindex="-1"><div class="thread-content">'+(plan&&root.cronSource?cronIntro(plan,root.cronSource):'')+turns.map(turn=>renderTurn(turn,turn===latest)).join('')+'</div></div>'+threadRail(turns)+'</div>'+
  '<div class="thread-composer handoff-compose"><button type="button" class="thread-jump" data-action="thread-latest" data-sidebar-tooltip aria-label="跳到最新对话" aria-controls="task-stream" hidden>'+I('down',18)+'</button>'+composer()+'<p class="thread-ai-notice">内容由 AI 生成，请注意核实</p></div></div>';
 }
 
@@ -4960,7 +5049,7 @@ document.addEventListener('pointerdown',ev=>{
  if(!ev.target.closest('.composer-v4'))closeComposer(false);
 });
 function filterableRows(kind,rows,renderRow,footer='',empty='暂无可用选项'){
- const label={expert:'搜索专家',skill:'搜索技能',connector:'搜索连接器',threadfiles:'搜索对话中的文件'}[kind];
+ const label={workspace:'搜索分组',expert:'搜索专家',skill:'搜索技能',connector:'搜索连接器',threadfiles:'搜索对话中的文件'}[kind];
  return '<div class="picker-search">'+I('sidebarSearch',16)+searchField('<input aria-label="'+E(label)+'" id="picker-query" value="'+E(popupQuery)+'" placeholder="'+E(label)+'">',popupQuery,true)+
   '</div><div class="picker-results">'+rows.map(x=>filterableRow(x,renderRow(x))).join('')+
   '<p class="tool-picker-empty" role="status">'+E(empty)+'</p></div>'+
@@ -5284,6 +5373,8 @@ function closeAssetTab(key){
  render();ensurePreviewTabVisible();
 }
 function conversationPanel(t){
+ const plan=threadSchedule(t);
+ if(plan&&cronHistoryOpen&&!conversationFilesOpen)return cronHistoryPanel(plan,threadRoot(t));
  if(!conversationFilesOpen||!t)return '';
  syncPanelThread(t);
  const opened=panelTabs.map(assetFor).filter(Boolean);
@@ -5480,8 +5571,9 @@ function composerIcon(action,label,icon){
 }
 function conversationGroupLabel(group){return group||'不使用分组'}
 function groupPickerOptions(select){
- return projects.map(p=>select('group:'+p.id,p.name,'folder','',space===p.name)).join('')+
- select('create','新建分组','plus')+select('none','不使用分组','x','',!projects.some(p=>p.name===space));
+ const actions=select('create','新建分组','plus')+select('none','不使用分组','x','',!projects.some(p=>p.name===space));
+ return filterableRows('workspace',projects.map(({id,name})=>({id,name})),
+  p=>select('group:'+p.id,p.name,'folder','',space===p.name),actions,'未找到匹配的分组');
 }
 function selectConversationGroup(id,folder){
  const p=projects.find(row=>row.id===id);
@@ -6928,7 +7020,7 @@ function closeCronPicker(restore=false){
  if(restore&&trigger.isConnected)trigger.focus({preventScroll:true});
 }
 function cronPickerRow(name,value,label,selected,which=''){
- const icon=name==='space'?(value==='个人工作区'?'x':'folder'):name==='model'?'modelLayers':name==='expert'?'hubExpert':'';
+ const icon=name==='space'?(value==='个人工作区'?'x':'folder'):name==='model'?'modelLayers':name==='expert'?(value?'hubExpert':'x'):'';
  return '<button type="button" class="composer-option" role="option" aria-selected="'+selected+'" data-cron-value="'+E(value)+'"'+(which?' data-cron-time-part="'+which+'"':'')+' title="'+E(label)+'">'+
  (icon?I(icon,16):'')+'<span><strong>'+E(label)+'</strong></span>'+popupRowEnd(selected?'menuCheck':'')+'</button>';
 }
@@ -7214,25 +7306,68 @@ function cronNextExecution(schedule,now=new Date()){
 function cronRuleLabel(s){
  return [s.frequency,s.date,s.time,s.until?'有效至 '+s.until:''].filter(Boolean).join(' ');
 }
+function cronCountdown(ms){
+ const minutes=Math.floor(ms/60000),hours=Math.floor(minutes/60),days=Math.floor(hours/24);
+ if(minutes<1)return uiText('即将执行');
+ const en=appearance.language==='en';
+ const units=days?[[days,'天','d'],[hours%24,'小时','h']]:[[hours,'小时','h'],[minutes%60,'分钟','min']];
+ const text=units.filter(([n])=>n).map(([n,cn,abbr])=>n+(en?abbr:' '+cn)).join(' ');
+ return en?'Runs in '+text:text+'后执行';
+}
+function cronTiming(s,now){
+ const next=cronNextExecution(s,now),date=next&&shanghaiParts(next);
+ const running=tasks.some(t=>t.scheduled===s.id&&!t.withdrawn&&t.phase==='running');
+ const text=running?'试跑中':cronExpired(s)?'已到期':!s.on?'已暂停':next?cronCountdown(next-now):'无后续计划';
+ return {running,text:uiText(text),title:date&&!running?date.year+'-'+date.month+'-'+date.day+' '+date.hour+':'+date.minute+'（北京时间）':uiText(text)};
+}
+function refreshCronTiming(){
+ if(document.hidden)return;
+ if(section==='task'){
+  const hint=$('[data-cron-next]'),plan=threadSchedule(active());
+  if(hint&&plan){
+   const text=cronHistoryNext(plan);
+   if(hint.textContent!==text)hint.textContent=text;
+  }
+ }
+ if(section!=='automation'||cronView!=='plans')return;
+ const now=new Date();
+ for(const el of document.querySelectorAll('[data-cron-countdown]')){
+  const s=schedules.find(x=>String(x.id)===el.dataset.cronCountdown);
+  if(!s)continue;
+  const {text,title}=cronTiming(s,now);
+  if(el.textContent!==text)el.textContent=text;
+  el.parentElement.title=title;
+ }
+}
+setInterval(refreshCronTiming,10000);
+document.addEventListener('visibilitychange',refreshCronTiming);
+document.addEventListener('toggle',e=>{
+ const menu=e.target;
+ if(!menu.matches('.cron-card .cron-menu')||!menu.open)return;
+ const bounds=menu.getBoundingClientRect(),height=menu.querySelector('.cron-pop').offsetHeight;
+ const bottom=Math.min(innerHeight,menu.closest('.cron-list').getBoundingClientRect().bottom);
+ menu.classList.toggle('above',bounds.bottom+height+8>bottom&&bounds.top>height+8);
+},true);
+function cronToggleControl(s){
+ const id=String(s.id),expired=cronExpired(s);
+ return '<button type="button" class="cron-switch" role="switch" aria-checked="'+!!(s.on&&!expired)+'" aria-label="'+E(s.name+'是否启用')+'" title="'+(expired?'任务已到期':s.on?'暂停任务':'启用任务')+'" data-action="cron-toggle" data-id="'+E(id)+'"'+(expired?' disabled':'')+'><span></span></button>';
+}
 function cronCard(s){
- const status=cronExpired(s)?'已到期':s.on?'进行中':'已暂停', expired=cronExpired(s),id=String(s.id),running=tasks.some(t=>t.scheduled===s.id&&!t.withdrawn&&t.phase==='running');
+ const expired=cronExpired(s),id=String(s.id),{running,text:upcoming,title:nextTitle}=cronTiming(s,new Date());
  const name='<span title="'+E(s.name)+'">'+E(s.name)+'</span>';
  const title=cronBatch?'<label><input type="checkbox" data-cron-check="'+E(id)+'" '+(cronChosen.has(id)?'checked':'')+'>'+name+'</label>':'<h2 title="'+E(s.name)+'">'+E(s.name)+'</h2>';
- const toggle='<button type="button" class="cron-switch" role="switch" aria-checked="'+!!(s.on&&!expired)+'" aria-label="'+E(s.name+'是否启用')+'" title="'+(expired?'任务已到期':s.on?'暂停任务':'启用任务')+'" data-action="cron-toggle" data-id="'+E(id)+'"'+(expired?' disabled':'')+'><span></span></button>';
- const actions='<details class="cron-menu"><summary class="cron-icon" aria-label="任务操作" title="任务操作">'+I('dots',17)+'</summary><div class="cron-pop">'+cronMenuButton('run','立即运行',id,'cronNext',expired||running)+cronMenuButton('edit','编辑任务',id,'groupEdit')+
- '<hr>'+cronMenuButton('delete-task','删除任务',id,'trash')+'</div></details>';
+ const toggle=cronToggleControl(s);
+ const actions=cronIcon('run','立即执行','cronPlay',id,expired||running,true)+cronIcon('edit','编辑任务','groupEdit',id,false,true)+
+ '<details class="cron-menu"><summary class="cron-icon" aria-label="更多" data-sidebar-tooltip="更多">'+I('dots',16)+'</summary><div class="cron-pop">'+
+ cronMenuButton('history','查看运行记录',id,'eye')+cronMenuButton('open-task','打开任务',id,'chat')+
+ '<hr>'+cronMenuButton('delete-task','删除',id,'trash')+'</div></details>';
  const rule=cronRuleLabel(s);
- const now=new Date(),next=cronNextExecution(s,now);
- const days=next?Math.ceil((next-now)/86400000):0;
- const upcoming=running?'试跑中':next?'下次执行 '+(next-now<3600000?'1 小时内':days+' 天内'):status==='进行中'?'无后续计划':status;
- const dateFormat=next?shanghaiParts(next):null;
- const nextTitle=dateFormat?dateFormat.year+'-'+dateFormat.month+'-'+dateFormat.day+' '+dateFormat.hour+':'+dateFormat.minute+'（北京时间）':upcoming;
  const detail=cronBatch?'':'<button type="button" class="cron-card-detail" data-action="cron-edit" data-id="'+E(id)+'" aria-label="'+E('编辑'+s.name)+'"></button>';
  return '<article class="cron-card">'+detail+'<div class="cron-card-top">'+'<span class="market-card-icon" aria-hidden="true"><img class="cron-stopwatch" src="hq-resource-design-assets/cron-stopwatch.png" alt=""></span>'+
  '<div class="cron-title">'+title+'<p class="cron-prompt-preview" title="'+E(s.prompt)+'">'+E(s.prompt)+'</p></div>'+
  (cronBatch?'':'<div class="cron-card-actions">'+actions+toggle+'</div>')+'</div>'+
  '<div class="cron-card-foot"><span title="'+E(rule)+'">'+I('clock',14)+'<span>'+E(rule)+'</span></span>'+
- '<span title="'+E(nextTitle)+'">'+I('cronNext',14)+E(upcoming)+'</span></div></article>';
+ '<span title="'+E(nextTitle)+'">'+I('cronNext',14)+'<span data-cron-countdown="'+E(id)+'">'+E(upcoming)+'</span>'+'</span></div></article>';
 }
 function updateCronLatest(t){
  const rows=get(pcCronKey,schedules);
@@ -7272,7 +7407,7 @@ function cronHideRecord(id){
   const old=get(cronHiddenKey,[]);
   localStorage.setItem(cronHiddenKey,JSON.stringify([...new Set([...old,id])]));
  }catch{toast('无法删除运行记录，请重试');return}
- closeDialog();render();toast('已删除运行记录');
+ closeDialog();refreshAfterRunChange(id);toast('已删除运行记录');
 }
 function cronOpenEditor(s){
  const mode=s?.until?'date':'forever';
@@ -7284,7 +7419,7 @@ function cronOpenEditor(s){
  const avail=modelsAvailable(), model=s?.model||'';
  const modelOpts=[['','自动选择可用集团模型'],...avail.map(same)];
  if(model&&!avail.includes(model))modelOpts.push([model,model+'（当前不可用）']);
- const expertOpts=valid.map(x=>[x.id,x.name]);
+ const expertOpts=[['','不指定专家'],...valid.map(x=>[x.id,x.name])];
  if(s?.expert&&!valid.some(x=>x.id===s.expert))expertOpts.push([s.expert,'原专家不可用，请重新选择']);
  const body='<div class="cron-form design-modal-fields"><input type="hidden" name="id" value="'+E(s?.id||'')+'">'+
  '<label class="field">任务名称<input name="name" value="'+E(s?.name||'')+'" placeholder="请输入" maxlength="80" required></label>'+
@@ -7293,7 +7428,7 @@ function cronOpenEditor(s){
  cronSelect('选择分组','space',groupOpts,group,'cron-group-select')+cronIcon('attach','添加文本附件','plus','',false,'添加文件')+
  '<input type="file" id="cron-attach" multiple accept=".txt,.csv,.md,.markdown" hidden>'+
  cronSelect('模型名称','model',modelOpts,model,'cron-model-select')+'</div></div></div>'+
- cronSelect('执行专家','expert',expertOpts,s?.expert||'general')+
+ cronSelect('执行专家','expert',expertOpts,s?.expert||'')+
  '<div class="field"><span>计划时间</span><div class="cron-rule-grid">'+
  cronSelect('重复','frequency',cronFrequencies.map(same),s?.frequency||'每天','cron-frequency-select')+
  cronTimeSelect(s?.time||'17:30')+'</div>'+
@@ -7320,7 +7455,7 @@ function cronSave(data){
  if(!cronEditor||cronEditor.reading){toast('请等待附件读取完成');return}
  if(!name||name.length>80||!prompt||prompt.length>4000){toast('请填写任务名称（80 字以内）和提示词（4000 字以内）');return}
  if(!cronFrequencies.includes(d.frequency)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(d.time)){toast('请核对执行频率和时间');return}
- if(!catalog().some(x=>x.id===d.expert)){toast('请选择可用专家');return}
+ if(d.expert&&!catalog().some(x=>x.id===d.expert)){toast('请选择可用专家');return}
  if(d.model&&!modelsAvailable().includes(d.model)){toast('请选择可用集团模型或自动选择');return}
  if(!['个人工作区','数科试点工作区',...projects.map(x=>x.name)].includes(d.space)){toast('请选择可用分组');return}
  const today=shDate(),once=d.frequency==='仅执行一次',date=once?(d.date||''):'',until=d.validity==='date'?(d.until||''):'';
@@ -7330,14 +7465,14 @@ function cronSave(data){
  const current=schedules.find(x=>String(x.id)===d.id);
  if(d.id&&!current){toast('任务已变更，请关闭后重新打开');return}
  if(schedules.some(x=>String(x.id)!==d.id&&x.name===name)){toast('已有同名定时任务，请换一个名称');return}
- const row={...current,id:current?.id||crypto.randomUUID(),name,prompt,frequency:d.frequency,time:d.time,date,until,expert:d.expert,model:d.model,space:d.space,attachments:structuredClone(cronEditor.files),on:current?.on??true,latest:current?.latest||'尚未运行'};
+ const row={...current,id:current?.id||crypto.randomUUID?.()||String(Date.now()),name,prompt,frequency:d.frequency,time:d.time,date,until,expert:d.expert,model:d.model,space:d.space,attachments:structuredClone(cronEditor.files),on:current?.on??true,latest:current?.latest||'尚未运行'};
  if(!cronSaved(current?schedules.map(x=>x===current?row:x):[row,...schedules]))return;
  recordEvent(current?'更新定时任务':'新建定时任务',name);closeDialog();cronEditor=null;cronFilter='all';cronQuery='';render();toast('已保存定时任务');
 }
 function cronTry(s){
  if(!s||cronExpired(s)){toast('任务已到期，请调整有效期');return}
  if(tasks.some(t=>t.scheduled===s.id&&t.phase==='running'&&!t.withdrawn)){toast('这项任务正在试跑');return}
- if(!userEnabled()||!catalog().some(x=>x.id===s.expert)){toast('当前专家或账号不可用，请编辑任务');return}
+ if(!userEnabled()||(s.expert&&!catalog().some(x=>x.id===s.expert))){toast('当前专家或账号不可用，请编辑任务');return}
  if(s.model&&!modelsAvailable().includes(s.model)){toast('配置的模型已停用，请编辑任务');return}
  if(!['个人工作区','数科试点工作区',...projects.map(x=>x.name)].includes(s.space)){toast('原分组不可用，请编辑任务');return}
  startRequest(s.prompt,{expert:s.expert,model:s.model,skillId:null,mode:'执行任务',title:s.name,space:s.space,files:structuredClone(s.attachments||[]),sample:null,scheduled:s.id});
@@ -7349,6 +7484,92 @@ function cronApplyState(ids,on){
  for(const x of targets)recordEvent(on?'启用定时任务':'暂停定时任务',x.name);
  render();toast('已'+(on?'启用':'暂停')+' '+targets.length+' 项');
 }
+function threadSchedule(t){
+ const root=threadRoot(t),key=root?.scheduled??root?.cronSource?.plan;
+ return key==null?null:schedules.find(s=>String(s.id)===String(key));
+}
+function scheduleRuns(s){
+ return cronAllRuns().filter(t=>String(t.scheduled)===String(s.id));
+}
+function openCronThread(s,selected){
+ const rows=scheduleRuns(s);
+ const archived=archivedRuns();
+ const row=selected?rows.find(t=>t.id===selected):rows.find(t=>!archived.has(t.id));
+ if(selected&&!row)return;
+ const source={plan:String(s.id),run:row?.id||''};
+ const target=row&&!row.isExample?row:tasks.find(t=>!t.withdrawn&&t.cronSource?.plan===source.plan&&t.cronSource.run===source.run);
+ if(target&&!historyScope(target)){toast('受限会话');return}
+ cronHistoryOpen=true;
+ if(target){showTask(target.id);return}
+ stashDraft();closeInlineMenus();
+ cronPreview={id:'cron-preview:'+source.plan+':'+source.run,cronSource:source,title:s.name,prompt:s.prompt,
+  demoReply:row?.detail,space:s.space,mode:'执行任务',model:s.model||modelsAvailable()[0],expert:s.expert,files:[]};
+ section='task';activeId=cronPreview.id;configureComposer(cronPreview);restoreDraft();
+ previewTaskId=null;conversationFilesOpen=false;panelExpanded=false;threadSearchOpen=false;scrollNextTurn=true;render();
+}
+function cronIntro(s,source){
+ const rows=scheduleRuns(s),row=rows.find(t=>t.id===source.run);
+ const state=cronRunStates.find(([k])=>k===row?.phase)?.[1];
+ const label=row?uiText('运行记录示例')+' · '+uiText(state):uiText(rows.length?'暂无未归档的运行记录':'暂无运行记录');
+ return '<article class="conversation-turn"><div class="user-request">'+E(s.prompt)+'</div><div class="assistant-heading"><strong>HQ Work</strong></div><div class="assistant-message"><div class="assistant-text">'+renderAssistantParagraphs(row?.detail||uiText(rows.length?'可展开「已归档」查看历史记录。':'任务尚未运行，可通过右上角的更多菜单立即执行。'))+'</div><p class="turn-status">'+E(label)+' · '+E(row?cronHistoryDate(row.sentAt):cronRuleLabel(s))+'</p></div></article>';
+}
+function cronThreadTools(s){
+ const id=String(s.id),expanded=cronHistoryOpen&&!conversationFilesOpen;
+ const busy=tasks.some(t=>t.scheduled===s.id&&t.phase==='running'&&!t.withdrawn);
+ return '<details class="cron-menu"><summary class="icon-btn thread-nav-action" data-sidebar-tooltip aria-label="更多">'+I('dots',18)+'</summary><div class="cron-pop">'+
+  cronMenuButton('run','立即运行',id,'cronPlay',busy||cronExpired(s))+cronMenuButton('edit','编辑',id,'groupEdit')+'</div></details>'+
+  cronToggleControl(s)+'<button type="button" class="icon-btn thread-nav-action" data-action="cron-history-panel" aria-pressed="'+expanded+'" data-sidebar-tooltip aria-label="'+(expanded?'收起运行记录':'展开运行记录')+'">'+I('clock',18)+'</button>';
+}
+function cronHistoryDate(raw){
+ const d=new Date(raw),p=shanghaiParts(d);
+ const diff=(Date.UTC(+p.year,p.month-1,+p.day)-Date.parse(shDate()))/86400000;
+ const prefix=({'-1':'昨天',0:'今天',1:'明天'})[diff];
+ const en=appearance.language==='en';
+ const day=prefix?uiText(prefix):d.toLocaleDateString(en?'en-US':'zh-CN',{weekday:'short',timeZone:'Asia/Shanghai'});
+ const date=en?p.month+'/'+p.day:Number(p.month)+'月'+Number(p.day)+'日';
+ return day+' '+date+' '+p.hour+':'+p.minute;
+}
+function cronHistoryNext(s){
+ const next=cronNextExecution(s);
+ return next?uiText('下次运行')+' '+cronHistoryDate(next):cronTiming(s,new Date()).text;
+}
+function cronHistoryPanel(s,root){
+ const rows=scheduleRuns(s).reverse(),picked=root.cronSource?.run||root.id;
+ const archived=archivedRuns(),saved=rows.filter(t=>archived.has(t.id));
+ const card=t=>{
+  const status=uiText(cronRunStates.find(([k])=>k===t.phase)?.[1]||phases[t.phase]||'');
+  const info=t.isExample?t.detail:!historyScope(t)?uiText('受限会话'):finished(t)?resultText(t):t.failure||t.prompt;
+  const locked=!t.isExample&&t.phase==='running',stored=archived.has(t.id);
+  const actions=cronIcon(stored?'restore-run':'archive-run',stored?'取消归档':'归档','archive',t.id,locked,true)+cronIcon('delete-run','删除运行记录','trash',t.id,locked,true);
+  return '<div class="cron-history-item"><button type="button" class="cron-history-row" data-action="cron-select-run" data-id="'+E(t.id)+'" aria-current="'+(picked===t.id)+'" data-state="'+E(t.phase)+'" title="'+E(status)+'">'+
+   '<time datetime="'+E(t.sentAt)+'" aria-label="'+E(cronHistoryDate(t.sentAt)+' '+status)+'">'+'<span>'+E(cronHistoryDate(t.sentAt))+'</span></time><span>'+E(info.slice(0,180))+'</span></button><div class="cron-history-actions">'+actions+'</div></div>';
+ };
+ const cards=rows.filter(t=>!archived.has(t.id)).map(card).join('');
+ const archive=saved.length?'<details class="cron-archive"'+(archived.has(picked)?' open':'')+'><summary>已归档 ('+saved.length+')</summary>'+saved.map(card).join('')+'</details>':'';
+ const note=cronHistoryNext(s);
+ return '<div class="preview-resize-anchor"><div class="preview-resize" role="separator" aria-label="调整右侧面板宽度" aria-controls="work-artifact-preview" aria-orientation="vertical" tabindex="0"></div></div>'+
+ '<aside id="work-artifact-preview" class="artifact-preview v12-preview cron-history-panel" aria-label="运行记录"><header class="v12-tabbar"><h2>运行记录</h2>'+
+ sidebarTooltipButton('cron-history-panel','收起运行记录','x','icon-btn thread-nav-action')+'</header><div class="cron-history-list" data-selected="'+E(picked)+'">'+
+ (cards||'<p class="cron-history-note">'+(saved.length?'暂无未归档的运行记录':'暂无运行记录')+'</p>')+archive+'<p class="cron-history-note" data-cron-next>'+E(note)+'</p></div></aside>';
+}
+const archivedRunsKey='hq-cron-archived-runs-v1';
+function archivedRuns(){return new Set(get(archivedRunsKey,[]))}
+function updateArchivedRun(id,archive){
+ const plan=threadSchedule(active());
+ if(!plan||!scheduleRuns(plan).some(t=>t.id===id&&(t.isExample||t.phase!=='running')))return;
+ const ids=archivedRuns();
+ if(archive)ids.add(id);else ids.delete(id);
+ try{localStorage.setItem(archivedRunsKey,JSON.stringify([...ids]))}
+ catch{toast('无法保存归档状态');return}
+ refreshAfterRunChange(archive?id:null);
+ toast(archive?'已归档':'已取消归档');
+}
+function refreshAfterRunChange(id){
+ const root=threadRoot(active()),plan=threadSchedule(root);
+ if(id&&section==='task'&&plan&&(root.cronSource?.run||root.id)===id)openCronThread(plan);
+ else render();
+}
+
 function cronAction(action,id){
  if(!action.startsWith('cron-'))return false;
  const s=schedules.find(x=>String(x.id)===id);
@@ -7388,7 +7609,19 @@ function cronAction(action,id){
   case 'cron-add':{const menu=$('.cron-menu[open]');if(menu)menu.open=false;cronOpenEditor();return true;}
   case 'cron-edit':if(s){const menu=$('.cron-menu[open]');if(menu)menu.open=false;cronOpenEditor(s)}return true;
   case 'cron-toggle':if(s&&!cronExpired(s))cronApplyState([id],!s.on);return true;
-  case 'cron-run':if(s)cronTry(s);return true;
+  case 'cron-history':
+   if(!s)return true;
+   cronView='runs';cronRunTask=id;cronRunState='all';cronQuery='';cronBatch=false;cronChosen.clear();
+   render();return true;
+  case 'cron-open-task':if(s)openCronThread(s);return true;
+  case 'cron-select-run':{
+   const plan=threadSchedule(active());
+   if(plan)openCronThread(plan,id);return true;
+  }
+  case 'cron-history-panel':
+   cronHistoryOpen=conversationFilesOpen||!cronHistoryOpen;conversationFilesOpen=false;panelExpanded=false;render();return true;
+  case 'cron-archive-run':case 'cron-restore-run':updateArchivedRun(id,action==='cron-archive-run');return true;
+  case 'cron-run':$('.cron-menu[open]')?.removeAttribute('open');if(s){cronHistoryOpen=true;conversationFilesOpen=false;cronTry(s)}return true;
   case 'cron-open-run':{const row=cronAllRuns().find(t=>t.id===id);if(row?.isExample)cronExampleDetails(row);else if(historyScope(row))showTask(id);return true;}
   case 'cron-attach':if(!cronEditor?.reading)$('#cron-attach')?.click();return true;
   case 'cron-remove-file':if(cronEditor&&!cronEditor.reading){cronEditor.files.splice(Number(id),1);cronUpdateFileChips()}return true;
@@ -7425,7 +7658,7 @@ document.addEventListener('change',async ev=>{
  }finally{editor.reading=false;el.value='';}
 });
 document.addEventListener('click',e=>{
- if(section!=='automation'&&!resourceLabel[section])return;
+ if(section!=='automation'&&section!=='task'&&!resourceLabel[section])return;
  for(const menu of document.querySelectorAll('.cron-menu[open]')){
   if(menu.contains(e.target))continue;
   menu.open=false;
