@@ -102,7 +102,8 @@ html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;
 #asset-menu{width:min(320px,calc(100vw - 16px));max-height:min(400px,calc(100dvh - 72px));overflow:auto;overscroll-behavior:contain}
 #asset-menu .asset-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:18px}
 .v12-tabbar:has(#asset-menu:popover-open) [popovertarget="asset-menu"]{background:var(--neutral-05);color:var(--ink)}
-.v12-tabrail{position:relative;min-width:0;flex:1}
+.v12-tabrail{position:relative;min-width:0;flex:0 1 auto}
+.v12-tabbar [data-action="v12-tab-new"]{flex:none;margin-inline-end:auto}
 .v12-tabstrip{display:flex;align-items:center;min-width:0;gap:4px;overflow:auto hidden;scrollbar-width:none;--tab-fade-start:0px;--tab-fade-end:0px}
 .v12-tabstrip::-webkit-scrollbar{display:none}
 .v12-tabstrip[data-fade]{mask-image:linear-gradient(to right,transparent,#000 var(--tab-fade-start),#000 calc(100% - var(--tab-fade-end)),transparent)}
@@ -2874,6 +2875,7 @@ const englishUI={
  "已更新至最新版本": "You’re up to date",
  "现在可以在右侧预览栏查看会话的所有产物，并快速切换文件。": "View all files generated in this chat and switch between them in the preview panel.",
  "所有产物": "All artifacts",
+ "新标签页": "New tab",
  "查看所有产物": "View all artifacts",
  "本轮附件": "Turn attachments",
  "打开 HQ Work": "Open HQ Work"
@@ -5704,7 +5706,25 @@ function sidebarGroupRow(p,heads){
    '<button type="button" class="icon-btn" data-action="group-new-task" data-id="'+E(p.id)+'" data-sidebar-tooltip aria-label="新建任务">'+I('plus',17)+'</button></div></div>'+
    (expanded?'<div class="group-children">'+(rows.map(t=>recentRow(t)).join('')||'<p>暂无任务</p>')+'</div>':'');
 }
-let panelThread=null, panelTabs=[], panelActive='', panelExpanded=false, panelListTurn='', panelProductsOpen=true;
+let panelThread=null, panelTabs=[], panelActive='', panelExpanded=false, panelTabSerial=0;
+const panelLists=new Map();
+function addProductTab(turn=''){
+ const key='list:'+ ++panelTabSerial;
+ panelLists.set(key,{key,turn,expanded:true});
+ panelTabs.push(key);
+ panelActive=key;
+}
+function showProductTab(turn='',reuse=false){
+ if(!active())return;
+ syncPanelThread(active());
+ const existing=reuse&&panelTabs.find(key=>panelLists.get(key)?.turn===turn);
+ if(existing){
+  panelActive=existing;
+  panelLists.get(existing).expanded=true;
+ }else addProductTab(turn);
+ conversationFilesOpen=true;
+ render();ensurePreviewTabVisible();
+}
 const panelDemoFiles=[
  {title:'试点问题清单',format:'doc',text:'试点问题清单（示例）\n\n1. 确认秒通统一入口与试点账号范围。\n2. 核对模型停用后的员工端提示。\n3. 补齐资料撤权回归记录。'},
  {title:'下周行动表',format:'sheet',text:'确认试点账号与组织范围\n复查资料引用权限\n汇总原型回归结果'},
@@ -5729,7 +5749,7 @@ function turnSourceRows(t){
 }
 function syncPanelThread(t){
  const id=threadId(t);
- if(panelThread!==id){panelThread=id;panelTabs=[];panelActive='';panelExpanded=false;panelListTurn='';panelProductsOpen=true;}
+ if(panelThread!==id){panelThread=id;panelTabs=[];panelActive='';panelExpanded=false;panelLists.clear();}
 }
 function updatePreviewTabScroll(strip){
  if(!strip?.isConnected)return;
@@ -5767,8 +5787,11 @@ function openAsset(key){
  const a=assetFor(key);if(!a){toast('此产物当前不可用');return;}
  if(section!=='task'||threadId(active())!==threadId(a.owner))showTask(a.owner.id);
  syncPanelThread(a.owner);
- if(!panelTabs.includes(key))panelTabs.push(key);
- panelActive=key;panelListTurn='';conversationFilesOpen=true;render();
+ if(!panelTabs.includes(key)){
+  if(panelLists.delete(panelActive))panelTabs[panelTabs.indexOf(panelActive)]=key;
+  else panelTabs.push(key);
+ }
+ panelActive=key;conversationFilesOpen=true;render();
  ensurePreviewTabVisible();
 }
 function toggleAssetPanel(){
@@ -5780,7 +5803,7 @@ function toggleAssetPanel(){
 }
 function closeAssetTab(key){
  const i=panelTabs.indexOf(key);if(i<0)return;
- panelTabs.splice(i,1);
+ panelTabs.splice(i,1);panelLists.delete(key);
  if(panelActive===key)panelActive=panelTabs[Math.min(i,panelTabs.length-1)]||'';
  render();ensurePreviewTabVisible();
 }
@@ -5810,18 +5833,22 @@ function conversationPanel(t){
  if(plan&&cronHistoryOpen&&!conversationFilesOpen)return cronHistoryPanel(plan,threadRoot(t));
  if(!conversationFilesOpen||!t)return '';
  syncPanelThread(t);
- const opened=panelTabs.map(assetFor).filter(Boolean);
- const activeAsset=opened.find(a=>a.key===panelActive);
+ if(!panelTabs.length)addProductTab();
+ const opened=panelTabs.map(key=>panelLists.has(key)?{key,name:uiText('新标签页'),blank:true}:assetFor(key)).filter(Boolean);
+ const list=panelLists.get(panelActive);
+ const activeAsset=list?null:assetFor(panelActive);
+ const panelListTurn=list?.turn;
+ const panelProductsOpen=list?.expanded??true;
  const allTurns=turnsFor(t);
  const listed=panelListTurn?allTurns.filter(x=>x.id===panelListTurn):allTurns;
  const assets=listed.flatMap(turnAssets);
- const tabs=opened.map(a=>'<div class="v12-preview-tab'+(activeAsset?.key===a.key?' selected':'')+'" role="presentation"><button type="button" role="tab" aria-selected="'+(activeAsset?.key===a.key)+'" title="'+E(a.name)+'" data-action="v12-asset-open" data-id="'+E(a.key)+'">'+attachmentFileIcon(attachmentFileExtension(a.name))+'<span>'+E(a.name)+'</span></button>'+quickIcon('v12-tab-close','关闭 '+a.name,'x',a.key)+'</div>').join('');
+ const tabs=opened.map(a=>'<div class="v12-preview-tab'+(panelActive===a.key?' selected':'')+'" role="presentation"><button type="button" role="tab" aria-selected="'+(panelActive===a.key)+'" title="'+E(a.name)+'" data-action="v12-tab-select" data-id="'+E(a.key)+'">'+(a.blank?I('folder',15):attachmentFileIcon(attachmentFileExtension(a.name)))+'<span>'+E(a.name)+'</span></button>'+quickIcon('v12-tab-close','关闭 '+a.name,'x',a.key)+'</div>').join('');
  const toolbar=activeAsset?'<div class="v12-filebar"><strong title="'+E(activeAsset.name)+'">'+E(activeAsset.name)+'</strong><div class="spacer"></div>'+quickIcon('v12-asset-copy','复制文件内容','copyImage',activeAsset.key,true)+quickIcon('v12-asset-download','下载文件','download',activeAsset.key,true)+'</div>':'';
  const separator=!mobile&&!panelExpanded?'<div class="preview-resize-anchor"><div class="preview-resize" role="separator" aria-label="调整右侧面板宽度" aria-controls="work-artifact-preview" aria-orientation="vertical" tabindex="0"></div></div>':'';
  const products='<div class="v12-overview-body"><button type="button" class="v12-products-toggle" data-action="v12-products-toggle" aria-controls="v12-products-list" aria-expanded="'+panelProductsOpen+'">产物'+I('sidebarHeadingChevron',15)+'</button><div id="v12-products-list" class="v12-overview-body"'+(panelProductsOpen?'':' hidden')+'>'+
  (assets.length?'<div class="artifact-product-list">'+assets.map(artifactProductCard).join('')+'</div>':'<p class="v12-overview-empty">暂无内容</p>')+'</div></div>';
  return separator+'<aside id="work-artifact-preview" class="artifact-preview v12-preview'+(panelExpanded?' v12-expanded':'')+(activeAsset?'':' is-overview')+'" aria-label="右侧产物面板"><header class="v12-tabbar"><div class="v12-tabrail"><div class="v12-tabstrip" data-hide-overlay-scrollbars data-thread="'+E(threadId(t))+'" role="tablist" aria-label="已打开的产物">'+tabs+'</div><button type="button" class="v12-tab-scroll" data-tab-scroll="back" aria-label="向左浏览页签" hidden>'+I('left',15)+'</button><button type="button" class="v12-tab-scroll" data-tab-scroll="forward" aria-label="向右浏览页签" hidden>'+I('right',15)+'</button></div>'+
- assetMenu(allTurns)+sidebarTooltipButton('v12-panel-expand',panelExpanded?'还原预览':'扩大预览',panelExpanded?'previewRestore':'previewExpand','icon-btn thread-nav-action')+
+ sidebarTooltipButton('v12-tab-new',uiText('新标签页'),'plus','icon-btn thread-nav-action')+assetMenu(allTurns)+sidebarTooltipButton('v12-panel-expand',panelExpanded?'还原预览':'扩大预览',panelExpanded?'previewRestore':'previewExpand','icon-btn thread-nav-action')+
  sidebarTooltipButton('thread-files','关闭右侧面板','sidebarPanel','icon-btn thread-nav-action v12-panel-toggle')+'</header>'+toolbar+
  '<div class="preview-scroll'+(activeAsset?'" role="tabpanel':' panel-overview')+'">'+(activeAsset?previewContent(activeAsset.preview):products)+'</div></aside>';
 }
@@ -6262,15 +6289,19 @@ function v12Action(a,id){
   case 'v12-search-next':syncThreadSearch(1);break;
   case 'v12-search-close':toggleThreadSearch(false);break;
   case 'v12-asset-open':openAsset(id);break;
+  case 'v12-tab-new':showProductTab();break;
+  case 'v12-tab-select':
+   if(panelTabs.includes(id)){panelActive=id;render();ensurePreviewTabVisible()}
+   break;
   case 'v12-tab-close':closeAssetTab(id);break;
   case 'v12-panel-expand':panelExpanded=!panelExpanded;render();break;
-  case 'v12-products-toggle':
-   panelProductsOpen=!panelProductsOpen;
-   $('.v12-products-toggle')?.setAttribute('aria-expanded',String(panelProductsOpen));
-   $('#v12-products-list').hidden=!panelProductsOpen;break;
-  case 'v12-asset-all':
-   if(!active())break;
-   syncPanelThread(active());panelActive='';panelListTurn=t?.id||'';panelProductsOpen=true;conversationFilesOpen=true;render();break;
+  case 'v12-products-toggle':{
+   const list=panelLists.get(panelActive);if(!list)break;
+   list.expanded=!list.expanded;
+   $('.v12-products-toggle')?.setAttribute('aria-expanded',String(list.expanded));
+   $('#v12-products-list').hidden=!list.expanded;break;
+  }
+  case 'v12-asset-all':showProductTab(t?.id||'',true);break;
   case 'v12-asset-copy':case 'v12-asset-download':{
    const asset=assetFor(id);if(!asset){toast('此产物当前不可用');break;}
    if(a==='v12-asset-copy')copyTurn(asset.preview);
@@ -6349,7 +6380,7 @@ function sendMessageEdit(){
  const staleKey=key=>replaced.has(key.split('~')[0]);
  panelTabs=panelTabs.filter(key=>!staleKey(key));
  if(panelActive&&staleKey(panelActive))panelActive=panelTabs.at(-1)||'';
- if(replaced.has(panelListTurn))panelListTurn='';
+ for(const list of panelLists.values())if(replaced.has(list.turn))list.turn='';
  scrollNextTurn=true;
  if(replacement.phase==='plan')render();else launch(replacement);
 }
