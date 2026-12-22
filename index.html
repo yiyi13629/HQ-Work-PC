@@ -1253,6 +1253,8 @@ html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;
 .hq-web :is(.sidebar-top .icon-btn,.sidebar-toggle,.thread-nav-action):is(:hover,:focus-visible) {
   background:var(--neutral-03); color:var(--ink);
 }
+.hq-web .work-body:not(.sidebar-collapsed):has(> .work-side) { background:var(--sidebar-surface); }
+.hq-web .work-body:not(.sidebar-collapsed) > .work-side ~ .work-main { border-radius:12px 0 0 12px; }
 .hq-web .work-body.sidebar-collapsed > :is(.work-side,.sidebar-resize) { display:none; }
 .hq-web .work-body > .sidebar-toggle {
   position:absolute; inset-block-start:12px; inset-inline-start:16px; z-index:3;
