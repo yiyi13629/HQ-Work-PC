@@ -756,7 +756,9 @@ html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;
 /* Add a space on each occupied inline boundary; adjacent chips share one gap. */
 .composer-inline-tool[data-space-before] { margin-inline-start:8px; }
 .composer-inline-tool[data-space-after] { margin-inline-end:8px; }
-.composer-inline-tool:is(:hover,:focus-within) { background:var(--neutral-15); }
+.sent-skill { vertical-align:middle; }
+.sent-skill > svg { flex:none; }
+.composer-inline-tool:not(.sent-skill):is(:hover,:focus-within) { background:var(--neutral-15); }
 .composer-inline-tool > button {
   display:flex; align-items:center; min-width:0; height:24px; padding:0; border:0; background:transparent; color:inherit; border-radius:999px;
 }
@@ -3136,6 +3138,7 @@ function resultText(t){
  const uploaded=(t.files||[]).filter(f=>f.fileId&&!f.carried);
  const skipped=uploaded.filter(f=>f.status==='unreadable');
  if(skipped.length)return '已收到'+skipped.map(f=>'「'+f.name+'」').join('、')+'。当前原型仅演示这些附件的发送与查看，未解析其内容。';
+ if(t.skillName&&!t.prompt.trim()&&!t.authoring&&!uploaded.length)return '已选择「'+t.skillName+'」。请补充需要处理的内容或上传相关文件。';
  if(uploaded.length&&!t.prompt.trim())return '已收到'+uploaded.map(f=>'「'+f.name+'」').join('、')+'。你希望我如何处理？';
  if(t.authoring)return creatorReply(t);
  const preset=!t.files.length&&officePrompts.flatMap(x=>x[3]).find(([,prompt])=>prompt===t.prompt);
@@ -3170,7 +3173,7 @@ function launch(t){
  },650);
 }
 function hasMessage(){
- return (draft.trim()||files.some(f=>f.fileId))&&!files.some(f=>f.status==='reading');
+ return (draft.trim()||chosenSkill()||files.some(f=>f.fileId))&&!files.some(f=>f.status==='reading');
 }
 function newTask(){
  if(messageEdit)return;
@@ -3492,12 +3495,12 @@ function createTask(request,opts={}){
  const uploads=context.filter(f=>f.fileId&&!f.carried);
  const delivery=uploads.length&&(!request.trim()||uploads.some(f=>f.status==='unreadable'))?'chat':inferDelivery(request);
  const attachmentTitle=!request.trim()&&uploads.length?uploads[0].name:'';
- return {sentAt:new Date().toISOString(),threadId:opts.threadId,localFolder:opts.localFolder,output:delivery==='chat'?'chat':'file',id:typeof crypto.randomUUID==='function'?crypto.randomUUID():String(Date.now()),title:opts.title||attachmentTitle||(useSample==null?request.trim().slice(0,26):samples[useSample].title),prompt:request.trim(),sample:useSample,phase:'running',space:targetSpace,files:context,date:new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric'}),expert:x.id,expertName:x.name,members:x.members,mode:opts.mode||taskMode,skillId:skill?.id,skillName:skill?.name,format:delivery==='chat'?'txt':delivery,model:configuredModel,rules:[x.rules,skill?.rules,project?.rules,memory.on?memory.rules:''].filter(Boolean),parent:opts.parent,scheduled:opts.scheduled,cronSource:opts.cronSource};
+ return {sentAt:new Date().toISOString(),threadId:opts.threadId,localFolder:opts.localFolder,output:delivery==='chat'?'chat':'file',id:typeof crypto.randomUUID==='function'?crypto.randomUUID():String(Date.now()),title:opts.title||attachmentTitle||(!request.trim()&&skill?.name)||(useSample==null?request.trim().slice(0,26):samples[useSample].title),prompt:request.trim(),sample:useSample,phase:'running',space:targetSpace,files:context,date:new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric'}),expert:x.id,expertName:x.name,members:x.members,mode:opts.mode||taskMode,skillId:skill?.id,skillName:skill?.name,skillOffset:skill?Math.max(0,(opts.skillOffset??draftToolOffsets['skill:'+skill.id]??0)-(request.length-request.trimStart().length)):undefined,format:delivery==='chat'?'txt':delivery,model:configuredModel,rules:[x.rules,skill?.rules,project?.rules,memory.on?memory.rules:''].filter(Boolean),parent:opts.parent,scheduled:opts.scheduled,cronSource:opts.cronSource};
 }
 function startRequest(request,opts={}){
  const t=createTask(request,opts);if(!t)return;
  if(!opts.scheduled&&!opts.preserveDraft)clearCurrentDraft();else stashDraft();
- tasks.unshift(t);activeId=t.id;section='task';draft='';files=[];sample=null;draftToolOffsets={};excludedMaterials=[];skipPriorReply=false;scrollNextTurn=true;
+ tasks.unshift(t);activeId=t.id;section='task';draft='';files=[];sample=null;selectedSkill='none';draftToolOffsets={};excludedMaterials=[];skipPriorReply=false;scrollNextTurn=true;
  if(t.mode==='先出计划'){t.phase='plan';save();render()}else launch(t);
 }
 function recordEvent(event,object,result='通过'){
@@ -4405,7 +4408,7 @@ function resetComposer(){
  taskMode='执行任务';space='个人工作区';localFolder='';shortcutId='';
 }
 function configureComposer(t){
- draftToolOffsets={};draft='';files=[];sample=null;selectedSkill=t.skillId||'';expertId=t.expert||'general';
+ draftToolOffsets={};draft='';files=[];sample=null;selectedSkill='none';expertId=t.expert||'general';
  taskMode=t.mode||(isChat(t)?'直接问答':'执行任务');space=groupOf(t)?.name||'个人工作区';
  localFolder=threadRoot(t)?.localFolder||'';shortcutId='';
  modelName=t.model||modelName;
@@ -4414,13 +4417,14 @@ function submitConversation(){
  const root=section==='task'&&active()?threadRoot(active()):null;
  const prior=priorFor(), rows=plannedMaterials(prior);
  if(!materialSubmission(rows,draft))return;
- const authorKind=(root&&historyScope(root)?root.authoring?.kind:null)||chosenSkill()?.creator;
- if(authorKind){creatorSubmission(draft,authorKind,root);return}
+ const skill=chosenSkill();
+ const authorKind=skill?skill.creator:(root&&historyScope(root)?root.authoring?.kind:null);
+ if(authorKind){creatorSubmission(draft,authorKind,root,files);return}
  const context=rows.map(({f,origin})=>f.fileId?{...f,carried:origin!=='本轮添加'}:{...f});
  const carry=prior&&finished(prior)&&historyScope(prior)&&!skipPriorReply&&prior.files.every(f=>(f.fileId&&f.status==='unreadable')||context.some(x=>materialKey(x)===materialKey(f)));
  const parent=carry?{title:prior.title,body:resultText(prior),prompt:prior.prompt}:root&&root===cronPreview?{title:root.title,prompt:root.prompt,body:root.demoReply||root.prompt}:undefined;
  const preview=!!root&&root===cronPreview;
- startRequest(draft,{threadId:preview?undefined:root?.id,...(preview?{cronSource:root.cronSource,title:root.title}:{}),localFolder,files:context,exactMaterials:true,...(root?{sample:null,parent}:{} )});
+ startRequest(draft,{skillId:skill?.id||null,threadId:preview?undefined:root?.id,...(preview?{cronSource:root.cronSource,title:root.title}:{}),localFolder,files:context,exactMaterials:true,...(root?{sample:null,parent}:{} )});
 }
 function showTask(id){
  stashDraft();
@@ -4960,6 +4964,14 @@ function renderMessageEdit(t){
   '<button type="button" class="secondary" data-action="v12-reedit-cancel">取消</button>'+
   '<button type="submit" class="primary"'+(disabled?' disabled':'')+'>发送</button></div></form>';
 }
+function sentPrompt(t){
+ const text=t.prompt||'';
+ if(!t.skillName)return E(text);
+ const at=Math.min(t.skillOffset||0,text.length);
+ const before=text.slice(0,at),after=text.slice(at);
+ return E(before)+'<span class="composer-inline-tool sent-skill"'+(/\S$/.test(before)?' data-space-before':'')+(/^\S/.test(after)?' data-space-after':'')+'>'+
+  I('hubSkill',16)+'<span class="draft-tool-label">'+E(t.skillName)+'</span></span>'+E(after);
+}
 function renderTurn(t,latest){
  if(!historyScope(t))return '<article class="conversation-turn withdrawn-turn" data-turn="'+E(t.id)+'"><p>源资料访问权限已变更，本轮提问、回复和产物暂不可查看。</p>'+turnTime(t)+'</article>';
  if(t.withdrawn)return '<article class="conversation-turn withdrawn-turn" data-turn="'+E(t.id)+'"><p>这条消息已撤回</p></article>';
@@ -4972,7 +4984,7 @@ function renderTurn(t,latest){
  const userActions='<div class="quick-actions user-actions message-actions"'+(latest&&!final?' data-latest':'')+'>'+
   turnTime(t,'user')+quickIcon('v12-user-copy','复制提问','copyImage',t.id,true)+quickIcon('v12-reedit','编辑消息','groupEdit',t.id,true)+'</div>';
  const attachments=compactMaterialChips(sentFiles(t),t.id);
- const request=attachments+(messageEdit?.id===t.id?renderMessageEdit(t):t.prompt?.trim()?'<div class="user-request">'+E(t.prompt)+'</div>'+userActions:'<div class="quick-actions user-actions message-actions">'+turnTime(t,'user')+'</div>');
+ const request=attachments+(messageEdit?.id===t.id?renderMessageEdit(t):(t.prompt?.trim()||t.skillName)?'<div class="user-request">'+sentPrompt(t)+'</div>'+(t.prompt?.trim()?userActions:'<div class="quick-actions user-actions message-actions">'+turnTime(t,'user')+'</div>'):'<div class="quick-actions user-actions message-actions">'+turnTime(t,'user')+'</div>');
  return '<article class="conversation-turn" data-turn="'+E(t.id)+'">'+request+'<div class="assistant-heading"><strong>'+E(t.expertName||'HQ Work')+'</strong></div><div class="assistant-message">'+body+(links?'<div class="turn-meta-links">'+links+'</div>':'')+(final?turnActions(t,latest):'')+'</div></article>';
 }
 function taskPage(t){
@@ -5154,7 +5166,8 @@ function v5Action(a,id){
    break}
   case 'turn-revise':{
    const t=tasks.find(x=>x.id===id);if(!historyScope(t))break;
-   configureComposer(t);draft=t.prompt;
+   configureComposer(t);draft=t.prompt;selectedSkill=t.skillId||'none';
+   if(t.skillId)draftToolOffsets['skill:'+t.skillId]=t.skillOffset||0;
    files=t.files.filter(f=>!f.blocked&&(!f.sourceId||[...knowledgeCatalog(),...connectedCatalog()].some(x=>x.id===f.sourceId)));
    render();$('#prompt')?.focus();break}
   default:return false;
@@ -6173,7 +6186,7 @@ function sendMessageEdit(){
  const parent=previous?{title:previous.title,prompt:previous.prompt,body:resultText(previous)}:undefined;
  const replacement=createTask(prompt,{
   title:original.title,threadId:original.threadId,localFolder:original.localFolder,
-  mode:original.mode,expert:original.expert,model:original.model,skillId:original.skillId||'',
+  mode:original.mode,expert:original.expert,model:original.model,skillId:original.skillId||'',skillOffset:original.skillOffset,
   space:groupOf(original)?.name||original.space,files:original.files,exactMaterials:true,sample:null,parent
  });
  if(!replacement)return;
@@ -6554,17 +6567,17 @@ function creatorCard(t){
  const entries=Object.entries(creatorFields[a.kind]).filter(([key])=>a.fields[key]);
  return '<div class="author-card"><strong>'+creatorKinds[a.kind].label+'草稿</strong><dl>'+entries.map(([key,[label]])=>'<dt>'+E(label)+'</dt><dd>'+E(a.fields[key])+'</dd>').join('')+'</dl>'+act('v16-save-author','保存到我的'+creatorKinds[a.kind].label,'check','primary',t.id)+'</div>';
 }
-function creatorSubmission(request,kind,current){
+function creatorSubmission(request,kind,current,attachments){
  const all=current?turnsFor(current):[],thread=all.filter(x=>x.authoring&&!x.withdrawn);
  if(all.some(t=>t.authoring?.savedId)){toast('这项资源已保存。如需另建，请从资源页发起。');return}
  const spec=creatorKinds[kind], prior=thread.at(-1)?.authoring.fields||{}, next=creatorFieldsFrom(kind,request);
  const missing=creatorMissing(kind,prior);
  if(!Object.keys(next).length&&missing.length===1&&!/[：:〔〕]/.test(request))next[missing[0]]=request.trim().slice(0,6000);
  const fields={...prior,...next};
- const t=createTask(request,{title:spec.name,threadId:current?threadId(current):undefined,skillId:spec.id,mode:'执行任务',sample:null,space:'个人工作区',files:[]});
+ const t=createTask(request,{title:spec.name,threadId:current?threadId(current):undefined,skillId:spec.id,mode:'执行任务',sample:null,space:'个人工作区',files:structuredClone(attachments),exactMaterials:true});
  if(!t)return;
  Object.assign(t,{output:'chat',format:'txt',authoring:{kind,fields},expertName:'HQ Work · '+spec.name});
- clearCurrentDraft();tasks.unshift(t);activeId=t.id;section='task';draft='';files=[];sample=null;selectedSkill=spec.id;scrollNextTurn=true;launch(t);
+ clearCurrentDraft();tasks.unshift(t);activeId=t.id;section='task';draft='';files=[];sample=null;selectedSkill='none';scrollNextTurn=true;launch(t);
 }
 function saveCreator(t){
  if(!t?.authoring||!finished(t)||section!=='task'||threadId(t)!==threadId(active())||!userEnabled())return;
