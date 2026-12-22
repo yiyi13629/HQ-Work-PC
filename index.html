@@ -338,6 +338,7 @@ html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;
 @media (hover:none){.cron-card .cron-card-actions > button.cron-icon{opacity:1;pointer-events:auto}}
 .cron-card:has(.cron-menu[open]){z-index:3}
 .cron-card .cron-menu.above .cron-pop{top:auto;bottom:calc(100% + 4px)}
+.hq-web #sidebar-group-menu .composer-option:disabled{color:var(--neutral-25);cursor:not-allowed}
 .hq-web .cron-card .cron-pop .composer-option[data-action=cron-delete-task]{color:var(--dialog-danger)}
 .cron-card .cron-prompt-preview{margin:2px 0 0;color:var(--quiet);line-height:18px;font-size:13px}
 .cron-card-foot{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;margin-top:16px;border-top:.5px solid var(--line);padding-top:var(--cron-footer-inset);color:var(--neutral-45);font-size:13px;line-height:21px}
@@ -1980,6 +1981,7 @@ cronRunDone:'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',
 cronRunFailed:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',
 cronRunStopped:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/>',
 sendArrow:'<path d="M10.7 3.1a1.5 1.5 0 0 1 2.6 0l8.35 15.3a1.25 1.25 0 0 1-1.6 1.77L12 16.7l-8.05 3.47a1.25 1.25 0 0 1-1.6-1.77Z" fill="currentColor" stroke="none"/>',
+cronPause:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9v6m5-6v6"/>',
 cronPlay:'<path d="M6 4.8a1.2 1.2 0 0 1 1.8-1L20 11a1.2 1.2 0 0 1 0 2L7.8 20.2A1.2 1.2 0 0 1 6 19.2Z"/>',
 cronNext:'<path d="m4 4 16 8-16 8 3-8-3-8Z"/>',
 scheduledAlarm:'<g transform="translate(12 12) scale(1.09) translate(-12 -12)"><circle cx="12" cy="12" r="8.4"/><path d="m9 12 2 2 4-4M5.5 2.8 2.8 5.5m15.7-2.7 2.7 2.7M6 18.3l-1.9 2.6m13.9-2.6 1.9 2.6"/></g>',
@@ -2684,6 +2686,8 @@ const englishUI={
  "搜索运行记录": "Search run history",
  "按计划时间自动执行任务，在任意对话中描述你想做的事，即可快速创建。": "Automate tasks on a schedule. Describe a task in any conversation to create one.",
  "进行中": "Active",
+ "暂停": "Pause",
+ "恢复": "Resume",
  "已暂停": "Paused",
  "已到期": "Expired",
  "批量管理": "Manage batch",
@@ -3301,7 +3305,12 @@ document.addEventListener('click',async ev=>{
    case 'task-back':go('history');break;
   case 'all-skills':setResourcePage('skills');break;
   case 'sample':selectedSkills=[];chooseSample(Number(id));break;
-  case 'task':showTask(id);break;
+  case 'task':{
+   const t=sidebarThread(id);
+   if(t?.sidebarExample)openCronThread(threadSchedule(t));
+   else showTask(id);
+   break;
+  }
   case 'result-open':openPreview(id);break;
   case 'space':openSpaces();break;
   case 'space-personal':case 'space-pilot':space=action==='space-personal'?'个人工作区':'数科试点工作区';closeDialog();render();break;
@@ -4444,6 +4453,7 @@ function markViewedConversationRead(){
  save();
 }
 function historyStatus(t){
+ if(threadSchedule(t))return {label:uiText('定时任务'),content:I('clock',16)};
  const turns=turnsFor(t).filter(turn=>!turn.withdrawn);
  if(turns.some(turn=>turn.phase==='running'))return {label:'运行中',content:composerLoadingIcon()};
  if(turns.some(turn=>turn.unreadUpdate))return {label:'有未读更新',content:'<span class="history-unread-dot" aria-hidden="true"></span>'};
@@ -4481,6 +4491,8 @@ function conversationHeads(includeArchived=false){
 function groupOf(t){
  const root=threadRoot(t);
  if(!root)return null;
+ const plan=threadSchedule(root);
+ if(plan)return projects.find(p=>p.name===plan.space)||null;
  if(Object.hasOwn(groupAssignments,root.id))return projects.find(p=>p.id===groupAssignments[root.id])||null;
  return projects.find(p=>p.name===root.space)||null;
 }
@@ -4920,8 +4932,20 @@ function openSidebarSearch(){
 $('#dialog').addEventListener('click',event=>{
  if(event.target.id==='dialog'&&event.target.querySelector('.sidebar-search-shell'))closeDialog();
 });
+// 只在侧栏补充示例入口，沿用已有计划和运行记录，不生成试跑或重复会话。
+const sidebarPlanIds=['plan-demo-monthly','cron1','plan-demo-meetings'];
+function sidebarPlanExample(key){
+ const plan=schedules.find(s=>s.id===key);
+ if(!plan||!userEnabled())return null;
+ const run=visibleCronRuns().find(r=>r.scheduled===key);
+ return {id:'sidebar-plan:'+key,sidebarExample:true,scheduled:key,title:plan.name,space:plan.space,sentAt:run?.sentAt};
+}
 function sidebarNavigation({fixedMenu=false}={}){
  const heads=conversationHeads();
+ const represented=new Set(heads.map(t=>threadSchedule(t)?.id));
+ const examples=sidebarPlanIds.filter(id=>!represented.has(id)).map(sidebarPlanExample).filter(Boolean);
+ const firstOlder=heads.findIndex(t=>!(Date.parse(recentTurn(t).sentAt)>cronExampleBase));
+ heads.splice(firstOlder<0?heads.length:firstOlder,0,...examples);
  const menu='<div class="sidebar-nav">'+menuItems.map(renderNavItem).join('')+'</div>';
  const lists=pinnedGroupNavigation(heads)+recentNavigation(heads.filter(t=>!t.groupPinned))+groupNavigation(heads);
  return (fixedMenu?menu:'')+'<div class="sidebar-scroll">'+(fixedMenu?'':menu)+lists+'</div>';
@@ -5423,7 +5447,7 @@ function recentNavigation(recent){
 }
 function recentRow(t){
  const {label,content}=historyStatus(t);
- const row='<button class="nav-item history-item '+(threadId(active())===t.id&&section==='task'?'selected':'')+'" data-action="task" data-id="'+E(t.id)+'"><span>'+E(historyTitle(t))+'</span>'+
+ const row='<button class="nav-item history-item '+(section==='task'&&(threadId(active())===t.id||t.sidebarExample&&threadSchedule(active())?.id===t.scheduled)?'selected':'')+'" data-action="task" data-id="'+E(t.id)+'"><span>'+E(historyTitle(t))+'</span>'+
  '<small class="history-status" aria-label="'+E(label)+'">'+content+'</small></button>';
  return '<div class="group-thread-row">'+row+'<button type="button" class="icon-btn group-thread-more" data-action="group-thread-more" data-id="'+E(t.id)+'" aria-label="更多会话操作" aria-expanded="false" aria-controls="sidebar-group-menu">'+I('dots',17)+'</button></div>';
 }
@@ -5445,10 +5469,18 @@ function openSidebarGroupMenu(trigger){
  if(wasOpen)return;
  hideSidebarTooltip();
  groupMenuTrigger=trigger;
- const thread=trigger.dataset.action==='group-thread-more'?tasks.find(t=>t.id===trigger.dataset.id):null;
+ const thread=trigger.dataset.action==='group-thread-more'?sidebarThread(trigger.dataset.id):null;
  groupMenu.setAttribute('aria-label',uiText(thread?'更多会话操作':'更多分组操作'));
  const regular=thread&&!thread.scheduled&&!thread.cronSource;
- const actions=thread?[
+ const plan=thread&&threadSchedule(thread);
+ const expired=plan&&cronExpired(plan);
+ const actions=plan?[
+  ['cron-run','立即运行','cronPlay',expired||tasks.some(t=>t.scheduled===plan.id&&t.phase==='running'&&!t.withdrawn)],
+  ['cron-toggle',plan.on?'暂停':'恢复',plan.on?'cronPause':'cronPlay',expired],
+  ['cron-edit','编辑','groupEdit'],
+  ['group-thread-move','分组','folder'],
+  ['cron-delete-task','删除','trash']
+ ]:thread?[
   ['group-thread-rename','重命名','groupEdit'],
   ['group-thread-pin',thread.groupPinned?'取消置顶':'置顶',''+(thread.groupPinned?'groupUnpin':'pin')],
   ...(regular?[
@@ -5462,8 +5494,9 @@ function openSidebarGroupMenu(trigger){
   ['project-edit','编辑分组','groupEdit'],
   ['group-remove','移除分组','trash'],
  ];
- groupMenu.innerHTML=actions.map(([action,label,icon])=>
-  (['group-remove','group-thread-move','group-thread-archive'].includes(action)||(action==='group-thread-delete'&&!regular)?'<hr>':'')+'<button type="button" class="composer-option" data-action="'+action+'" data-id="'+E(trigger.dataset.id)+'"'+
+ const separators=plan?['cron-edit','cron-delete-task']:regular?['group-thread-move','group-thread-archive']:['group-remove','group-thread-delete'];
+ groupMenu.innerHTML=actions.map(([action,label,icon,disabled])=>
+  (separators.includes(action)?'<hr>':'')+'<button type="button" class="composer-option" data-action="'+action+'" data-id="'+E(action.startsWith('cron-')?String(plan.id):trigger.dataset.id)+'"'+(disabled?' disabled':'')+
   (action==='group-thread-move'?' aria-expanded="false" aria-controls="thread-move-picker"':'')+'>'+I(icon,16)+'<span>'+label+'</span>'+
   (action==='group-thread-move'?popupRowEnd('down'):'')+'</button>').join('');
  localizeUI(groupMenu);
@@ -5473,7 +5506,7 @@ function openSidebarGroupMenu(trigger){
  const width=groupMenu.offsetWidth,height=groupMenu.offsetHeight;
  groupMenu.style.left=Math.max(8,Math.min(rect.left,innerWidth-width-8))+'px';
  groupMenu.style.top=(rect.bottom+height+6<=innerHeight?rect.bottom+6:Math.max(8,rect.top-height-6))+'px';
- groupMenu.querySelector('button')?.focus({preventScroll:true});
+ groupMenu.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
 }
 document.addEventListener('pointerdown',ev=>{
  if(groupMenuTrigger&&!groupMenu.contains(ev.target)&&!movePicker.contains(ev.target)&&!ev.target.closest('.group-more,.group-thread-more'))closeSidebarGroupMenu();
@@ -5550,7 +5583,9 @@ function pickThreadGroup(choice,id){
 function moveThread(id,groupId){
  const t=sidebarThread(id),p=projects.find(x=>x.id===groupId);
  if(!t||!p)return;
- groupAssignments[id]=p.id;
+ const plan=threadSchedule(t);
+ if(plan&&plan.space!==p.name&&!cronSaved(schedules.map(s=>s===plan?{...s,space:p.name}:s)))return;
+ if(!t.sidebarExample)groupAssignments[id]=p.id;
  put('hq-thread-groups-v5',groupAssignments);
  t.localFolder='';
  const name=p.name;
@@ -5569,6 +5604,7 @@ function setThreadArchive(id,on){
  toast(on?'已归档':'已取消归档');
 }
 function sidebarThread(id){
+ if(id.startsWith('sidebar-plan:'))return sidebarPlanExample(id.slice('sidebar-plan:'.length));
  const t=tasks.find(turn=>turn.id===id);
  return t&&threadId(t)===t.id?t:null;
 }
@@ -6965,7 +7001,7 @@ function historyScope(t){
  return !!t&&userEnabled()&&turnMaterialsAllowed(t);
 }
 function historyTitle(t){
- return t?(historyScope(t)?(t.conversationTitle||t.title):'受限会话'):'会话';
+ return t?(historyScope(t)?(threadSchedule(t)?.name||t.conversationTitle||t.title):'受限会话'):'会话';
 }
 function materialProblem(f){
  if(!canUseMaterial(f))return '权限不足或资料已撤权';
