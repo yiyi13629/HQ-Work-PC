@@ -2407,7 +2407,7 @@ html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;
 /* Add a space on each occupied inline boundary; adjacent chips share one gap. */
 .composer-inline-tool[data-space-before] { margin-inline-start:8px; }
 .composer-inline-tool[data-space-after] { margin-inline-end:8px; }
-.composer-inline-tool:is(:hover,:focus-within) { background:var(--neutral-15); }
+.composer-inline-tool:not(.sent-skill):is(:hover,:focus-within) { background:var(--neutral-15); }
 .composer-inline-tool > button {
   display:flex; align-items:center; min-width:0; height:24px; padding:0; border:0; background:transparent; color:inherit; border-radius:999px;
 }
@@ -3523,9 +3523,10 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .sb-logo img{width:116px;height:auto}
 [data-theme=dark] .sb-logo img{background:var(--ink);border-radius:6px;padding:2px}
 .kbScroll>.nav-sec:first-child{cursor:default;color:var(--quiet)}
-.wb .topbar{height:auto;padding:24px 24px 20px}
+.wb,.kbLibrary{--page-top:56px;--page-side:24px;--page-bottom:32px}
+.wb .topbar{flex:none;height:auto;padding:var(--page-top) var(--page-side) 20px}
 .wb .topbar h1{margin:0;color:var(--ink);font-size:24px;font-weight:650;line-height:34px}
-.wb .content{padding-top:0;display:flex;flex-direction:column;overflow:hidden}
+.wb .content{padding:0 var(--page-side) var(--page-bottom);display:flex;flex-direction:column;overflow:hidden}
 .wb .tbl-wrap{min-height:0;overflow:auto}
 .wb .tbl{min-width:760px}
 .wb .tbl tr>:first-child{padding-left:18px}
@@ -3537,7 +3538,7 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .inlineDirectory .lsp-empty{font-size:13px;text-align:center;overflow-wrap:anywhere;padding:24px 8px}
 .inlineDirectory [hidden]{display:none}
 .wb .tbl thead{position:sticky;top:0;z-index:2;background:var(--surface)}
-.wb .tbl:has([data-act=rv-pass]) .right,.wb .tbl th.right{text-align:left}
+.wb .tbl tbody tr:last-child td{border-bottom:0}
 .wb .tbl .attachment-type-icon{flex:0 0 16px;width:16px;height:19px;border-radius:3px}
 .wb .tbl .attachment-type-icon::after{width:5px;height:5px}
 .wb .tbl .attachment-type-icon svg{width:calc(var(--file-symbol-size)*.72);height:calc(var(--file-symbol-size)*.72)}
@@ -3655,8 +3656,8 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
     opacity:0; pointer-events:none;
   }
 }
-.kbLibrary{border-top:48px solid var(--surface)}
-.kbLibrary .lib-body{--cron-ink:var(--ink);--cron-line:var(--neutral-15);width:min(100%,1040px);padding:0 clamp(16px,3vw,28px) 32px}
+.kbLibrary{border-top:calc(var(--page-top) - 8px) solid var(--surface)}
+.kbLibrary .lib-body{--cron-ink:var(--ink);--cron-line:var(--neutral-15);width:100%;padding:0 var(--page-side) var(--page-bottom)}
 .kbLibrary .libhead{position:sticky;top:0;padding:8px 0 0;z-index:12}
 .kbLibrary .libHeading{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 280px}
 .kbLibrary h1{font-size:24px;line-height:34px;font-weight:600;overflow-wrap:anywhere}
@@ -3671,7 +3672,7 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .kbScroll .sidebar-section-heading{padding:16px 0 4px 8px;gap:0;cursor:default}
 .kbScroll .sidebar-section-toggle{flex:1}
 .kbScroll .sidebar-section-actions .icon-btn{display:grid;place-items:center;height:28px}
-#pickedFiles,.tm-name,.kbScroll .sb-group{--kb-folder-tab:#ed9b00;--kb-folder-face:#ffc72c;gap:6px}
+#pickedFiles,.sent-skill,.tm-name,.kbScroll .sb-group{--kb-folder-tab:#ed9b00;--kb-folder-face:#ffc72c;gap:6px}
 .kbScroll .sb-group .caret{width:16px;height:24px;translate:2px 0}
 .kbScroll .sb-group[aria-expanded=true] .caret svg{rotate:90deg}
 .kbScroll .caret:hover{color:var(--ink)}
@@ -3679,7 +3680,7 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .kbScroll .sidebar-section-heading .sidebar-section-toggle svg{opacity:0}
 .kbScroll .sidebar-section-heading:is(:hover,:has(:focus-visible)) .sidebar-section-toggle svg,.kbScroll .sidebar-section-toggle[aria-expanded=false] svg{opacity:1}
 @container(max-width:580px){.kbLibrary .cron-head .cron-tools{width:100%}.kbLibrary .kbSharedSearch{flex:1}}
-@media(max-height:520px){.kbLibrary{border-top:8px solid var(--surface)}.kbLibrary .libhead{position:static}.kbLibrary .libhead .cron-filter-bar{margin-top:16px}}
+@media(max-height:520px){.wb,.kbLibrary{--page-top:16px}.kbLibrary .libhead{position:static}.kbLibrary .libhead .cron-filter-bar{margin-top:16px}}
 </style>
 <style>
 .kbAI .homeTools{position:absolute;top:0;right:16px;height:var(--top-nav-height,52px);display:flex;align-items:center;z-index:10}
@@ -3747,7 +3748,22 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .tm-tbl .tm-ico{display:flex}
 .tbl.tm-tbl .right{text-align:left;white-space:nowrap;width:1%}
 .tbl.tm-tbl th.right{padding-left:16px}
-.srcNote{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.kbAI .user-request .sent-skill{height:20px;font-size:13px;line-height:20px;vertical-align:top;position:relative;top:1px;max-width:calc(100% - 16px)}
+.sent-skill>svg{flex:none}
+.sent-skill .attachment-type-icon{flex:none;width:12px;height:14px;border-radius:2px}
+.sent-skill .attachment-type-icon::after{width:4px;height:4px}
+.sent-skill .attachment-type-icon svg{width:7px;height:7px}
+.kbAI .assistant-text .citeTag{display:inline-flex;align-items:center;vertical-align:middle;gap:3px;margin-inline:2px;padding:0 6px;height:18px;border-radius:999px;background:var(--neutral-05);color:var(--muted);font-size:12px;line-height:16px;white-space:nowrap;max-width:100%}
+.kbAI .citeTag .citeName{overflow:hidden;text-overflow:ellipsis;max-width:6em}
+.kbAI .citeTag:is(:hover,:focus-visible){background:var(--neutral-08);color:var(--ink)}
+.kbAI .citeTag svg,.citeCard svg{flex:none;color:var(--quiet)}
+.citeCard[popover]{position:fixed;inset:auto;margin:0;width:min(300px,calc(100vw - 24px));padding:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px var(--neutral-08),0 2px 5px var(--neutral-05);font-size:12px;line-height:19px;overflow-wrap:anywhere}
+.citeCard strong{display:flex;align-items:baseline;gap:6px;color:var(--ink);font-size:13px;line-height:20px;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
+.citeCard .excerpt{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.kbAI .assistant-text .policyTitle{font-size:18px;line-height:28px;margin:0 0 8px;font-weight:600}
+.policyPreview{line-height:1.75;white-space:normal}
+.policyPreview ul{list-style:disc;padding-left:20px}
+.policyPreview li{margin-top:8px}
 </style><style>
 .sb .personalNav{margin-inline:0}
 .sb .personalNav .nav-item{padding-left:10px}
@@ -4457,29 +4473,90 @@ function pageWorkbench(){
         '<td><div class="c-title">'+ftIcon(d.ft)+'<span class="t">'+esc(d.t)+'</span></div></td>'+
         '<td class="muted">通用类</td><td>'+statusTag(d.status)+'</td>'+
         '<td class="muted mono">'+esc(fmtTime(d.upd))+'</td>'+
-        '<td class="right" style="position:relative">'+
-          '<span class="btn btn-ghost btn-sm" data-act="row-menu" data-id="'+d.id+'">'+ic('more','ic-14')+'</span>'+
-          (S.rowMenu===d.id?'<div class="row-menu" data-act="stop">'+
-            '<div class="mi" data-act="approve" data-id="'+d.id+'">'+ic('shield','ic-14')+'查看审批信息</div>'+
-          '</div>':'')+
-        '</td></tr>').join('')
-      : '<tr><td colspan="5"><div class="empty">暂无知识</div></td></tr>';
-  const head = '<th style="width:46%">知识名称</th><th style="width:18%">知识库</th><th style="width:14%">状态</th><th style="width:18%">上传时间</th><th style="width:60px"></th>';
+        '</tr>').join('')
+      : '<tr><td colspan="4"><div class="empty">暂无知识</div></td></tr>';
+  const head = '<th style="width:46%">知识名称</th><th style="width:18%">知识库</th><th style="width:14%">状态</th><th style="width:22%">上传时间</th>';
   return '<div class="main wb resource-market"><div class="topbar"><h1>我的上传</h1></div>'+
     '<div class="content"><div class="tbl-wrap"><table class="tbl"><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div></div></div>';
 }
 
 /* ==================== 问AI ==================== */
+const policyFile='华强方特集团考勤及休假管理规定（2026修订版）.docx'
+const policyIntro='制度编码为 HQW/GA/048G–2026，由集团办公室起草，适用于集团深圳本部各公司，各地项目公司可参照执行；自发布之日起实施，2025修订版同时废止。'
+const policyPoints=[
+ ['管理职责',''],
+ ['弹性工作制与打卡要求','含未打卡的处理'],
+ ['违纪认定与薪酬扣减','迟到、早退等情形的认定及扣减标准'],
+ ['加班审批','加班须在加班前填写申请并提交审批'],
+ ['各类假期标准与待遇','事假、奖励假、育儿假、独生子女父母护理假等'],
+ ['请假审批权限分级','按管理干部级别区分无薪假、带薪假审批权限']
+]
+const citationSummaries={
+ policy:'华强方特集团2026修订版考勤及休假管理规定，明确打卡、违纪扣薪、各类假期标准与请假审批权限流程。\n该文件为华强方特集团2026年修订版考勤及休假管理规定（制度编码HQW/GA/048G–2026），由集团办公室起草，适用于集团深圳本部各公司，各地项目公司可参照执行。',
+ d1:'介绍集团业务板块及各板块的主要职能。',
+ d2:'集团简介、企业文化和品牌对外介绍。',
+ d3:'秒通 OA 系统的考勤记录、异常处理和确认流程。',
+ d7:'考勤数据采集、月度核算与绩效评价的衔接方式。',
+ d6:'团队、知识库及知识密级的权限设计与继承规则。',
+ d10:'介绍成员授权、部门授权与最终权限的页面展示方式。'
+}
+function citationName(id){
+ if(id==='policy')return policyFile
+ const d=DOCMAP[id]
+ return d.t+'.'+({doc:'docx',ppt:'pptx'}[d.ft]||d.ft)
+}
+function cite(id){
+ const name=citationName(id),at=name.lastIndexOf('.')
+ const action=id==='policy'?'data-act="modal" data-modal="policy-preview"':'data-act="open-doc" data-id="'+id+'"'
+ return '<button class="citeTag" data-cite="'+id+'" '+action+' aria-label="'+esc(name)+'">'+I('book',12)+'<span class="citeName">'+esc(name.slice(0,at))+'</span>'+esc(name.slice(at))+'</button>'
+}
+function policyBody(withCites){
+ const tag=withCites?cite('policy'):''
+ return '<p>'+policyIntro+tag+'</p><p>主要内容涵盖：'+tag+'</p><ul>'+policyPoints.map(([label,value])=>'<li><strong>'+label+'</strong>'+(value?'：'+value+tag:'')+'</li>').join('')+'</ul>'
+}
+function bindCitations(stream){
+ const card=document.createElement('div')
+ card.className='citeCard'
+ card.popover='manual'
+ card.setAttribute('role','tooltip')
+ stream.append(card)
+ let active,timer
+ function hide(){clearTimeout(timer);active=null;card.hidePopover()}
+ function leave(){timer=setTimeout(hide,160)}
+ function show(button){
+   clearTimeout(timer)
+   active=button
+   const id=button.dataset.cite
+   card.innerHTML='<strong>'+I('book',14)+esc(citationName(id))+'</strong>Summary<div class="excerpt">'+esc(citationSummaries[id])+'</div>'
+   card.showPopover()
+   const r=button.getBoundingClientRect(),gap=8
+   const below=innerHeight-r.bottom,above=r.top
+   card.style.maxHeight=Math.max(64,Math.max(above,below)-2*gap)+'px'
+   card.style.left=Math.max(gap,Math.min(r.left,innerWidth-card.offsetWidth-gap))+'px'
+   card.style.top=(below>=card.offsetHeight+2*gap||below>=above?r.bottom+gap:r.top-card.offsetHeight-gap)+'px'
+ }
+ for(const button of stream.querySelectorAll('[data-cite]')){
+   button.onpointerenter=button.onfocus=()=>show(button)
+   button.onpointerleave=button.onblur=leave
+   button.onclick=hide
+ }
+ card.onpointerenter=()=>clearTimeout(timer)
+ card.onpointerleave=leave
+ stream.addEventListener('scroll',()=>{if(active)hide()})
+ stream.addEventListener('keydown',e=>{if(e.key==='Escape')hide()})
+}
 function aiAnswer(q){
-  const k = q||'';
-  if(k.indexOf('考勤')>=0||k.indexOf('绩效')>=0){
+ const k=q||''
+ if(/考勤|休假|请假|打卡/.test(k)){
+   return {html:'<h3 class="policyTitle">一、《华强方特集团考勤及休假管理规定（2026修订版）》</h3>'+policyBody(true)}
+ }
+  if(k.indexOf('绩效')>=0){
     return {
       html:'<p>根据知识库中的《秒通考勤与绩效管理实践》《秒通OA系统员工手册》，考勤与绩效的核心链路如下：</p>'+
-        '<ul><li><strong>数据采集</strong>：考勤记录实时同步，自动关联打卡、异常处理、请假/加班等数据，形成考勤台账。</li>'+
-        '<li><strong>月度核算</strong>：支持自定义结算公式与报表模板，适配跨地区、多组织的差异化业务诉求；核算无误后可一键自动生成月度考勤汇总表。</li>'+
+        '<ul><li><strong>数据采集</strong>：考勤记录实时同步，自动关联打卡、异常处理、请假/加班等数据，形成考勤台账。'+cite('d3')+'</li>'+
+        '<li><strong>月度核算</strong>：支持自定义结算公式与报表模板，适配跨地区、多组织的差异化业务诉求；核算无误后可一键自动生成月度考勤汇总表。'+cite('d7')+'</li>'+
         '<li><strong>结果确认</strong>：电子考勤条确认后，员工线上查看明细并确认，考勤结果自动流转至绩效评价环节。</li></ul>'+
-        '<p>如需查看完整流程与字段定义，可打开下方引用的知识原文。</p>',
-      cites:[{id:'d7',t:'秒通考勤与绩效管理实践',p:'集团知识库'},{id:'d3',t:'秒通OA系统员工手册',p:'集团知识库'}]
+        ''
     };
   }
   if(k.indexOf('权限')>=0){
@@ -4487,19 +4564,17 @@ function aiAnswer(q){
       html:'<p>知识库中的权限体系分为三层，优先级为<strong>个人 &gt; 按部门 &gt; 继承团队</strong>：</p>'+
         '<ul><li><strong>团队权限</strong>：团队成员默认继承团队权限，可在新建知识库时选择“继承团队权限”。</li>'+
         '<li><strong>知识库权限</strong>：支持按部门或按成员授权，可选仅查看 / 可编辑 / 可管理。</li>'+
-        '<li><strong>知识密级</strong>：公开、内部、受控三级，受控知识仅授权成员可见。</li></ul>'+
-        '<p>同一成员同时命中个人权限与部门权限时，取更高的一档：个人【可管理】+ 部门【仅查看】→ 最终为【可管理】。</p>',
-      cites:[{id:'d6',t:'权限模块设计方案',p:'集团知识库'},{id:'d10',t:'权限页面如何展示',p:'集团知识库'}]
+        '<li><strong>知识密级</strong>：公开、内部、受控三级，受控知识仅授权成员可见。'+cite('d6')+'</li></ul>'+
+        '<p>同一成员同时命中个人权限与部门权限时，取更高的一档：个人【可管理】+ 部门【仅查看】→ 最终为【可管理】。'+cite('d10')+'</p>'
     };
   }
   return {
     html:'<p>这个知识库主要沉淀四类内容：</p>'+
-      '<ul><li><strong>企业文化</strong>：集团简介、业务板块介绍、品牌与对外口径。</li>'+
+      '<ul><li><strong>企业文化</strong>：集团简介、业务板块介绍、品牌与对外口径。'+cite('d2')+cite('d1')+'</li>'+
       '<li><strong>通用制度</strong>：人事、财务、行政、信息安全等通用职能制度与办事流程。</li>'+
       '<li><strong>专业能力</strong>：产品、研发、考勤绩效等专业方法论与案例。</li>'+
       '<li><strong>学习专区</strong>：面向管理干部与新员工的通识课程。</li></ul>'+
-      '<p>你可以继续追问某个具体制度或流程，我会带出处回答。</p>',
-    cites:[{id:'d2',t:'企业简介',p:'集团知识库'},{id:'d1',t:'集团业务板块功能介绍',p:'集团知识库'}]
+      '<p>你可以继续追问某个具体制度或流程，我会带出处回答。</p>'
   };
 }
 
@@ -4671,13 +4746,46 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelec
 function aiWelcome(){
  return `<div class="homeTools">${aiSide()}</div><div class="home-content"><div class="handoff-welcome"><div class="office-hero"><h1>下午好，11<br>有什么需要我搞定的？</h1></div><div class="handoff-compose">${aiInputBox()}</div><section class="prompt-examples"><div class="prompt-pills">${['这个知识库主要讲什么？','考勤异常怎么处理？','权限模型有哪几层？'].map(q=>`<button class="prompt-pill" data-act="ai-ask" data-q="${q}"><span>${q}</span>${I('arrow',14)}</button>`).join('')}</div></section></div></div>`
 }
+function sentParts(text){
+ const parts=draftParts.filter(p=>p!=='').map(p=>{
+   if(typeof p==='string')return p
+   const key=p.key
+   if(typeof key!=='string')return {file:key.file,name:key.name,ext:key.name.split('.').pop().toLowerCase()}
+   return {key,name:sources.get(key),ext:DOCMAP[key]?.ft}
+ })
+ if(parts.filter(p=>typeof p==='string').join('').trim()!==text)return [...parts.filter(p=>typeof p!=='string'),text]
+ return parts
+}
+function sentPrompt(message){
+ const parts=message.parts||[message.text]
+ return parts.map((part,i)=>{
+   if(typeof part==='string')return esc(part)
+   const prev=parts[i-1],next=parts[i+1]
+   const before=typeof prev==='string'&&/\S$/.test(prev)
+   const after=next&&(typeof next!=='string'||/^\S/.test(next))
+   const icon=part.key?.startsWith('lib:')?I('orgFolder',16):part.file?.type.startsWith('image/')?I('image',16):attachmentFileIcon(part.ext)
+   return '<span class="composer-inline-tool sent-skill"'+(before?' data-space-before':'')+(after?' data-space-after':'')+'>'+icon+'<span class="draft-tool-label" title="'+esc(part.name)+'">'+esc(part.name)+'</span></span>'
+ }).join('')
+}
+function restoreMessage(m){
+ resetSources()
+ draftParts=m.parts.map(part=>{
+   if(typeof part==='string')return part
+   if(part.key){sources.set(part.key,part.name);return {key:part.key}}
+   const item={name:part.name,file:part.file,preview:part.file.type.startsWith('image/')?URL.createObjectURL(part.file):''}
+   localFiles.push(item)
+   return {key:item}
+ })
+ S.aiDraft=m.text
+ render()
+ document.getElementById('aiInput').restoreCaret()
+}
 function aiThread(){
  const turns=S.aiMsgs.filter(x=>x.role==='me');
  const content=turns.map((m,i)=>{
   const a=S.aiMsgs[i*2+1],latest=i===turns.length-1;
   const icon=(action,label,key)=>`<button class="quick-action" title="${label}" data-chat="${action}" data-index="${i}">${I(key,17)}</button>`;
-  const cites=(a.cites||[]).map(c=>`<button class="quick-link" data-act="open-doc" data-id="${esc(c.id)}">${I('link',16)}${esc(c.t)}</button>`).join('');
-  return `<article class="conversation-turn" data-turn="${i}"><div class="user-request">${[...(m.refs||[]).map(n=>"@"+n),...(m.files||[])].map(n=>`<div class="srcNote">${esc(n)}</div>`).join("")}${esc(m.text)}</div><div class="quick-actions user-actions message-actions"><time class="turn-time">${m.time}</time>${icon('copy','复制提问','copyImage')}${icon('edit','编辑消息','groupEdit')}</div><div class="assistant-heading"><strong>HQ Work</strong></div><div class="assistant-message">${a.typing?'<div class="typing"><span></span><span></span><span></span></div>':`<div class="assistant-text">${a.html}</div><div class="turn-meta-links">${cites}</div><div class="turn-actions quick-actions message-actions" ${latest?'data-latest':''}>${icon('reply','复制回复','copyImage')}${icon('retry','重新生成','regenerate')}<time class="turn-time">${a.time}</time></div>`}</div></article>`
+  return `<article class="conversation-turn" data-turn="${i}"><div class="user-request">${sentPrompt(m)}</div><div class="quick-actions user-actions message-actions"><time class="turn-time">${m.time}</time>${icon('copy','复制提问','copyImage')}${icon('edit','编辑消息','groupEdit')}</div><div class="assistant-heading"><strong>HQ Work</strong></div><div class="assistant-message">${a.typing?'<div class="typing"><span></span><span></span><span></span></div>':`<div class="assistant-text">${a.html}</div><div class="turn-actions quick-actions message-actions" ${latest?'data-latest':''}>${icon('reply','复制回复','copyImage')}${icon('retry','重新生成','regenerate')}<time class="turn-time">${a.time}</time></div>`}</div></article>`
  }).join('');
  return `<div class="task-page"><div class="task-top v12-task-top"><div class="v12-task-title"><h2>${esc(S.aiCurrent.title)}</h2></div><div class="spacer"></div>${aiSide()}</div><div class="thread-stage"><div class="task-stream" id="chatScroll"><div class="thread-content">${content}</div></div>${turns.length>1?'<nav class="thread-rail"><div class="thread-rail-list">'+turns.map((m,i)=>`<button class="thread-tick" data-chat="jump" data-index="${i}" title="${esc(m.text)}"></button>`).join('')+'</div></nav>':''}</div><div class="thread-composer handoff-compose"><button class="thread-jump" data-chat="bottom" hidden>${I('down',18)}</button>${aiInputBox()}<p class="thread-ai-notice">内容由 AI 生成，请注意核实</p></div></div>`
 }
@@ -4687,14 +4795,17 @@ function pageAI(){
 function canSend(q){
  return !S.aiMsgs.at(-1)?.typing && Boolean(q?.trim() || localFiles.length || sources.size)
 }
-function aiSend(q){
- if(!canSend(q))return;
+function aiSend(q,original=null){
+ if(!original&&!canSend(q))return;
  const text=q?.trim()||'';
- const title=text||[...localFiles.map(f=>f.name),...sources.values()].join('、');
+ const parts=original?.parts||sentParts(text);
+ const title=text||parts.filter(p=>typeof p!=='string').map(p=>p.name).join('、');
  const clock=()=>new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
  if(!S.aiCurrent){S.aiCurrent={title,rows:S.aiMsgs,date:'刚刚'};histories.unshift(S.aiCurrent)}
  const rows=S.aiMsgs,reply={role:'bot',typing:true};
- S.aiCurrent.sources=[...sources];rows.push({role:'me',text,time:clock(),files:localFiles.map(f=>f.name),refs:[...sources.values()]},reply);clearLocalFiles();S.aiDraft='';render();
+ rows.push({role:'me',text,time:clock(),parts},reply);
+ if(!original){clearLocalFiles();S.aiDraft=''}
+ render();
  setTimeout(()=>{Object.assign(reply,aiAnswer(title),{time:clock(),typing:false});if(S.route==='ai'&&S.aiMsgs===rows)render()},750)
 }
 let sidebarNameMotion=null;
@@ -4745,6 +4856,7 @@ function initChat(){
  }
  const box=document.querySelector('.kbAI'),input=box.querySelector('#aiInput'),send=box.querySelector('.send-btn'),stream=box.querySelector('#chatScroll');
  box.querySelector('form').onsubmit=e=>{e.preventDefault();aiSend(S.aiDraft)};
+ if(stream)bindCitations(stream);
  if(stream)stream.onscroll=()=>box.querySelector('.thread-jump').hidden=stream.scrollHeight-stream.clientHeight-stream.scrollTop<40;
  bindSources(box,input);const find=box.querySelector('#histQ');
  const toggle=box.querySelector('#historyToggle'),panel=box.querySelector('#historyList');
@@ -4766,10 +4878,10 @@ function initChat(){
  box.onclick=async e=>{
   const btn=e.target.closest('[data-chat]');if(!btn)return;
   const key=btn.dataset.chat,i=Number(btn.dataset.index),t=histories[i];
-  const fill=value=>input.replaceQuestion(value);
+ 
   switch(key){
 
-   case 'open':resetSources();sources=new Map(t.sources||[]);S.aiCurrent=t;S.aiMsgs=t.rows;S.aiDraft='';if(!t.rows.length){aiSend(t.title);return}break;
+   case 'open':resetSources();S.aiCurrent=t;S.aiMsgs=t.rows;S.aiDraft='';if(!t.rows.length){aiSend(t.title);return}break;
    case 'remove':
     stopSidebarNameMotion();histories.splice(i,1);
     if(t===S.aiCurrent){S.aiCurrent=null;S.aiMsgs=[];resetSources()}
@@ -4777,9 +4889,9 @@ function initChat(){
 
    case 'bottom':stream.scrollTop=stream.scrollHeight;return;
    case 'jump':box.querySelectorAll('.conversation-turn')[i].scrollIntoView({block:'start'});return;
-   case 'edit':fill(S.aiMsgs[i*2].text);return;
-   case 'retry':{const q=S.aiMsgs[i*2].text;S.aiMsgs.splice(i*2);aiSend(q);return}
-   case 'copy':case 'reply':try{await navigator.clipboard.writeText(key==='copy'?S.aiMsgs[i*2].text:btn.closest('.assistant-message').innerText);toast('已复制')}catch{toast('无法复制')}return;
+   case 'edit':restoreMessage(S.aiMsgs[i*2]);return;
+   case 'retry':{const m=S.aiMsgs[i*2];S.aiMsgs.splice(i*2);aiSend(m.text,m);return}
+   case 'copy':case 'reply':try{await navigator.clipboard.writeText(key==='copy'?S.aiMsgs[i*2].parts.map(p=>typeof p==='string'?p:p.name).join(''):btn.closest('.assistant-message').innerText);toast('已复制')}catch{toast('无法复制')}return;
   } render()
  }
 }
@@ -6986,6 +7098,7 @@ function modalHTML(name){
   if(name==='team-del') return mTeamDel();
   if(name==='batch-perm') return mBatchPerm();
   if(name==='batch-del') return mBatchDel();
+  if(name==='policy-preview')return modalWrap('md',policyFile,'<div class="policyPreview"><strong>制度摘要（原型示例）</strong>'+policyBody(false)+'</div>','');
   if(name.indexOf('approve-')===0) return mApprove(name.slice(8));
   return '';
 }
