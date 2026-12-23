@@ -1132,6 +1132,30 @@ html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;
   .assistant-heading:hover + .assistant-message .turn-actions .turn-time,
   .assistant-message:is(:hover,:focus-within) .turn-actions .turn-time { opacity:1; }
 }
+.thread-decision{width:100%;max-width:var(--thread-max-width);margin:0 auto 16px;padding:16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 20px 4px var(--neutral-03);color:var(--ink);font-size:14px;line-height:22px;max-height:min(48dvh,420px);overflow:auto;overscroll-behavior:contain}
+.decision-head,.decision-auth,.decision-foot,.decision-pages{display:flex;align-items:center;gap:8px}
+.decision-head{margin-bottom:8px}
+.decision-head strong,.decision-auth>div{flex:1;min-width:0}
+.decision-head strong{font-size:14px;line-height:22px;font-weight:650}
+.decision-pages .cron-icon svg{width:14px;height:14px}
+.decision-pages{gap:2px;font-variant-numeric:tabular-nums}
+.thread-decision .cron-icon{border:0;flex:none;width:28px;height:28px;min-height:28px}
+.thread-decision .cron-icon:disabled{background:transparent;color:var(--quiet)}
+.decision-auth{gap:12px;padding-block:4px;flex-wrap:wrap}
+.decision-auth>div{min-width:140px}
+.thread-decision small{display:block;color:var(--quiet);font-size:13px;line-height:20px}
+.thread-decision .cron-create{min-height:32px;border-radius:999px;padding:0 14px;gap:6px;font-size:14px}
+.decision-choice{font-size:14px;display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;margin-inline:-8px;cursor:pointer;min-height:38px}
+.decision-choice:hover{background:var(--neutral-03)}
+.decision-choice input[type=radio]{appearance:none;display:grid;place-items:center;flex:none;width:18px;height:18px;margin:0;padding:0;min-height:0;border:1px solid var(--neutral-15);border-radius:50%;background:var(--surface);cursor:pointer}
+.decision-choice input[type=radio]:checked{border-color:var(--ink);background:var(--ink)}
+.decision-choice input:checked::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--surface)}
+.thread-decision input.decision-other{flex:1;min-width:0;min-height:0;height:22px;margin:0;padding:0;border:0;outline:none;box-shadow:none;background:transparent;color:var(--ink);font:inherit}
+.decision-foot{justify-content:flex-end;margin-top:12px}
+.decision-foot .cron-button{background:var(--neutral-05);border:0;color:var(--ink);border-radius:999px;min-height:32px;padding:0 14px;font-size:14px}
+.decision-foot .cron-button:hover{background:var(--neutral-08)}
+.history-status .decision-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:var(--ink);color:var(--surface);border-radius:999px;padding:0 8px;line-height:20px}
+.decision-badge::after{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
 .hq-web .thread-composer { position:relative; }
 .hq-web .thread-composer .composer-v4 { background:transparent; }
 .hq-web .thread-composer .composer-v4 :is(textarea,.composer-rich-input) { padding-inline:2px; }
@@ -1518,6 +1542,9 @@ html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;
 .hq-web .group-thread-more { display:none; flex:none; width:28px; height:28px; margin:0 7px 0 0; color:var(--quiet); }
 .hq-web .group-thread-row:is(:hover,:has(:focus-visible),:has(.group-thread-more[aria-expanded=true])) .group-thread-more { display:grid; place-items:center; }
 .hq-web .group-thread-row:is(:hover,:has(:focus-visible),:has(.group-thread-more[aria-expanded=true])) .history-status { display:none; }
+.hq-web .group-thread-row:has(.decision-badge) { position:relative; }
+.hq-web .group-thread-row:has(.decision-badge) .group-thread-more { position:absolute; inset-inline-end:0; }
+.hq-web .group-thread-row:is(:hover,:has(:focus-visible),:has(.group-thread-more[aria-expanded=true])) .history-status:has(.decision-badge) { display:flex; visibility:hidden; }
 .hq-web .group-thread-more:is(:hover,:focus-visible,[aria-expanded=true]) { background:transparent; color:var(--ink); }
 @media (hover:none) {
   .hq-web .group-thread-row .group-thread-more { display:grid; place-items:center; }
@@ -1753,13 +1780,13 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
   :is(.resource-market .market-card,.cron-card) { transition:none; }
 }
 .resource-market .market-card-head { position:relative; display:flex; align-items:center; gap:13px; min-width:0; }
-.resource-market .market-card-icon,.cron-card .market-card-icon {
+.decision-auth .market-card-icon,.resource-market .market-card-icon,.cron-card .market-card-icon {
   width:44px; height:44px; flex:none; display:grid; place-items:center;
   border-radius:10px;
   background:#fff;
 }
 .cron-card .cron-stopwatch { width:34px; height:34px; object-fit:contain; }
-.resource-market .market-card-illustration {
+.decision-auth .market-card-illustration, .resource-market .market-card-illustration {
   display:block; width:30px; height:30px;
   background-image:url('hq-resource-design-assets/resource-objects.png');
   background-repeat:no-repeat;
@@ -3081,7 +3108,7 @@ document.addEventListener('pointerdown',event=>{
 window.addEventListener('resize',()=>closeAppearance());
 let cronPreview=null,cronHistoryOpen=true;
 const active=()=>tasks.find(t=>t.id===activeId)||(section==='task'&&cronPreview?.id===activeId?cronPreview:undefined);
-const phases={running:'执行中',done:'已完成',cancelled:'已停止',confirm:'待确认',shared:'已完成',failed:'执行失败'};
+const phases={waiting:'待确认',running:'执行中',done:'已完成',cancelled:'已停止',confirm:'待确认',shared:'已完成',failed:'执行失败'};
 const discoverButtonSelector='.discover-nav > [data-action="discover-toggle"]';
 function animateSidebarRotation(icon,from,to){
  if(!icon||from===to||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -3181,7 +3208,87 @@ function taskText(t){
  return '任务目标\n'+t.prompt+'\n\n'+(available?'已选文本资料\n'+available.slice(0,2500):'待补充材料\n'+(t.files.length?t.files.map(f=>f.name).join('、')+'（原型仅记录文件名）':'可补充来源、责任人和截止时间。'))+'\n\n原型输出 · 请核对后使用';
 }
 function save(){put('hq-office-tasks-v2',tasks)}
+const roomQuestions=[
+ ['要预定哪个区域的会议室？',['方特深圳总部','深圳总部园区'],['华强金融大厦','华强金融大厦'],['其他园区','请说明具体园区名称']],
+ ['会议安排在哪一天？',['今天'],['明天'],['后天']],
+ ['希望在哪个时间段开会？',['09:00–10:00'],['14:00–15:00'],['16:00–17:00']],
+ ['预计有多少人参会？',['1–4 人'],['5–8 人'],['9 人及以上']]
+];
+function requestDecision(t){
+ if(t.scheduled||t.demoReply||t.decision||blockedReason(t))return false;
+ const room=/(预[定订]|预约|帮我订|选择|查找|安排|订个|订一间).*会议室|会议室.*(预[定订]|预约|选择)/.test(t.prompt);
+ const auth=/(连接|授权|绑定)(一下|到|我的|「|\s)*(飞书|会议室|连接器|集团文档服务|秒通会话资料)|(飞书|会议室|连接器|集团文档服务|秒通会话资料).{0,6}(重新连接|授权失效|需要授权)/.test(t.prompt);
+ if(!room&&!auth)return false;
+ const name=t.prompt.match(/飞书|会议室|集团文档服务|秒通会话资料/)?.[0]||'集团文档服务';
+ t.decision={name,room,auth:auth||room&&!t.prompt.includes('选择')&&!get('hq-room-demo-linked',false),index:0,answers:[]};
+ t.phase='waiting';t.output='chat';save();render();return true;
+}
+function decisionCard(t){
+ if(t?.phase!=='waiting'||!t.decision)return '';
+ const {name,auth,index:i,answers}=t.decision,n=roomQuestions.length;
+ const button=(key,title,icon,disabled=false)=>sidebarTooltipButton('decision-'+key,title,icon,'cron-icon',disabled);
+ const heading=auth?'连接器需要重新连接':roomQuestions[i][0];
+ const pages=auth?'':'<div class="decision-pages">'+button('prev','上一题','left',i===0)+'<span>'+ (i+1)+'/'+n+'</span>'+button('next','下一题','right',i===n-1)+'</div>';
+ const head='<section class="thread-decision" data-turn-id="'+E(t.id)+'" aria-label="'+heading+'"><div class="decision-head"><strong aria-live="polite">'+heading+'</strong>'+pages+button('close','关闭','x')+'</div>';
+ if(auth)return head+'<div class="decision-auth">'+marketCardIcon('connectors',connectCatalog().find(x=>x.name===name)||{id:'demo'})+'<div><strong>'+E(name)+'</strong><small>此连接器的授权已失效，请重新连接以继续当前任务。</small></div><button type="button" class="cron-create" data-action="decision-link">'+I('link',14)+'重新连接</button></div></section>';
+ const a=answers[i]||{},custom=a.custom;
+ const rows=roomQuestions[i].slice(1).concat([['其他…']]).map(([label,desc],j)=>{
+  const editing=a.pick===j&&custom;
+  const radio='<input type="radio" name="room-answer" aria-label="'+label+'" value="'+j+'"'+(a.pick===j?' checked':'')+'>';
+  if(editing)return '<div class="decision-choice">'+radio+'<input class="decision-other" aria-label="补充说明" placeholder="'+(desc||label)+'" maxlength="120" value="'+E(a.text||'')+'"></div>';
+  return '<label class="decision-choice">'+radio+'<span>'+label+(desc?'<small>'+desc+'</small>':'')+'</span></label>';
+ }).join('');
+ return head+'<div role="radiogroup" aria-label="'+heading+'">'+rows+'</div><div class="decision-foot"><button type="button" class="cron-button" data-action="decision-auto">你决定</button>'+(i===n-1?'<button type="button" class="cron-create" data-action="decision-submit"'+(answerValue(a)?'':' disabled')+'>提交</button>':'')+'</div></section>';
+}
+function answerValue(a){return a?.custom?a.text?.trim():a?.value}
+function decisionOwner(el){
+ const t=tasks.find(x=>x.id===el.closest('.thread-decision')?.dataset.turnId);
+ return t?.phase==='waiting'&&threadId(active())===threadId(t)&&historyScope(t)?t:null;
+}
+document.addEventListener('change',e=>{
+ if(!e.target.matches('.decision-choice input[type=radio]'))return;
+ const t=decisionOwner(e.target);if(!t)return;
+ const d=t.decision,i=d.index,j=Number(e.target.value),item=roomQuestions[i][j+1];
+ d.answers[i]={pick:j,value:item?.[0],custom:!item||item[0]==='其他园区',text:d.answers[i]?.pick===j?d.answers[i].text||'':''};
+ save();render();
+ ($('.decision-other')||$('.decision-choice input:checked'))?.focus({preventScroll:true});
+});
+document.addEventListener('input',e=>{
+ if(!e.target.matches('.decision-other'))return;
+ const t=decisionOwner(e.target);if(!t)return;
+ const d=t.decision;d.answers[d.index].text=e.target.value;save();
+ const submit=$('[data-action="decision-submit"]');if(submit)submit.disabled=!e.target.value.trim();
+});
+function handleDecision(el,action){
+ const t=decisionOwner(el);if(!t)return;
+ const d=t.decision,i=d.index,n=roomQuestions.length;
+ if(action==='decision-close'){
+  t.phase='cancelled';t.failure=d.auth?'已取消重新连接。':'已取消选择。';delete t.decision;
+ }else if(d.auth){
+  if(action!=='decision-link')return;
+  if(blockedReason(t)){toast(blockedReason(t));return}
+  if(d.name==='会议室')put('hq-room-demo-linked',true);
+  d.auth=false;
+  if(!d.room){t.demoReply='已模拟重新连接「'+d.name+'」，未访问外部服务。';delete t.decision;launch(t);return}
+ }else{
+  if(action==='decision-prev')d.index=Math.max(0,i-1);
+  if(action==='decision-next')d.index=Math.min(n-1,i+1);
+  if(action==='decision-auto'||action==='decision-submit'){
+   if(action==='decision-auto')d.answers[i]={value:'由助手决定'};
+   const missing=roomQuestions.findIndex((_,k)=>!answerValue(d.answers[k]));
+   if(missing===-1){
+    const values=d.answers.map((a,k)=>a.pick==null?roomQuestions[k][1][0]:answerValue(a));
+    t.demoReply='会议室预订建议（演示）\n'+['区域','日期','时段','人数'].map((label,k)=>label+'：'+values[k]).join('\n')+'\n尚未实际预订。';
+    delete t.decision;launch(t);return;
+   }
+   d.index=action==='decision-auto'&&i<n-1?i+1:missing;
+   if(i===n-1)toast('请补充第 '+(missing+1)+' 题');
+  }
+ }
+ save();render();
+}
 function launch(t){
+ if(requestDecision(t))return;
  t.phase='running';plans[t.id]=0;save();render();
  clearInterval(runs[t.id]);
  runs[t.id]=setInterval(()=>{plans[t.id]+=1;
@@ -3230,6 +3337,7 @@ document.addEventListener('click',async ev=>{
  const el=ev.target.closest('[data-action]');if(!el)return;
  const action=el.dataset.action,id=el.dataset.id;
  if(el.matches('[data-sidebar-tooltip]'))hideSidebarTooltip();
+ if(action.startsWith('decision-')){handleDecision(el,action);return}
  if(action==='group-thread-move'){openMovePicker(id,true);return}
  if(el.closest('#sidebar-group-menu,#thread-move-picker')&&action!=='search-clear')closeSidebarGroupMenu(true);
  stashDraft();
@@ -3564,7 +3672,7 @@ function startRequest(request,opts={}){
  const t=createTask(request,opts);if(!t)return;
  if(!opts.scheduled&&!opts.preserveDraft)clearCurrentDraft();else stashDraft();
  tasks.unshift(t);activeId=t.id;section='task';draft='';files=[];sample=null;selectedSkills=[];draftToolOffsets={};excludedMaterials=[];skipPriorReply=false;scrollNextTurn=true;
- if(t.mode==='先出计划'){t.phase='plan';save();render()}else launch(t);
+ if(t.mode==='先出计划'){if(requestDecision(t))return;t.phase='plan';save();render()}else launch(t);
 }
 function recordEvent(event,object,result='通过'){
  const items=get('hq-employee-audit-v2',[]);
@@ -4210,7 +4318,7 @@ function composer(){
  const isPending=section==='task'&&turnsFor(active()).some(pendingTurn);
  const running=section==='task'?turnsFor(active()).find(x=>!x.withdrawn&&x.phase==='running'):null;
  const sendBlocked=isPending||!models.length||!!messageEdit;
- const sendStatus=messageEdit?'请先完成或取消消息编辑':isPending?'请先确认或拒绝计划':!models.length?'当前组织暂无可用模型，请联系管理员':'发送';
+ const sendStatus=messageEdit?'请先完成或取消消息编辑':isPending?(turnsFor(active()).some(x=>x.phase==='waiting')?'请先处理待确认事项':'请先确认或拒绝计划'):!models.length?'当前组织暂无可用模型，请联系管理员':'发送';
  const expertTool=expert&&expertId!=='general'&&expert.id!=='general'?
   '<span class="composer-expert">'+tool('expert',expert.name,homeHubIcons.expert,true)+
   '<button type="button" class="expert-clear" data-action="clear-expert" data-sidebar-tooltip="移除专家" aria-label="移除专家">'+I('x',14)+'</button></span>':'';
@@ -4444,7 +4552,7 @@ let groupAssignments=get('hq-thread-groups-v5',{});
 const finished=(t)=>!!t&&!t.withdrawn&&['done','confirm','shared'].includes(t.phase);
 const isChat=(t)=>t?.output==='chat';
 const hasFile=(t)=>finished(t)&&!isChat(t)&&historyScope(t);
-const pendingTurn=(t)=>!t?.withdrawn&&(t?.phase==='running'||t?.phase==='plan');
+const pendingTurn=(t)=>!t?.withdrawn&&(t?.phase==='waiting'||t?.phase==='running'||t?.phase==='plan');
 const threadId=(t)=>t?.threadId||t?.id;
 const threadRoot=(t)=>tasks.find(x=>x.id===threadId(t))||t;
 const turnsFor=(t)=>tasks.filter(x=>threadId(x)===threadId(t)).reverse();
@@ -4461,6 +4569,7 @@ function markViewedConversationRead(){
  save();
 }
 function historyStatus(t){
+ if(turnsFor(t).some(x=>x.phase==='waiting'&&!x.withdrawn&&historyScope(x)))return {label:'待确认',content:'<span class="decision-badge">'+E(uiText('待确认'))+'</span>'};
  if(threadSchedule(t))return {label:uiText('定时任务'),content:I('clock',16)};
  const turns=turnsFor(t).filter(turn=>!turn.withdrawn);
  if(turns.some(turn=>turn.phase==='running'))return {label:'运行中',content:composerLoadingIcon()};
@@ -4979,6 +5088,7 @@ function settingsPage(){
  return '<div class="inner-page"><h1>设置</h1><div class="feature-cards">'+card('记忆与指令','管理在新会话中使用的办公偏好。','gear','',act('section-memory','打开记忆与指令','arrow'))+card('使用说明','查看 HQ Work 原型的操作范围。','book','',act('prefs','查看说明','eye'))+'</div></div>';
 }
 function turnStatus(t){
+ if(t.phase==='waiting')return '<p class="turn-status">'+I(t.decision.auth?'link':'clock',16)+(t.decision.auth?'等待重新连接「'+E(t.decision.name)+'」':'请确认会议室预订信息')+'</p>';
  if(finished(t))return '';
  if(t.phase==='running'){
   if(isChat(t))return '<p class="turn-status" role="status">'+I('clock',15)+' 正在回复…</p>';
@@ -5123,7 +5233,7 @@ function taskPage(t){
  const latest=turns.findLast(turn=>!turn.withdrawn&&historyScope(turn));
  return '<div class="task-page"><div class="task-top v12-task-top'+(plan?' cron-thread-head':'')+'"><div class="v12-task-title"><h2>'+E(plan?plan.name:root.withdrawn?'已撤回的会话':historyTitle(root))+'</h2></div><div class="spacer"></div>'+threadSearchBar()+(plan?cronThreadTools(plan):'')+(conversationFilesOpen||plan&&cronHistoryOpen?'':sidebarTooltipButton('thread-files','打开右侧面板','sidebarPanel','icon-btn thread-nav-action v12-panel-toggle'))+'</div>'+
  '<div class="thread-stage"><div class="task-stream" id="task-stream" aria-label="会话消息" tabindex="-1"><div class="thread-content">'+(plan&&root.cronSource?cronIntro(plan,root.cronSource,!latest):'')+turns.map(turn=>renderTurn(turn,turn===latest)).join('')+'</div></div>'+threadRail(turns)+'</div>'+
- '<div class="thread-composer handoff-compose"><button type="button" class="thread-jump" data-action="thread-latest" data-sidebar-tooltip aria-label="跳到最新对话" aria-controls="task-stream" hidden>'+I('down',18)+'</button>'+composer()+'<p class="thread-ai-notice">内容由 AI 生成，请注意核实</p></div></div>';
+ '<div class="thread-composer handoff-compose"><button type="button" class="thread-jump" data-action="thread-latest" data-sidebar-tooltip aria-label="跳到最新对话" aria-controls="task-stream" hidden>'+I('down',18)+'</button>'+decisionCard(latest)+composer()+'<p class="thread-ai-notice">内容由 AI 生成，请注意核实</p></div></div>';
 }
 
 let threadRailTimer=null,threadRailPreviewId=null;
@@ -6365,7 +6475,7 @@ function sendMessageEdit(){
  if(panelActive&&staleKey(panelActive))panelActive=panelTabs.at(-1)||'';
  for(const list of panelLists.values())if(replaced.has(list.turn))list.turn='';
  scrollNextTurn=true;
- if(replacement.phase==='plan')render();else launch(replacement);
+ if(replacement.phase==='plan'){if(!requestDecision(replacement))render()}else launch(replacement);
 }
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape'&&!event.isComposing&&event.target.closest('.message-edit')){
