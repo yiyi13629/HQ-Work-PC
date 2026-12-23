@@ -1137,7 +1137,8 @@ html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;
 .decision-head{margin-bottom:8px}
 .decision-head strong,.decision-auth>div{flex:1;min-width:0}
 .decision-head strong{font-size:14px;line-height:22px;font-weight:650}
-.decision-pages .cron-icon svg{width:14px;height:14px}
+.thread-decision:has(.decision-auth) .decision-head strong,.decision-auth>div>strong{font-size:16px;line-height:24px}
+.decision-pages .cron-icon svg{width:14px;height:14px;stroke-width:2.25}
 .decision-pages{gap:2px;font-variant-numeric:tabular-nums}
 .thread-decision .cron-icon{border:0;flex:none;width:28px;height:28px;min-height:28px}
 .thread-decision .cron-icon:disabled{background:transparent;color:var(--quiet)}
@@ -1154,7 +1155,7 @@ html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;
 .decision-foot{justify-content:flex-end;margin-top:12px}
 .decision-foot .cron-button{background:var(--neutral-05);border:0;color:var(--ink);border-radius:999px;min-height:32px;padding:0 14px;font-size:14px}
 .decision-foot .cron-button:hover{background:var(--neutral-08)}
-.history-status .decision-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:var(--ink);color:var(--surface);border-radius:999px;padding:0 8px;line-height:20px}
+.history-status .decision-badge{display:inline-flex;font-size:12px;align-items:center;white-space:nowrap;gap:4px;background:var(--neutral-65);color:var(--surface);border-radius:999px;padding:0 6px;line-height:18px}
 .decision-badge::after{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
 .hq-web .thread-composer { position:relative; }
 .hq-web .thread-composer .composer-v4 { background:transparent; }
