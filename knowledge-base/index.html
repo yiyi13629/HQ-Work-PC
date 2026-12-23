@@ -3524,10 +3524,7 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 [data-theme=dark] .sb-logo img{background:var(--ink);border-radius:6px;padding:2px}
 .kbScroll>.nav-sec:first-child{cursor:default;color:var(--quiet)}
 .wb .topbar{height:auto;padding:24px 24px 20px}
-.wb .resource-type-tabs,.wb .resource-switch,.wbBar{display:flex;align-items:center}
-.wb .resource-type-tabs button{display:flex;align-items:center;gap:6px}
-.wb .tab-dot{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:16px;height:16px;padding:0 4px;border-radius:999px;font:600 11px/16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;background:var(--dialog-danger);color:var(--dialog-on-danger)}
-.wbBar{height:28px;margin:0 0 16px;gap:8px;white-space:nowrap}
+.wb .topbar h1{margin:0;color:var(--ink);font-size:24px;font-weight:650;line-height:34px}
 .wb .content{padding-top:0;display:flex;flex-direction:column;overflow:hidden}
 .wb .tbl-wrap{min-height:0;overflow:auto}
 .wb .tbl{min-width:760px}
@@ -4144,8 +4141,6 @@ const S = {
   libFav:new Set(['集团知识库']),
   liked:new Set(),
   aiPanel:true,
-  mineTab:'knowledge',
-  mineFilter:'all',
   favFilter:'all',
   rowMenu:null,
   libSwitch:false,
@@ -4180,14 +4175,6 @@ const S = {
   traceTab:'ov',
   verOpen:false,
   verDoc:null,
-  rvId:null,
-  rvReason:'',
-  rvDoc:null,
-  rvThumb:0,
-  rvOpinion:'',
-  rvSub:'pending',
-  rvLog:null,
-  rvRowMenu:null,
   dirRenameId:null,
   dirDelId:null,
   docFolder:'all',
@@ -4351,7 +4338,7 @@ function userSidebar(active){
     kbHead()+
     '<div class="sb-nav">'+
       navItem('ai','spark','问AI',active==='ai')+
-      navItem('workbench','grid','工作台',active==='workbench'||active==='mine'||active==='mine-review')+
+      navItem('workbench','grid','工作台',active==='workbench'||active==='mine')+
     '</div>'+
     '<div class="kbScroll"><div class="nav-sec">个人知识库</div>'+
     '<div class="sb-nav personalNav"><div class="nav-item '+(S.route.startsWith('lib-')&&S.lib==='cym的个人知识库'?'active':'')+'" data-act="open-lib" data-lib="cym的个人知识库" data-id="t1">'+ic('book')+'<span class="nm">cym的个人知识库</span></div></div>'+
@@ -4463,140 +4450,9 @@ function pagePlaza(){
 }
 
 /* ==================== 我的知识 ==================== */
-function pageReviewDoc(){
-  const d = DOCMAP[S.rvDoc] || DATA.docs.filter(function(x){ return x.status==='审核中'; })[0] || DATA.docs[0];
-  const thumbs = Array.from({length:9}).map(function(_,i){
-    return '<div class="rv-thumb '+(S.rvThumb===i?'on':'')+'" data-act="rv-thumb" data-i="'+i+'">'+
-      '<span>'+ic('doc','ic-18')+'</span><span class="no">'+(i+1)+'</span></div>';
-  }).join('');
-  return '<div class="rv-page">'+
-    '<div class="rv-top">'+
-      '<span class="rv-back" data-act="go" data-route="workbench">'+ic('back','ic-18')+'</span>'+
-      '<span class="rv-title">'+esc(d.t)+'</span>'+
-      '<span style="flex:1"></span>'+
-      (d.status!=='审核中'
-        ? statusTag(d.status)
-        : '<button class="btn" data-act="rv-next">下一条</button>'+
-          '<button class="btn" data-act="rv-reject-detail">驳回</button>'+
-          '<button class="btn btn-primary" data-act="rv-pass-detail">通过</button>')+
-    '</div>'+
-    '<div class="rv-body">'+
-      '<div class="rv-thumbs">'+
-        '<div class="rv-thumbs-tabs"><span class="on">缩略图</span><span>目录</span></div>'+
-        '<div class="rv-thumb-list">'+thumbs+'</div>'+
-      '</div>'+
-      '<div class="rv-main">'+
-        '<div class="rv-paper">'+
-          '<div class="crumb">'+esc(S.lib)+' · 通用类 · 第 '+(S.rvThumb+1)+'/9 页</div>'+
-          '<h1>'+esc(d.t)+'</h1>'+
-          '<div class="meta">所有者 '+esc(d.owner)+' &nbsp;&nbsp; 知识编码 '+esc(d.code)+' &nbsp;&nbsp; 密级 '+esc(d.level)+'</div>'+
-          '<h3>一、适用范围</h3>'+
-          '<p>本文档适用于集团及各业务板块的对外介绍、内部新员工入职培训等场景，用于统一说明集团整体业务布局与数字化发展现状。</p>'+
-          '<h3>二、集团简介</h3>'+
-          '<p>集团以文化旅游为核心，覆盖文化科技、智能制造与产业服务三大板块，形成"研发—交付—运营"一体化能力，并在全国布局多个区域交付中心。</p>'+
-          '<h3>三、主要内容</h3>'+
-          '<p>各板块的核心定位、典型客户与交付形态如下表所示，供各部门在对外介绍时统一口径使用。</p>'+
-          '<table><thead><tr><th style="width:26%">业务板块</th><th style="width:36%">核心能力</th><th>典型场景</th></tr></thead>'+
-          '<tbody><tr><td>文化科技</td><td>IP 运营与内容制作</td><td>主题乐园、品牌联名</td></tr>'+
-          '<tr><td>智能制造</td><td>产线数字化与设备集成</td><td>工厂产线、物料管理</td></tr>'+
-          '<tr><td>产业服务</td><td>组织协同与流程优化</td><td>OA、知识管理</td></tr></tbody></table>'+
-          '<div class="pft"><span>知识编码：'+esc(d.code)+'</span><span>— '+(S.rvThumb+1)+' —</span></div>'+
-        '</div>'+
-      '</div>'+
-    '</div>'+
-  '</div>';
-}
 function pageWorkbench(){
-  const tab = S.wbTab==='review' ? 'review' : 'upload';
-  const reviewCount = DATA.docs.filter(function(d){ return d.status==='审核中'; }).length;
-  return '<div class="main wb resource-market">'+
-    '<div class="topbar"><div class="resource-type-tabs">'+
-      '<button class="'+(tab==='upload'?'active':'')+'" data-act="wb-tab" data-t="upload">我的上传</button>'+
-      '<button class="'+(tab==='review'?'active':'')+'" data-act="wb-tab" data-t="review">我的审批'+(reviewCount?'<span class="tab-dot">'+reviewCount+'</span>':'')+'</button>'+
-    '</div><div class="spacer"></div></div>'+
-    (tab==='review' ? pageMyReview() : pageMine())+
-  '</div>';
-}
-function pageMyReview(){
-  const done = S.rvSub==='done';
-  const pend = DATA.docs.filter(function(d){ return d.status==='审核中'; });
-  const fin  = DATA.docs.filter(function(d){ return d.reviewedBy; });
-  const subTabs = '<div class="wbBar"><div class="resource-switch">'+
-   [['pending','待审批'],['done','已审批']].map(([key,label])=>`<button data-tab-label="${label}" data-act="rv-sub" data-s="${key}" aria-pressed="${key===(done?"done":"pending")}"><span class="stable-tab-label">${label}</span></button>`).join('')+'</div>';
-  if(done){
-    const trs = fin.map(function(d){
-      const pass = d.status==='已发布';
-      return '<tr>'+
-        '<td><div class="c-title" data-act="rv-done-open" data-id="'+d.id+'" style="cursor:pointer">'+ftIcon(d.ft)+'<span class="t">'+esc(d.t)+'</span></div></td>'+
-        '<td class="muted">通用类</td>'+
-        '<td class="muted">'+esc(d.owner)+'</td>'+
-        '<td>'+(pass?'<span class="tag tag-green">已发布</span>':'<span class="tag tag-red">已驳回</span>')+'</td>'+
-        '<td class="muted">'+esc(d.reviewedBy==='cym'?'cym':(d.reviewedBy||'—'))+'</td>'+
-        '<td class="muted mono"><span style="color:var(--primary);cursor:pointer" data-act="rv-log" data-id="'+d.id+'">'+esc(d.reviewedAt||'')+'</span></td>'+
-        '<td class="right" style="position:relative">'+
-          '<span class="btn btn-ghost btn-sm" data-act="rv-row-menu" data-id="'+d.id+'">'+ic('more','ic-14')+'</span>'+
-          (S.rvRowMenu===d.id?'<div class="row-menu" data-act="stop">'+
-            '<div class="mi" data-act="rv-log" data-id="'+d.id+'">'+ic('shield','ic-14')+'查看审批信息</div>'+
-          '</div>':'')+
-        '</td></tr>';
-    }).join('');
-    return '<div class="content">'+subTabs+
-        '<span style="flex:1"></span><span style="color:var(--quiet);font-size:12px">共 '+fin.length+' 条</span></div>'+
-      '<div class="tbl-wrap"><table class="tbl"><thead><tr>'+
-        '<th style="width:32%">知识名称</th><th style="width:12%">所属知识库</th><th style="width:10%">上传人</th><th style="width:11%">状态</th><th style="width:9%">审批人</th><th style="width:19%">审批时间</th><th style="width:60px"></th>'+
-      '</tr></thead><tbody>'+(trs||'<tr><td colspan="7"><div class="empty">暂无已审批的知识</div></td></tr>')+'</tbody></table></div>'+
-    '</div>';
-  }
-  const trs = pend.map(function(d){
-    return '<tr>'+
-      '<td><div class="c-title" data-act="rv-open" data-id="'+d.id+'" style="cursor:pointer">'+ftIcon(d.ft)+'<span class="t">'+esc(d.t)+'</span></div></td>'+
-      '<td class="muted">通用类</td>'+
-      '<td class="muted">'+esc(d.owner)+'</td>'+
-      '<td class="muted mono">'+esc(fmtTime(d.upd))+'</td>'+
-      '<td>'+statusTag('审核中')+'</td>'+
-      '<td class="right" style="white-space:nowrap">'+
-        '<span style="color:var(--primary);cursor:pointer" data-act="rv-pass" data-id="'+d.id+'">通过</span>'+
-        '<span style="color:var(--dialog-danger);cursor:pointer;margin-left:16px" data-act="rv-reject" data-id="'+d.id+'">驳回</span>'+
-      '</td></tr>';
-  }).join('');
-  return '<div class="content">'+subTabs+
-        '<span style="flex:1"></span><span style="color:var(--quiet);font-size:12px">共 '+pend.length+' 条待审批</span></div>'+
-      '<div class="tbl-wrap"><table class="tbl"><thead><tr>'+
-        '<th style="width:40%">知识名称</th><th style="width:14%">所属知识库</th><th style="width:12%">上传人</th><th style="width:16%">上传时间</th><th style="width:10%">状态</th><th style="width:130px" class="right">操作</th>'+
-      '</tr></thead><tbody>'+(trs||'<tr><td colspan="6"><div class="empty">暂无待审批的知识</div></td></tr>')+'</tbody></table></div>'+
-    '</div>';
-}
-function pageMine(){
-  const isFav = S.mineTab==='fav';
-  let body='', count=0, head='', bar='';
-  if(isFav){
-    let html='';
-    if(S.favFilter!=='doc'){
-      html += '<tr data-act="go" data-route="lib-home">'+
-        '<td><div class="c-title"><span class="lib-ico" style="width:18px;height:18px;border-radius:4px">'+ic('book','ic-14')+'</span><span class="t">通用类</span><span class="tag tag-blue">知识库</span></div></td>'+
-        '<td class="muted">集团知识库</td><td class="muted mono">2026-12-01</td>'+
-        '<td class="right"><span class="btn btn-ghost btn-sm" data-act="stop">'+ic('more','ic-14')+'</span></td></tr>';
-      count++;
-    }
-    if(S.favFilter!=='lib'){
-      DATA.docs.filter(d=>S.fav.has(d.id)).forEach(d=>{
-        html += '<tr data-act="open-doc" data-id="'+d.id+'">'+
-          '<td><div class="c-title">'+ftIcon(d.ft)+'<span class="t">'+esc(d.t)+'</span></div></td>'+
-          '<td class="muted">通用类</td><td class="muted mono">2026-12-01</td>'+
-          '<td class="right"><span class="btn btn-ghost btn-sm" data-act="stop">'+ic('more','ic-14')+'</span></td></tr>';
-        count++;
-      });
-    }
-    body = html || '<tr><td colspan="4"><div class="empty">还没有收藏</div></td></tr>';
-    head = '<th style="width:48%">知识名称</th><th style="width:20%">知识库</th><th style="width:20%">收藏时间</th><th style="width:60px"></th>';
-    bar = '<select class="select" id="favFilter" style="width:158px;height:30px">'+
-      [['all','全部'],['lib','收藏的知识库'],['doc','收藏的知识']].map(o=>
-        '<option value="'+o[0]+'" '+(S.favFilter===o[0]?'selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
-  } else {
-    let rows = DATA.docs;
-    if(S.mineFilter!=='all') rows = rows.filter(d=>d.status===S.mineFilter);
-    count = rows.length;
-    body = rows.length ? rows.map(d=>
+  const rows = DATA.docs;
+  const body = rows.length ? rows.map(d=>
       '<tr data-act="open-doc" data-id="'+d.id+'">'+
         '<td><div class="c-title">'+ftIcon(d.ft)+'<span class="t">'+esc(d.t)+'</span></div></td>'+
         '<td class="muted">通用类</td><td>'+statusTag(d.status)+'</td>'+
@@ -4608,18 +4464,9 @@ function pageMine(){
           '</div>':'')+
         '</td></tr>').join('')
       : '<tr><td colspan="5"><div class="empty">暂无知识</div></td></tr>';
-    head = '<th style="width:46%">知识名称</th><th style="width:18%">知识库</th><th style="width:14%">状态</th><th style="width:18%">上传时间</th><th style="width:60px"></th>';
-    bar = '<div class="resource-switch">'+['all','已发布','审核中','已驳回'].map(k=>{
-     const label=k==='all'?'全部':k;
-     return `<button data-tab-label="${label}" aria-pressed="${S.mineFilter===k}" data-act="mine-filter" data-f="${k}"><span class="stable-tab-label">${label}</span></button>`
-    }).join('')+'</div>';
-  }
-  return '<div class="content">'+
-      '<div class="wbBar">'+bar+
-        '<span style="flex:1"></span><span style="color:var(--quiet);font-size:12px">共 '+count+' 条</span>'+
-      '</div>'+
-      '<div class="tbl-wrap"><table class="tbl"><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
-    '</div>';
+  const head = '<th style="width:46%">知识名称</th><th style="width:18%">知识库</th><th style="width:14%">状态</th><th style="width:18%">上传时间</th><th style="width:60px"></th>';
+  return '<div class="main wb resource-market"><div class="topbar"><h1>我的上传</h1></div>'+
+    '<div class="content"><div class="tbl-wrap"><table class="tbl"><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div></div></div>';
 }
 
 /* ==================== 问AI ==================== */
@@ -5913,7 +5760,7 @@ function pageSearch(){
 /* ==================== 页面地图 ==================== */
 const ROUTES = [
   ['用户端', [
-    ['team-home','团队主页'],['plaza','知识广场'],['workbench','工作台（我的上传 / 我的审批）'],['review-doc','待审批详情'],['ai','问AI'],
+    ['team-home','团队主页'],['plaza','知识广场'],['workbench','工作台（我的上传）'],['ai','问AI'],
     ['team-home','团队主页（全部知识库）'],['lib-home','知识库 · 文档 Tab'],['lib-home','知识库 · Wiki Tab'],['lib-home','知识库 · 图谱 Tab'],['lib-home','知识库 · 画廊 Tab'],['lib-doc','知识详情 / 预览']
   ]],
   ['管理后台', [
@@ -6982,17 +6829,7 @@ function mPerm(){
 function radioRow(g,label,on){
   return '<div class="radio-row" data-act="radio" data-g="'+g+'"><span class="radio '+(on?'on':'')+'"></span>'+label+'</div>';
 }
-function mRvReject(){
-  const d = DOCMAP[S.rvId] || {};
-  const quick = ['内容与知识库主题不符','内容重复或已有同类知识','表述不完整，需补充说明','涉密或权限范围不符'];
-  return modalWrap('md','驳回知识',
-    '<div class="field" style="margin-top:2px"><label class="field-label">知识名称</label>'+
-      '<div style="font-size:13px;color:var(--ink);padding:2px 0">'+esc(d.t||'')+'</div></div>'+
-    '<div class="field"><label class="field-label"><span class="req">*</span>驳回原因</label>'+
-      '<textarea class="textarea" rows="5" id="rvReason" placeholder="请填写驳回原因">'+esc(S.rvReason||'')+'</textarea></div>',
-    '<button class="btn" data-act="modal-close">取消</button>'+
-    '<button class="btn btn-primary" data-act="reject-ok" style="background:var(--dialog-danger);border-color:var(--dialog-danger)">确认驳回</button>');
-}
+
 function mTeamPerm(){
   return modalWrap('sm','权限管理',
     '<div style="font-size:13px;color:var(--ink);font-weight:500;margin:4px 0 10px">知识共享至广场</div>'+
@@ -7143,7 +6980,6 @@ function modalHTML(name){
   if(name==='emp-import') return mEmpImport();
   if(name==='org-add') return mOrgNew();
   if(name==='org-edit') return mOrgNew(true);
-  if(name==='rv-reject') return mRvReject();
   if(name==='kb-search') return mKbSearch();
   if(name==='dir-rename') return mDirRename();
   if(name==='dir-del') return mDirDel();
@@ -7163,10 +6999,9 @@ function render(){
   switch(S.route){
     case 'team-home': html='<div class="shell">'+userSidebar('')+pageTeamHome()+'</div>'; break;
     case 'plaza':     html='<div class="shell">'+userSidebar('plaza')+pagePlaza()+'</div>'; break;
+    case 'mine':
     case 'workbench': html='<div class="shell">'+userSidebar('workbench')+pageWorkbench()+'</div>'; break;
-    case 'review-doc': html='<div class="shell">'+userSidebar('workbench')+pageReviewDoc()+'</div>'; break;
-    case 'mine':      S.wbTab='upload'; html='<div class="shell">'+userSidebar('workbench')+pageWorkbench()+'</div>'; break;
-    case 'mine-review': S.wbTab='review'; html='<div class="shell">'+userSidebar('workbench')+pageWorkbench()+'</div>'; break;
+
     case 'ai':        html='<div class="shell">'+userSidebar('ai')+'<div class="main">'+pageAI()+'</div></div>'; break;
     case 'lib-home':  html='<div class="shell">'+userSidebar('')+pageLib()+'</div>'; break;
     case 'lib-folder':html='<div class="shell">'+userSidebar('')+pageLib()+'</div>'; break;
@@ -7384,51 +7219,9 @@ document.addEventListener('click', function(e){
   }
   if(act==='msg-clear'){ DATA.messages=DATA.messages.filter(m=>m.state==='pending'); toast('已清除全部提醒'); render(); return; }
 
-  if(act==='rv-row-menu'){ S.rvRowMenu = (S.rvRowMenu===d.id ? null : d.id); render(); return; }
-  if(act==='rv-log'){ S.rvRowMenu=null; S.modals=['approve-'+d.id]; render(); return; }
-  if(act==='rv-sub'){ S.rvSub=d.s; render(); return; }
+
   if(act==='doc-folder'){ S.docFolder=d.key; S.dtMenu=null; S.dtDocMenu=null; render(); return; }
-  if(act==='rv-done-open'){
-    const dd=DOCMAP[d.id];
-    if(dd && dd.status==='已发布'){
-      S.doc=d.id; S.route='lib-doc'; S.dd='info'; S.page=1; S.rvThumb=0; render();
-    } else {
-      S.rvDoc=d.id; S.rvThumb=0; S.route='review-doc'; render();
-    }
-    return;
-  }
-  if(act==='rv-open'){ S.rvDoc=d.id; S.rvThumb=0; S.rvOpinion=''; S.route='review-doc'; render(); return; }
-  if(act==='rv-thumb'){ S.rvThumb=Number(d.i)||0; render(); return; }
-  if(act==='rv-next'){
-    const pend=DATA.docs.filter(function(x){ return x.status==='审核中' && x.id!==S.rvDoc; });
-    if(pend.length){ S.rvDoc=pend[0].id; S.rvThumb=0; S.rvOpinion=''; toast('已切换到下一条待审核知识'); render(); }
-    else { toast('没有更多待审核知识了'); }
-    return;
-  }
-  if(act==='rv-pass-detail'){
-    const dd=DOCMAP[S.rvDoc]; if(dd){ dd.status='已发布'; dd.opinion=(S.rvOpinion||'').trim(); dd.reviewedBy='cym'; dd.reviewedAt='2026-12-07 17:20:00'; }
-    S.rvOpinion=''; toast('已通过审核，知识已发布');
-    const pend=DATA.docs.filter(function(x){ return x.status==='审核中'; });
-    if(pend.length){ S.rvDoc=pend[0].id; S.rvThumb=0; render(); }
-    else { S.route='workbench'; S.wbTab='review'; render(); }
-    return;
-  }
-  if(act==='rv-reject-detail'){ S.rvId=S.rvDoc; S.rvReason=''; S.modals=['rv-reject']; render(); return; }
-  if(act==='rv-pass'){ const dd=DOCMAP[d.id]; if(dd){ dd.status='已发布'; dd.reviewedBy='cym'; dd.reviewedAt='2026-12-07 17:20:00'; } toast('已通过审核'); render(); return; }
-  if(act==='rv-reject'){ S.rvId=d.id; S.rvReason=''; S.modals=['rv-reject']; render(); return; }
-  if(act==='rv-reason'){ S.rvReason=d.v; const t=document.getElementById('rvReason'); if(t) t.value=d.v; return; }
-  if(act==='reject-ok'){
-    const t=document.getElementById('rvReason');
-    const rs=(t?t.value:S.rvReason||'').trim();
-    if(!rs){ toast('请填写驳回原因'); if(t) t.focus(); return; }
-    const dd=DOCMAP[S.rvId]; if(dd){ dd.status='已驳回'; dd.rejectReason=rs; dd.reviewedBy='cym'; dd.reviewedAt='2026-12-07 17:20:00'; }
-    S.rvReason=''; S.rvId=null; S.modals=[];
-    if(S.route==='review-doc'){ S.route='workbench'; S.wbTab='review'; }
-    toast('已驳回，并通知上传人修改'); render(); return;
-  }
-  if(act==='wb-tab'){ S.wbTab=d.t; render(); return; }
-  if(act==='mine-tab'){ S.mineTab=d.tab; render(); return; }
-  if(act==='mine-filter'){ S.mineFilter=d.f; render(); return; }
+
   if(act==='team-home'){
     if(el.hasAttribute('aria-expanded')){
       if(S.orgClosed.has(d.id)) S.orgClosed.delete(d.id);
@@ -7967,8 +7760,6 @@ document.addEventListener('input', function(e){
     if(box){ box.innerHTML=libSearchRows(); box.scrollTop=0; }
     return;
   }
-  if(e.target.id==='rvOpinion'){ S.rvOpinion=e.target.value; return; }
-  if(e.target.id==='rvReason'){ S.rvReason=e.target.value; return; }
   if(e.target.id==='teamName'){
     const hint=document.getElementById('teamNameHint');
     if(hint){ hint.textContent='团队名称需唯一'; hint.classList.remove('err'); }
@@ -8080,7 +7871,7 @@ document.addEventListener('keydown', function(e){
 });
 
 const rootKB=document.documentElement, prefs={collapse:innerWidth<=700,...JSON.parse(localStorage.getItem('hqKnowledgeUI')||'{}')};
-const englishUI={'按名称搜索企业知识库':'Search enterprise libraries by name','搜索企业知识库':'Search enterprise libraries','请输入企业知识库名称':'Enter an enterprise library name','搜索图谱节点':'Search nodes','搜索 Wiki 页面':'Search Wiki pages','搜索图片描述或文字':'Search images','想了解哪些知识？':'What would you like to know?','更多':'More','选择成员':'Select members','知识分类':'Categories','团队管理':'Team settings','知识库名称':'Library name','团队名称':'Team name','管理员':'Administrators','知识库简介':'Description','新增成员':'Add member','新建组织':'New organization','新建员工':'New employee','导入员工':'Import employees','调整组织':'Move to organization','移除':'Remove','名称':'Name','描述':'Description','操作':'Actions','状态':'Status','已发布':'Published','审核中':'In review','已驳回':'Rejected','审批通过':'Approved','待处理':'Pending','清除提醒':'Clear notifications','基本信息':'Details','摘要':'Summary','缩略图':'Thumbnails','目录':'Contents','新建会话':'New chat','搜索知识库名称':'Search by name','知识库':'Library','搜索图片描述或文字':'Search images','知识库设置':'Library settings','上传':'Upload','文件夹名称':'Folder name','添加要上传的知识':'Add files','点击添加':'Choose files','将文件拖拽至此处':'Drop files here','，或 ':' or ','创建后可在「知识库管理」中添加成员并设置权限':'After creation, add members and set permissions in Library settings.','支持上传文档、表格、幻灯片、图片、音频、视频等格式文件':'Documents, spreadsheets, presentations, images, audio and video','单次上传 100 个，单文件上传不超过 10GB':'Up to 100 files, 10 GB per file','该文件夹下暂无知识':'This folder is empty','近期':'Recent','近7天':'Last 7 days','回答内容均由 AI 生成，仅供参考':'AI-generated content. Please verify.','批量下载':'Download','批量移动到目录':'Move to folder','全选':'Select all','清空':'Clear','收起':'Collapse','展开':'Expand','删除文档':'Delete document','下架知识':'Unpublish','移动到…':'Move to…','重新上传':'Upload again','审批意见':'Review comments','通过':'Approve','驳回':'Reject','企业知识库':'Company libraries','个人知识库':'Personal library','问AI':'Ask AI','工作台':'Workspace','全部知识库':'All libraries','搜索知识库':'Search libraries','新建知识库':'New library','知识库管理':'Library settings','搜索知识':'Search documents','消息中心':'Notifications','深色模式':'Dark mode','云帆蓝':'Blue','松石绿':'Green','玫瑰粉':'Rose','页面地图':'Page map','外观设置':'Appearance','目录管理':'Directories','收起侧边栏':'Collapse sidebar','展开侧边栏':'Open sidebar','我的上传':'My uploads','我的审批':'My reviews','文档':'Documents','图谱':'Graph','画廊':'Gallery','设置':'Settings','上传知识':'Upload','新建文件夹':'New folder','批量管理':'Manage','文件夹':'Folders','全部':'All','文件名称':'File name','所有者':'Owner','更新时间':'Updated','取消':'Cancel','确定':'Confirm','暂无知识库':'No libraries yet','没有匹配的知识库':'No matching libraries','返回知识库':'Back to libraries','管理员设置':'Administrators','组织管理':'Organization','员工管理':'Employees','成员与权限':'Members and access','基本信息':'Details','知识列表':'Documents','高级设置':'Advanced','新会话':'New chat','历史对话':'History','关闭':'Close','发送':'Send','清除':'Clear','搜索':'Search','删除':'Delete','下载':'Download','重命名':'Rename','保存':'Save','编辑':'Edit','返回上一级':'Back','请输入知识库名称':'Library name','请输入知识库简介':'Description','新建':'Create','HQ 知识库':'HQ Knowledge','管理后台':'Admin console'};
+const englishUI={'按名称搜索企业知识库':'Search enterprise libraries by name','搜索企业知识库':'Search enterprise libraries','请输入企业知识库名称':'Enter an enterprise library name','搜索图谱节点':'Search nodes','搜索 Wiki 页面':'Search Wiki pages','搜索图片描述或文字':'Search images','想了解哪些知识？':'What would you like to know?','更多':'More','选择成员':'Select members','知识分类':'Categories','团队管理':'Team settings','知识库名称':'Library name','团队名称':'Team name','管理员':'Administrators','知识库简介':'Description','新增成员':'Add member','新建组织':'New organization','新建员工':'New employee','导入员工':'Import employees','调整组织':'Move to organization','移除':'Remove','名称':'Name','描述':'Description','操作':'Actions','状态':'Status','已发布':'Published','审核中':'In review','已驳回':'Rejected','审批通过':'Approved','待处理':'Pending','清除提醒':'Clear notifications','基本信息':'Details','摘要':'Summary','缩略图':'Thumbnails','目录':'Contents','新建会话':'New chat','搜索知识库名称':'Search by name','知识库':'Library','搜索图片描述或文字':'Search images','知识库设置':'Library settings','上传':'Upload','文件夹名称':'Folder name','添加要上传的知识':'Add files','点击添加':'Choose files','将文件拖拽至此处':'Drop files here','，或 ':' or ','创建后可在「知识库管理」中添加成员并设置权限':'After creation, add members and set permissions in Library settings.','支持上传文档、表格、幻灯片、图片、音频、视频等格式文件':'Documents, spreadsheets, presentations, images, audio and video','单次上传 100 个，单文件上传不超过 10GB':'Up to 100 files, 10 GB per file','该文件夹下暂无知识':'This folder is empty','近期':'Recent','近7天':'Last 7 days','回答内容均由 AI 生成，仅供参考':'AI-generated content. Please verify.','批量下载':'Download','批量移动到目录':'Move to folder','全选':'Select all','清空':'Clear','收起':'Collapse','展开':'Expand','删除文档':'Delete document','下架知识':'Unpublish','移动到…':'Move to…','重新上传':'Upload again','审批意见':'Review comments','通过':'Approve','驳回':'Reject','企业知识库':'Company libraries','个人知识库':'Personal library','问AI':'Ask AI','工作台':'Workspace','全部知识库':'All libraries','搜索知识库':'Search libraries','新建知识库':'New library','知识库管理':'Library settings','搜索知识':'Search documents','消息中心':'Notifications','深色模式':'Dark mode','云帆蓝':'Blue','松石绿':'Green','玫瑰粉':'Rose','页面地图':'Page map','外观设置':'Appearance','目录管理':'Directories','收起侧边栏':'Collapse sidebar','展开侧边栏':'Open sidebar','我的上传':'My uploads','文档':'Documents','图谱':'Graph','画廊':'Gallery','设置':'Settings','上传知识':'Upload','新建文件夹':'New folder','批量管理':'Manage','文件夹':'Folders','全部':'All','文件名称':'File name','所有者':'Owner','更新时间':'Updated','取消':'Cancel','确定':'Confirm','暂无知识库':'No libraries yet','没有匹配的知识库':'No matching libraries','返回知识库':'Back to libraries','管理员设置':'Administrators','组织管理':'Organization','员工管理':'Employees','成员与权限':'Members and access','基本信息':'Details','知识列表':'Documents','高级设置':'Advanced','新会话':'New chat','历史对话':'History','关闭':'Close','发送':'Send','清除':'Clear','搜索':'Search','删除':'Delete','下载':'Download','重命名':'Rename','保存':'Save','编辑':'Edit','返回上一级':'Back','请输入知识库名称':'Library name','请输入知识库简介':'Description','新建':'Create','HQ 知识库':'HQ Knowledge','管理后台':'Admin console'};
 function kbAppearance(){
  rootKB.dataset.theme=prefs.dark?'dark':'light';rootKB.dataset.skin=prefs.skin||'blue';rootKB.lang=prefs.en?'en':'zh-CN';
  rootKB.style.setProperty('--kbWidth',(prefs.width||264)+'px');
