@@ -3527,7 +3527,7 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .sb-nav{gap:3px}
 .sb-nav .nav-item{gap:9px;padding:7px 9px 7px 11px}
 .sb-nav .nav-item svg.ic{width:16px;height:16px;translate:.58px}
-.sb-logo img{width:116px;height:auto}
+.sb-logo img{width:108px;height:20px;object-fit:contain}
 [data-theme=dark] .sb-logo img{background:var(--ink);border-radius:6px;padding:2px}
 .kbScroll>.nav-sec:first-child{cursor:default;color:var(--quiet)}
 .wb,.kbLibrary,.kbHome{--page-top:56px;--page-side:24px;--page-bottom:32px}
@@ -3546,10 +3546,10 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .inlineDirectory [hidden]{display:none}
 .wb .tbl thead{position:sticky;top:0;z-index:2;background:var(--surface)}
 .wb .tbl tbody tr:last-child td{border-bottom:0}
-.wb .tbl .attachment-type-icon{flex:0 0 16px;width:16px;height:19px;border-radius:3px}
-.wb .tbl .attachment-type-icon::after{width:5px;height:5px}
-.wb .tbl .attachment-type-icon svg{width:calc(var(--file-symbol-size)*.72);height:calc(var(--file-symbol-size)*.72)}
-.wb .tbl .kbMiniImage{width:18px;height:18px}
+:is(.wb .tbl,.kbLibrary .dtbl) .attachment-type-icon{flex:0 0 16px;width:16px;height:19px;border-radius:3px}
+:is(.wb .tbl,.kbLibrary .dtbl) .attachment-type-icon::after{width:5px;height:5px}
+:is(.wb .tbl,.kbLibrary .dtbl) .attachment-type-icon svg{width:calc(var(--file-symbol-size)*.72);height:calc(var(--file-symbol-size)*.72)}
+:is(.wb .tbl,.kbLibrary .dtbl) .kbMiniImage{width:18px;height:18px}
 .wb .tbl tbody tr td.muted{color:var(--ink);font-size:14px}
 .wb .resource-switch button:not([aria-pressed=true]):hover{color:var(--muted)}
 .modal .m-hd .x,.search-bar .x{display:grid;place-items:center;margin-left:auto;flex:none;width:24px;height:24px;padding:0;border-radius:6px;color:var(--neutral-25)}
@@ -3674,6 +3674,7 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .kbLibrary .cron-filter-bar{min-height:30px}
 .kbLibrary .kbSharedSearch{width:222px;min-width:0;flex:0 1 222px}
 .kbLibrary .cron-create{flex:none}
+.kbLibrary .cron-head :is(.kbSharedSearch,.cron-create){box-sizing:border-box;height:30px}
 .kbLibrary .lib-body:has(>:is(.doc-split,.wiki,.graph)){display:flex;flex-direction:column}
 .kbLibrary :is(.doc-split,.wiki,.graph){
  border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:clip;
@@ -3690,13 +3691,15 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .kbLibrary :is(.doc-tree,.wiki-toc .list){padding:6px 8px 14px}
 .kbLibrary :is(.dt-item,.witem){width:100%;text-align:left;height:30px;gap:7px;border-radius:6px}
 .kbLibrary .wiki-toc .witem{flex:none}
-.kbLibrary .wiki-toc .sum{gap:10px;padding:8px 10px}
+.kbLibrary .doc-tree .dt-item+.dt-item{margin-block-start:2px}
+.kbLibrary .wiki-toc .sum{gap:10px;padding:8px 10px 8px 16px}
+.wiki-toc .sum>button{font-size:13px}
 .wiki-toc .sum button{white-space:nowrap;color:var(--quiet)}
 .wiki-toc .sum button[aria-pressed=true]{color:var(--ink);font-weight:600}
 .wiki-toc .sum button:hover,.libTrail button:hover{color:var(--ink)}
-.wiki-toc .sum .ops{gap:2px}
-.wiki-toc .sum .ops button{width:26px;height:26px}
-.wiki-toc .sum .ops [aria-pressed=true]{background:var(--neutral-08)}
+.wiki-toc .sum .ops{gap:0;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--neutral-03)}
+.wiki-toc .sum .ops button{width:29px;height:24px;border-radius:6px}
+.wiki-toc .sum .ops [aria-pressed=true]{background:var(--surface);color:var(--primary);box-shadow:0 1px 3px var(--neutral-08)}
 .wiki-toc .wsec{width:100%;cursor:pointer;border-radius:6px}
 .wiki-toc .wsec:hover{background:var(--neutral-03)}
 .wiki-toc [aria-expanded=false] svg{transform:rotate(-90deg)}
@@ -3705,7 +3708,7 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .kbLibrary:has(.libTrail){border-top:0}
 .libTrail{flex:none;height:max(40px,calc(var(--page-top) - 8px));display:flex;align-items:center;gap:6px;color:var(--quiet);font-size:13px}
 .libTrail :is(button,span){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.libTrail span{color:var(--muted)}
+.libTrail button{display:flex;align-items:center;gap:6px;color:var(--muted)}
 .libTrail svg,.libHeading .kbIcon{flex:none}
 .libHeading .kbIcon:hover{background:var(--neutral-03);color:var(--ink)}
 @container cron-page (max-width:840px){
@@ -5057,7 +5060,7 @@ function libraryHeader(){
  const personal=S.lib==='cym的个人知识库';
  const tabs=LIB_TABS;
  const origin=S.libOrigin;
- const trail=personal?'':`<nav class="libTrail" aria-label="面包屑"><button data-act="lib-origin">${esc(origin?.label||currentLibraryTeam().name)}</button>${I('right',14)}<span aria-current="page">${esc(S.lib)}</span></nav>`;
+ const trail=personal?'':`<nav class="libTrail" aria-label="返回上一级"><button data-act="lib-origin">${ic('back','ic-14')}<span>${esc(origin?.label||currentLibraryTeam().name)}</span></button></nav>`;
  const [field,placeholder]=({gallery:['galQ','搜索图片描述或文字'],wiki:['wikiQ','搜索 Wiki 页面'],graph:['graphQ','搜索图谱节点']})[S.libTab]||['docQ','搜索知识'];
  const actions=S.libTab==='doc'?`<div class="cron-tools">
    <button class="cron-button" data-act="modal" data-modal="new-folder">${I('folder',16)}新建文件夹</button>
@@ -5065,7 +5068,7 @@ function libraryHeader(){
  </div>`:'';
  return `${trail}<header class="libhead page-sticky-header">
    <div class="cron-head">
-    <div class="libHeading"><h1>${esc(S.lib)}</h1>${personal?'':`<button class="kbIcon" aria-label="知识库设置" data-sidebar-tooltip="知识库设置" data-act="lib-admin-go">${I('directorySettings',18)}</button>`}</div>
+    <div class="libHeading"><h1>${esc(S.lib)}</h1><button class="kbIcon" aria-label="知识库设置" data-sidebar-tooltip="知识库设置" data-act="lib-admin-go">${I('directorySettings',18)}</button></div>
     <div class="cron-tools">${kbSearchField(field,placeholder,S[field]||'')}<button class="cron-create" data-act="modal" data-modal="upload">${I('plus',16)}上传知识</button></div>
    </div>
    <p class="cron-summary">${esc(libDesc(S.lib))}</p>
@@ -6753,13 +6756,14 @@ function introPanel(lib){
 function pageLibAdmin(){
   let body='';
   if(S.libAdmin==='basic'){
-    const libDesc = '集团统一服务规范与客诉处理通则、安全生产与消防应急通用规范、品牌视觉与集团IP使用规范、对外宣传口径、合规底线、反舞弊与廉洁从业要求、通用法律法规解读等。';
+    const personal=S.lib==='cym的个人知识库';
+    const description=personal ? libDesc(S.lib) : '集团统一服务规范与客诉处理通则、安全生产与消防应急通用规范、品牌视觉与集团IP使用规范、对外宣传口径、合规底线、反舞弊与廉洁从业要求、通用法律法规解读等。';
     body = '<div class="form-narrow">'+
       '<div class="field"><label class="field-label"><span class="req">*</span>知识库名称</label><input class="input" value="'+esc(S.lib)+'"></div>'+
       '<div class="field"><label class="field-label">知识库图标</label>'+
-        '<div class="libIconPreview">'+libraryArtwork(teamLibs(currentLibraryTeam()).findIndex(l=>l.name===S.lib))+'</div></div>'+
-      '<div class="field"><label class="field-label desc-label" for="libDesc">知识库简介<span class="hint count-hint" id="descCount">'+libDesc.length+'/100</span></label>'+
-        '<textarea class="textarea" rows="3" id="libDesc" maxlength="100">'+esc(libDesc)+'</textarea></div>'+
+        '<div class="libIconPreview">'+(personal ? I('book',24) : libraryArtwork(teamLibs(currentLibraryTeam()).findIndex(l=>l.name===S.lib)))+'</div></div>'+
+      '<div class="field"><label class="field-label desc-label" for="libDesc">知识库简介<span class="hint count-hint" id="descCount">'+description.length+'/100</span></label>'+
+        '<textarea class="textarea" rows="3" id="libDesc" maxlength="100">'+esc(description)+'</textarea></div>'+
       '<div class="field"><div class="field-label">AI 生成简介</div>'+introPanel(S.lib)+
         '<div class="hint">根据文档内容生成，不会自动覆盖上方手写简介。</div></div>'+
       '<button class="btn btn-primary" data-act="save">保存</button>'+
@@ -8179,7 +8183,7 @@ function kbAppearance(){
  for(const key of ['collapse','enterprise'])rootKB.classList.toggle(key,!!prefs[key]);
  localStorage.setItem('hqKnowledgeUI',JSON.stringify(prefs));
 }
-function kbHead(collapsible=true){return `<header class="sb-logo"><button data-act="go" data-route="team-home"><img alt="秒通知识库" width="116" src="mutone-knowledge-72-185.svg"></button>${collapsible?`<button class="kbIcon" data-kb="collapse" title="收起侧边栏">${I('sidebarPanel',18)}</button>`:''}</header>`}
+function kbHead(collapsible=true){return `<header class="sb-logo"><button data-act="go" data-route="team-home"><img alt="秒通知识库" width="108" height="20" src="mutone-knowledge-72-185.svg"></button>${collapsible?`<button class="kbIcon" data-kb="collapse" title="收起侧边栏">${I('sidebarPanel',18)}</button>`:''}</header>`}
 function kbReady(){
  initShared();
  const side=document.querySelector('.sb,.adm-sb');
