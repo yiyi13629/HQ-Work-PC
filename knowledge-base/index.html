@@ -616,11 +616,10 @@ h1,h2,h3,h4{margin:0;font-weight:600}
 .adm-desc .ic{flex:0 0 auto;color:#b0b6c0}
 .tm-tip{display:inline-flex;align-items:center;gap:5px;margin-left:12px;color:var(--quiet);font-size:12px;white-space:nowrap}
 .tm-tip svg{color:#b0b6c0}
-.tm-tbl td,.wb .tbl td{padding-top:0;padding-bottom:0;vertical-align:middle}
-.tm-tbl tbody tr:hover{background:var(--neutral-03)}
+:is(.wb,.memberTable,.directoryPanel) .tbl td{padding-top:0;padding-bottom:0;vertical-align:middle}
+
 .tm-name{display:flex;align-items:center;gap:7px;min-width:0}
-.tm-caret{width:16px;height:16px;flex:0 0 16px;display:grid;place-items:center;border-radius:4px;color:#7c8494;cursor:pointer}
-.tm-caret:hover{background:var(--neutral-05);color:var(--primary)}
+.tm-caret{flex:none;display:grid;place-items:center;cursor:pointer}
 .tm-caret svg{transition:transform .15s}
 .tm-caret.open svg{transform:rotate(90deg)}
 .tm-caret.ph{cursor:default;visibility:hidden}
@@ -1022,7 +1021,7 @@ h1,h2,h3,h4{margin:0;font-weight:600}
 .dtbl .rowops{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:5px;color:var(--neutral-25);cursor:pointer}
 .dtbl .rowops:hover{background:var(--neutral-05);color:var(--muted)}
 .dtbl .fn-child{padding-left:30px!important}
-.dtbl .rowops.on{background:var(--soft);color:var(--primary)}
+.dtbl .rowops.on{background:var(--neutral-05);color:var(--ink)}
 .tagadd{display:inline-flex;align-items:center;gap:2px;color:var(--quiet);font-size:12px;cursor:pointer;border:1px dashed #dfe3ea;border-radius:5px;padding:1px 6px 1px 3px;background:var(--surface)}
 .tagadd:hover,.tagadd.on{color:var(--primary);border-color:#bcd0ff;background:#f7faff}
 .dtbl .tagchip{display:inline-block;background:var(--neutral-05);color:var(--muted);border-radius:5px;padding:2px 8px;font-size:12px;cursor:pointer}
@@ -1442,14 +1441,25 @@ input,textarea,select{background-color:var(--surface);accent-color:var(--primary
 .kbDrag{position:absolute;z-index:25;top:0;right:-3px;width:6px;height:100%;cursor:col-resize;touch-action:none}
 .kbDrag:is(:hover,:active,:focus-visible):after{content:"";display:block;position:absolute;left:3px;width:1px;height:100%;background:linear-gradient(transparent,var(--primary),transparent)}
 button.kbReveal{display:none}
-.collapse :is(.sb,.adm-sb),.personal .nav-sec:first-child+.sb-list,.enterprise .kbScroll .sb-list:last-child{display:none}
+.collapse .adm-sb,.personal .nav-sec:first-child+.sb-list,.enterprise .kbScroll .sb-list:last-child{display:none}
 .collapse button.kbReveal{display:grid;position:fixed;top:10px;left:6px;z-index:60;background:var(--base-soft)}
-.collapse :is(.shell,.adm-shell){padding-left:40px}
+.collapse .adm-shell{padding-left:40px}
+.collapse #app:has(.shell>.sb) .kbReveal,.sb .railDirectory{display:none}
+.collapse .shell>.sb{--kbWidth:56px;padding-inline:0;align-items:center;gap:4px}
+.collapse .sb :is(.sb-logo button:first-child,.kbDrag,.nav-sec,.sb-list,.nav-item span,.side-account span){display:none}
+.collapse .sb .sb-logo{padding:0}
+.collapse .sb .sb-logo svg{transform:scaleX(-1)}
+.collapse .sb .kbScroll{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px}
+.collapse .sb .sb-nav{margin:0;gap:4px}
+.collapse .shell .sb .nav-item svg{width:18px;height:18px;translate:none}
+.collapse .sb .sb-nav .nav-item,.collapse .sb .railDirectory{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;padding:0;border-radius:8px}
+.collapse .sb .kbFoot{width:40px}
+.collapse .sb .account-profile{padding:4px;min-height:40px;justify-content:center}
 .collapse .adm-shell:has([data-act=lib-admin-back]){padding-left:0}
-.collapse .adm-sb:has([data-act=lib-admin-back]){display:flex}
+.collapse .adm-shell:has(.kbSettings) .adm-sb{display:flex}
 .collapse #app:has([data-act=lib-admin-back]) .kbReveal{display:none}
-.nav-item,.adm-item,.sb-item,.sb .sb-group,.dt-item{border-radius:8px;height:32px;font-size:14px;font-weight:400;gap:8px;color:var(--ink)}
-.sb .sb-group{gap:6px}
+.nav-item,.adm-item,.sb-item,:is(.sb,.railTree) .sb-group,.dt-item{border-radius:8px;height:32px;font-size:14px;font-weight:400;gap:8px;color:var(--ink)}
+:is(.sb,.railTree) .sb-group{gap:6px}
 .sb-group .caret{width:12px;color:var(--quiet)}
 .sb-group .ic,.sb-item .ic{color:var(--muted)}
 .nav-item .ic{width:18px;height:18px}
@@ -3530,13 +3540,32 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .sb-logo img{width:108px;height:20px;object-fit:contain}
 [data-theme=dark] .sb-logo img{background:var(--ink);border-radius:6px;padding:2px}
 .kbScroll>.nav-sec:first-child{cursor:default;color:var(--quiet)}
-.wb,.kbLibrary,.kbHome{--page-top:56px;--page-side:24px;--page-bottom:32px}
+.wb,.kbLibrary,.kbHome,.kbSettings{--page-top:56px;--page-side:24px;--page-bottom:32px}
 .wb .topbar{flex:none;height:auto;padding:var(--page-top) var(--page-side) 20px}
 .wb .topbar h1{margin:0;color:var(--ink);font-size:24px;font-weight:650;line-height:34px}
 .wb .content{padding:0 var(--page-side) var(--page-bottom);display:flex;flex-direction:column;overflow:hidden}
-.wb .tbl-wrap{min-height:0;overflow:auto}
-.wb .tbl{min-width:760px}
-.wb .tbl tr>:first-child{padding-left:18px}
+.wb .tbl-wrap,.memberTable,.directoryPanel{min-height:0;overflow:auto}
+.wb-pager,.wb-pages,.wb-jump,.wb-size{display:flex;align-items:center;gap:8px}
+.wb-pager{flex:none;flex-wrap:wrap;justify-content:flex-end;margin-top:16px;color:var(--muted);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums}
+.wb-total{margin-right:auto;white-space:nowrap}
+.wb-pager button,.wb-jump input{box-sizing:border-box;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;height:32px}
+.wb-pager .wb-size{gap:4px;color:var(--ink);padding:0 12px}
+.wb-size svg{color:var(--quiet)}
+.wb-size[aria-expanded=true] svg{rotate:180deg}
+.wb-pages button{display:grid;place-items:center;min-width:32px;padding:0 4px}
+.wb-pages button:not(.wb-arrow){min-width:0;width:28px;height:28px;padding:0;border-radius:50%}
+.wb-pages .wb-arrow{border-color:transparent}
+.wb-pages button:disabled{cursor:default;color:var(--neutral-25)}
+.wb-pager button:enabled:is(:hover,[aria-expanded=true]){background:var(--neutral-05);color:var(--ink)}
+.wb-pager .wb-pages button[aria-current=page]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.wb-jump{padding:2px 8px;white-space:nowrap}
+.wb-jump input{height:28px;width:56px;padding:0 4px;border-radius:6px;text-align:center;color:var(--ink)}
+.wb-jump input:focus{outline:none;border-color:var(--neutral-25)}
+.wb .content{container-type:inline-size}
+@container(max-width:680px){.wb-pages button:not(.wb-arrow,[aria-current]) ,.wb-pages .wb-gap{display:none}}
+@container(max-width:440px){.wb-total{width:100%}.wb-pages{gap:4px}.wb-pager{justify-content:space-between}}
+:is(.wb,.memberTable,.directoryPanel) .tbl{min-width:760px}
+:is(.wb,.memberTable,.directoryPanel) .tbl tr>:first-child{padding-left:18px}
 .kbScroll .manageLink{display:inline-flex;align-items:center;gap:4px;padding:4px 6px;border-radius:6px;font-size:13px;color:var(--muted)}
 .kbScroll .manageLink:is(:hover,:focus-visible){background:var(--neutral-05);color:var(--ink)}
 .kbScroll .sidebar-section-heading:has(.manageLink) .sidebar-section-toggle svg{opacity:1}
@@ -3544,13 +3573,13 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .inlineDirectory .lsp-row{width:100%;text-align:left}
 .inlineDirectory .lsp-empty{font-size:13px;text-align:center;overflow-wrap:anywhere;padding:24px 8px}
 .inlineDirectory [hidden]{display:none}
-.wb .tbl thead{position:sticky;top:0;z-index:2;background:var(--surface)}
-.wb .tbl tbody tr:last-child td{border-bottom:0}
+:is(.wb,.memberTable,.directoryPanel) .tbl thead{position:sticky;top:0;z-index:2;background:var(--surface)}
+:is(.wb,.memberTable,.directoryPanel) .tbl tbody tr:last-child td{border-bottom:0}
 :is(.wb .tbl,.kbLibrary .dtbl) .attachment-type-icon{flex:0 0 16px;width:16px;height:19px;border-radius:3px}
 :is(.wb .tbl,.kbLibrary .dtbl) .attachment-type-icon::after{width:5px;height:5px}
 :is(.wb .tbl,.kbLibrary .dtbl) .attachment-type-icon svg{width:calc(var(--file-symbol-size)*.72);height:calc(var(--file-symbol-size)*.72)}
 :is(.wb .tbl,.kbLibrary .dtbl) .kbMiniImage{width:18px;height:18px}
-.wb .tbl tbody tr td.muted{color:var(--ink);font-size:14px}
+:is(.wb,.memberTable,.directoryPanel) .tbl tbody tr td.muted{color:var(--ink);font-size:14px}
 .wb .resource-switch button:not([aria-pressed=true]):hover{color:var(--muted)}
 .modal .m-hd .x,.search-bar .x{display:grid;place-items:center;margin-left:auto;flex:none;width:24px;height:24px;padding:0;border-radius:6px;color:var(--neutral-25)}
 .modal .m-hd .x:is(:hover,:focus-visible),.search-bar .x:is(:hover,:focus-visible){background:var(--neutral-05);color:var(--ink)}
@@ -3564,10 +3593,12 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .modal .m-bd:has(#libQ){display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
 .modal .kbSharedSearch:has(#libQ){height:36px;min-height:36px;flex:none}
 #libSearchList .lsp-empty{font-size:13px;min-height:100%;justify-content:center;text-align:center;overflow-wrap:anywhere}
-#libSearchList{margin-top:8px;max-height:none;min-height:0;flex:1;overflow:auto}
+#libSearchList{margin-top:16px;max-height:none;min-height:0;flex:1;overflow:auto;--overlay-scrollbar-right-offset:20px}
+#libSearchList .lsp-row .ic{color:var(--ink)}
 .dirTrigger{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 10px;background:var(--surface);width:100%;height:36px;border-radius:10px;border:1px solid var(--line)}
 .dirTrigger[aria-expanded=true],.dirTrigger:focus-visible{outline:0;border-color:var(--neutral-25)}
-.dirTrigger svg{color:var(--quiet)}
+.dirTrigger svg{color:var(--quiet);flex:none}
+.dirTrigger[aria-expanded=true]>svg:last-child{rotate:180deg}
 .dirHost .cron-pop{position:fixed;z-index:400;overflow:auto}
 .dirHost .composer-option{font:inherit;font-size:14px;line-height:18px;width:100%;display:flex;align-items:center;text-align:left}
 .dirHost .composer-option svg{margin-left:auto}
@@ -3594,10 +3625,10 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .kbAI .hq-web .handoff-compose textarea::placeholder{color:var(--neutral-45)!important}
 .sb-nav{margin-inline:-1px}
 .sb-nav .nav-item{height:auto;min-height:32px;line-height:1.35}
-.sb-nav .nav-item.active,.sb .sb-group.active{background:var(--neutral-05);font-weight:650}
+.sb-nav .nav-item.active,:is(.sb,.railTree) .sb-group.active{background:var(--neutral-05);font-weight:650}
 @supports (-webkit-text-stroke:1px currentColor){
-  .sb-nav .nav-item.active,.sb .sb-group.active{font-weight:400}
-  .sb-nav .nav-item.active>span,.sb .sb-group.active>.nm{-webkit-text-stroke:.45px currentColor}
+  .sb-nav .nav-item.active,:is(.sb,.railTree) .sb-group.active{font-weight:400}
+  .sb-nav .nav-item.active>span,:is(.sb,.railTree) .sb-group.active>.nm{-webkit-text-stroke:.45px currentColor}
 }
 .kbAI .ai-hist .sidebar-nav>.nav-item{line-height:1.35}
 .kbAI .assistant-text ul{margin-bottom:18px}
@@ -3607,7 +3638,7 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 @media(max-width:1100px){.kbAI .composer-bar{flex-wrap:wrap}.kbAI .composer-right{margin-left:auto}}
 
 /* 知识库工作区采用定时任务页的固定页头 */
-@scope (.kbLibrary, .kbHome) {
+@scope (.kbLibrary, .kbHome, .memberToolbar) {
 .cron-summary{margin:5px 0 46px;color:var(--quiet);font-size:14px;line-height:20px}
 .cron-tabs,.cron-tools,.cron-filters,.cron-card-actions,.cron-run-actions{display:flex;align-items:center}
 .cron-tabs{gap:24px;white-space:nowrap;user-select:none}.cron-tabs button{line-height:34px;padding:0;font-size:24px;font-weight:600;color:var(--quiet)}
@@ -3688,18 +3719,62 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 }
 .kbLibrary .doc-list{padding-block:10px 24px}
 .kbLibrary .dtbl thead th{font-size:14px}
-.kbLibrary :is(.doc-tree,.wiki-toc .list){padding:6px 8px 14px}
+.kbLibrary .doc-tree{padding:8px}
+.kbLibrary .wiki-toc .list{padding:6px 8px 14px}
 .kbLibrary :is(.dt-item,.witem){width:100%;text-align:left;height:30px;gap:7px;border-radius:6px}
 .kbLibrary .wiki-toc .witem{flex:none}
+.kbSettings>.content{padding:0 var(--page-side) var(--page-bottom)}
+.kbSettings .libTrail{margin-bottom:8px}
+.kbSettings .adm-title{line-height:34px}
+.kbSettings .danger-zone .btn{gap:2px}
+.memberTable .cb{display:grid;margin-block:auto}
+.memberTable .tbl tr>:last-child{text-align:center}
+.memberToolbar{gap:12px;flex-wrap:wrap;margin-bottom:16px;--cron-ink:var(--ink);--cron-line:var(--neutral-15)}
+.memberToolbar .cron-create{font-weight:400}
+.attributeBar{justify-content:space-between;color:var(--quiet);font-size:13px}
+.attributeBar button:disabled,.attrEditor button:disabled,.attrEditor .dirTrigger:disabled{background:var(--neutral-03);color:var(--neutral-25);border-color:transparent;cursor:not-allowed}
+.attributeTable .tbl{min-width:440px;table-layout:fixed}
+.attributeTable .tbl tbody tr{cursor:default}
+.attributeTable .tbl tr>:last-child:not([colspan]){text-align:right;padding-right:18px}
+.attributeTable .empty{height:120px;font-size:14px}
+.attrName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attrActions,.attrRadios,.attrRadios label,.attrRow label{display:flex;align-items:center;gap:6px}
+.attrActions{justify-content:flex-end}
+.attrRadios{gap:24px}
+.attrRadios label,.attrRow label{cursor:pointer}
+.attrEditor input:is([type=checkbox],[type=radio]){margin:0;width:16px;height:16px}
+.attrEditor .textarea{resize:none;display:block}
+.attrRow{display:grid;grid-template-columns:32px minmax(0,1fr) auto repeat(3,28px);align-items:center;gap:4px;margin-bottom:8px}
+.attrRow span{color:var(--quiet);font-size:13px;text-align:center}
+.attrRow span:nth-child(2){grid-column:2/-1;text-align:left}
+.attrRow label{margin-inline:4px;font-size:13px}
+.attrDelete .m-bd{margin-top:12px;overflow-wrap:anywhere}
+#attrError:not(:empty){color:var(--dialog-danger);margin-top:8px;font-size:13px}
+.memberToolbar .kbSharedSearch{height:30px;width:176px}
+.memberToolbar .org-pop{top:calc(100% + 4px)}
+.memberToolbar .org-item{height:34px;border-radius:8px;padding:8px 12px 8px 8px}
+.memberToolbar .org-item.on{background:transparent;color:var(--ink)}
+.memberToolbar .org-item:hover,.memberPick:hover{background:var(--neutral-05)}
+.memberPick.dirTrigger{width:130px;height:30px;border-radius:8px;font-size:13px;border-color:var(--neutral-15)}
+.memberPick.dirTrigger[aria-expanded=true]{border-color:var(--neutral-25)}
+.memberTable .memberPick{width:112px}
+.kbLibrary .doc-tree .dt-item{height:32px}
+.railTree .cron-pop.kbScroll{width:min(216px,calc(100vw - 76px));min-width:0;max-height:calc(100vh - 16px);right:auto}
+.railTree .kbScroll .sidebar-section-heading{padding:4px 8px;line-height:20px;font-weight:400;color:var(--neutral-45)}
+.railTree [role=tree]{display:flex;flex-direction:column;gap:2px}
+.railTree .sb-group{flex:none}
+.railTree .sb-group:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.sb .railDirectory[aria-expanded=true]{background:var(--neutral-05)}
 .kbLibrary .doc-tree .dt-item+.dt-item{margin-block-start:2px}
 .kbLibrary .wiki-toc .sum{gap:10px;padding:8px 10px 8px 16px}
 .wiki-toc .sum>button{font-size:13px}
 .wiki-toc .sum button{white-space:nowrap;color:var(--quiet)}
 .wiki-toc .sum button[aria-pressed=true]{color:var(--ink);font-weight:600}
 .wiki-toc .sum button:hover,.libTrail button:hover{color:var(--ink)}
-.wiki-toc .sum .ops{gap:0;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--neutral-03)}
-.wiki-toc .sum .ops button{width:29px;height:24px;border-radius:6px}
-.wiki-toc .sum .ops [aria-pressed=true]{background:var(--surface);color:var(--primary);box-shadow:0 1px 3px var(--neutral-08)}
+.wiki-toc .sum .ops{gap:0;padding:1px;border:1px solid var(--line);border-radius:7px;background:var(--neutral-03)}
+.wiki-toc .sum .ops button{width:26px;height:20px;border-radius:5px}
+.wiki-toc .sum .ops button::after{content:"";position:absolute;inset:-2px 0}
+.wiki-toc .sum .ops [aria-pressed=true]{background:var(--surface);color:var(--ink)}
 .wiki-toc .wsec{width:100%;cursor:pointer;border-radius:6px}
 .wiki-toc .wsec:hover{background:var(--neutral-03)}
 .wiki-toc [aria-expanded=false] svg{transform:rotate(-90deg)}
@@ -3730,14 +3805,14 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .kbScroll .sidebar-section-toggle{flex:1}
 .kbScroll .sidebar-section-actions .icon-btn{display:grid;place-items:center;height:28px}
 #pickedFiles,.sent-skill,.tm-name,.kbScroll .sb-group{--kb-folder-tab:#ed9b00;--kb-folder-face:#ffc72c;gap:6px}
-.kbScroll .sb-group .caret{width:16px;height:24px;translate:2px 0}
+.kbScroll .sb-group .caret,.tm-tbl .tm-caret{width:16px;height:24px;translate:2px 0;color:var(--quiet)}
 .kbScroll .sb-group[aria-expanded=true] .caret svg{rotate:90deg}
-.kbScroll .caret:hover{color:var(--ink)}
+.kbScroll .sb-group .caret:hover,.tm-tbl .tm-caret:hover{color:var(--ink)}
 .kbScroll .sb-group>svg{flex:none}
 .kbScroll .sidebar-section-heading .sidebar-section-toggle svg{opacity:0}
 .kbScroll .sidebar-section-heading:is(:hover,:has(:focus-visible)) .sidebar-section-toggle svg,.kbScroll .sidebar-section-toggle[aria-expanded=false] svg{opacity:1}
 @container(max-width:580px){.kbLibrary .cron-head .cron-tools{width:100%}.kbLibrary .kbSharedSearch{flex:1}}
-@media(max-height:520px){.wb,.kbLibrary,.kbHome{--page-top:16px}.kbLibrary .libhead{position:static}.kbLibrary .libhead .cron-filter-bar{margin-top:16px}}
+@media(max-height:520px){.wb,.kbLibrary,.kbHome,.kbSettings{--page-top:16px}.kbLibrary .libhead{position:static}.kbLibrary .libhead .cron-filter-bar{margin-top:16px}}
 </style>
 <style>
 .kbAI .homeTools{position:absolute;top:0;right:16px;height:var(--top-nav-height,52px);display:flex;align-items:center;z-index:10}
@@ -3800,9 +3875,10 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 #sourcePanel footer button:hover{background:var(--neutral-05)}
 .kbAI .hq-web .prompt-examples{min-height:0;margin-top:32px}
 .logoutView{display:flex;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:24px}
-.tbl.tm-tbl th,.wb .tbl th{font-size:13px}
+:is(.wb,.memberTable,.directoryPanel) .tbl th{font-size:13px}
+.directoryPage .page-sticky-header.libhead{padding-bottom:20px}
+.modal .moveHint{font-size:12px;line-height:16px;color:var(--quiet);margin-top:8px}
 .tm-tbl .tm-name .t{font-size:14px}
-.tm-tbl .tm-caret{height:24px;color:var(--quiet)}
 .tm-tbl .tm-ico{display:flex}
 .tbl.tm-tbl .right{text-align:left;white-space:nowrap;width:1%}
 .tbl.tm-tbl th.right{padding-left:16px}
@@ -3844,7 +3920,8 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 }
 
 .kbFoot .side-account[aria-expanded=true]{background:var(--neutral-05)}
-.dirHost .account-menu .composer-option svg{margin:0}
+.dirHost .account-menu .composer-option{white-space:nowrap}
+.dirHost .account-menu .composer-option svg{margin:0;flex:none}
 </style></head>
 <body>
 <div id="app"></div>
@@ -3871,6 +3948,11 @@ function showSidebarTooltip(button){
  const width=sidebarTooltip.offsetWidth;
  const height=sidebarTooltip.offsetHeight;
  const centered=rect.left+(rect.width-width)/2;
+ if(prefs.collapse&&button.closest('.sb')){
+   sidebarTooltip.style.left=rect.right+8+'px';
+   sidebarTooltip.style.top=rect.top+(rect.height-height)/2+'px';
+   return;
+ }
  sidebarTooltip.style.left=Math.max(8,Math.min(centered,innerWidth-width-8))+'px';
  const preferAbove=button.dataset.tooltipSide==='attachment'&&rect.top-height-6>=8;
  sidebarTooltip.style.top=(!preferAbove&&rect.bottom+height+8<=innerHeight?rect.bottom+6:Math.max(8,rect.top-height-6))+'px';
@@ -3947,6 +4029,9 @@ groupEdit:'<path d="m4 16 11-11a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3L8 20H4v-
 groupCollapseAll:'<path d="M3 6h10M3 10h10M3 14h10M3 18h10M16 7l3 3 3-3M16 17l3-3 3 3"/>',
 groupExpandAll:'<path d="M3 6h10M3 10h10M3 14h10M3 18h10M16 9l3-3 3 3M16 15l3 3 3-3"/>',
 groupHeadingAdd:'<path d="M20 10V9a2 2 0 0 0-2-2h-5.5a1.2 1.2 0 0 1-.85-.35l-1.3-1.3A1.2 1.2 0 0 0 9.5 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5M17 13v8m-4-4h8"/>',
+replaceUpload:'<path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2M12 15V4m-5 5 5-5 5 5"/>',
+unpublishDoc:'<path d="M5 20h14M12 4v11m-5-5 5 5 5-5"/>',
+moveToFolder:'<path d="M20 7H11L8 4H4a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 4 20h6M10 15.5h11m-3.5-3.5L21 15.5l-3.5 3.5"/>',
 sidebarPanel:'<rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M8 8.5v7"/>',
 filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
 arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
@@ -4285,6 +4370,7 @@ const S = {
   libAdmin:'basic',
   picked:['互联科技有限公司'],
   pickedTab:'dept',
+  wbPage:1, wbSize:20,
   empOrg:'o1', empQ:'', empStatus:'all', empRole:'all', empPage:1,
   empSel:new Set(), empEdit:null, empDel:null, empMove:null,
   empNew:null, empImport:false, orgAdd:null, orgEdit:null,
@@ -4328,7 +4414,10 @@ function absTime(u){
   if(u.indexOf('昨天')===0) return '2026-12-03 '+u.slice(2).trim();
   return u;
 }
-function permFilter(){ return '<option>所有权限</option>'+permOptions(''); }
+function memberPick(member){
+  const label=member ? member.perm : S.memPermission||'所有权限';
+  return '<button type="button" class="dirTrigger memberPick" aria-haspopup="listbox" aria-expanded="false" data-act="member-pick" data-n="'+esc(member?.name||'')+'" aria-label="'+esc(member?member.name+'的权限':'筛选权限')+'">'+esc(label)+I('down',16)+'</button>';
+}
 function toast(msg){
   const el = document.createElement('div');
   el.className='toast'; el.innerHTML = ic('check') + '<span>'+esc(msg)+'</span>';
@@ -4396,22 +4485,22 @@ function orgKids(id){
   }
   return out;
 }
-function orgRow(o){
+function orgRow(o,closed=S.orgClosed){
   const key='tn-'+o.id;
   const lv=o.lv||0;
   const kids=orgKids(o.id);
-  const open=!S.orgClosed.has(key);
+  const open=!closed.has(key);
   const on=S.route==='team-home'&&S.teamId===key;
   let html='<div class="sb-group lv'+lv+' '+(on?'active':'')+'" data-act="team-home" data-id="'+key+'" style="padding-left:'+(4+lv*16)+'px"'+
     (kids.length?' aria-expanded="'+open+'"':'')+(on?' aria-current="page"':'')+'>'+
     '<span class="caret" aria-hidden="true">'+(kids.length?I('orgCaret',14):'')+'</span>'+
     I('orgFolder',18)+'<span class="nm">'+esc(o.name)+'</span></div>';
-  if(kids.length && open) html += kids.map(orgRow).join('');
+  if(kids.length && open) html += kids.map(child=>orgRow(child,closed)).join('');
   return html;
 }
 const inlineDirectory=new URLSearchParams(location.search).get('sidebar')==='inline';
 function userSidebar(active){
-  const orgRows = ORG_TREE.filter(function(o){ return (o.lv||0)===0; }).map(orgRow).join('');
+  const orgRows = ORG_TREE.filter(function(o){ return (o.lv||0)===0; }).map(o=>orgRow(o)).join('');
   return '<aside class="sb">'+
     kbHead()+
     '<div class="sb-nav">'+
@@ -4420,6 +4509,8 @@ function userSidebar(active){
     '</div>'+
     '<div class="kbScroll"><div class="nav-sec">个人知识库</div>'+
     '<div class="sb-nav personalNav"><div class="nav-item '+(S.route.startsWith('lib-')&&S.lib==='cym的个人知识库'?'active':'')+'" data-act="open-lib" data-lib="cym的个人知识库" data-id="t1">'+ic('book')+'<span class="nm">cym的个人知识库</span></div></div>'+
+    `<button class="nav-item railDirectory ${S.route==='team-home'||(S.route.startsWith('lib-')&&S.lib!=='cym的个人知识库')?'active':''}" aria-expanded="false" aria-haspopup="tree" data-kb="openDirectory" aria-label="${prefs.en?'Enterprise libraries':'企业知识库'}">${I('folder',18)}</button>
+     <button class="nav-item railDirectory" data-act="lib-search" aria-label="${prefs.en?'Search enterprise libraries':'搜索企业知识库'}">${I('search',18)}</button>`+
     '<div class="nav-sec sidebar-section-heading"><button class="sidebar-section-toggle" data-kb="enterprise" aria-expanded="'+!prefs.enterprise+'">企业知识库'+I('sidebarHeadingChevron',15)+'</button>'+
     (inlineDirectory ?
       '<button class="manageLink" data-act="go" data-route="admin-teams">'+I('directoryGear',13)+'目录管理</button></div>'+
@@ -4533,8 +4624,61 @@ function pagePlaza(){
 }
 
 /* ==================== 我的知识 ==================== */
+const wbSizes=[5,10,20,50,100];
+function wbSizeLabel(n){return n+(prefs.en?' / page':' 条/页')}
+function workbenchPager(total,pages){
+  const page=S.wbPage;
+  const arrow=(step,label)=>`<button class="wb-arrow" aria-label="${label}" data-sidebar-tooltip="${label}" data-page="${page+step}" ${page+step<1||page+step>pages?'disabled':''}>${I(step<0?'left':'right',16)}</button>`;
+  const start=Math.max(2,Math.min(page-1,pages-3));
+  let numbers='';
+  for(let n=1;n<=pages;n++){
+    if(pages>7 && n>1 && n<pages && (n<start||n>start+2)){
+      if(n===2||n===pages-1)numbers+='<span class="wb-gap">…</span>';
+      continue;
+    }
+    numbers+=`<button data-page="${n}" ${n===page?'aria-current="page"':''}>${n}</button>`;
+  }
+  return `<nav class="wb-pager" aria-label="${prefs.en?'Upload pages':'我的上传分页'}">
+    <span class="wb-total" aria-live="polite">${prefs.en?total+' items':'共 '+total+' 条'}</span>
+    <button class="wb-size" aria-haspopup="listbox" aria-expanded="false">${wbSizeLabel(S.wbSize)}${I('down',16)}</button>
+    <div class="wb-pages">${arrow(-1,prefs.en?'Previous page':'上一页')}${numbers}${arrow(1,prefs.en?'Next page':'下一页')}</div>
+    <label class="wb-jump">${prefs.en?'Go to':'跳至'}<input inputmode="numeric" autocomplete="off" aria-label="${prefs.en?'Page number':'跳转页码'}" value="${page}">/ ${pages}${prefs.en?'':' 页'}</label>
+  </nav>`;
+}
+function bindWorkbenchPager(nav){
+  const size=nav.querySelector('.wb-size'),jump=nav.querySelector('input');
+  function move(page,focus){
+    S.wbPage=page;
+    render();
+    const target=document.querySelector('.wb-pager '+focus);
+    (target?.disabled?document.querySelector('.wb-pages [aria-current]'):target)?.focus({preventScroll:true});
+  }
+  size.onclick=()=>showPick(size,wbSizes.map(wbSizeLabel),wbSizes.indexOf(S.wbSize),i=>{
+    if(S.wbSize===wbSizes[i])return;
+    S.wbSize=wbSizes[i];move(1,'.wb-size');
+  });
+  size.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();size.click()}};
+  for(const button of nav.querySelectorAll('[data-page]')){
+    button.onclick=()=>{
+      const page=Number(button.dataset.page);
+      if(page!==S.wbPage)move(page,button.classList.contains('wb-arrow')?(page<S.wbPage?'.wb-arrow:first-child':'.wb-arrow:last-child'):'[aria-current]');
+    };
+  }
+  jump.onfocus=()=>jump.select();
+  jump.onkeydown=e=>{
+    if(e.key==='Escape'){jump.value=S.wbPage;jump.blur()}
+    if(e.key!=='Enter'||e.isComposing)return;
+    e.preventDefault();
+    const page=/^\d+$/.test(jump.value.trim())?Number(jump.value):S.wbPage;
+    move(page,'.wb-jump input');
+  };
+  jump.onblur=()=>{jump.value=S.wbPage};
+}
 function pageWorkbench(){
-  const rows = DATA.docs;
+  const total=DATA.docs.length,pages=Math.max(1,Math.ceil(total/S.wbSize));
+  S.wbPage=Math.max(1,Math.min(S.wbPage,pages));
+  const start=(S.wbPage-1)*S.wbSize;
+  const rows=DATA.docs.slice(start,start+S.wbSize);
   const body = rows.length ? rows.map(d=>
       '<tr data-act="open-doc" data-id="'+d.id+'">'+
         '<td><div class="c-title">'+ftIcon(d.ft)+'<span class="t">'+esc(d.t)+'</span></div></td>'+
@@ -4544,7 +4688,7 @@ function pageWorkbench(){
       : '<tr><td colspan="4"><div class="empty">暂无知识</div></td></tr>';
   const head = '<th style="width:46%">知识名称</th><th style="width:18%">知识库</th><th style="width:14%">状态</th><th style="width:22%">上传时间</th>';
   return '<div class="main wb resource-market"><div class="topbar"><h1>我的上传</h1></div>'+
-    '<div class="content"><div class="tbl-wrap"><table class="tbl"><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div></div></div>';
+    '<div class="content"><div class="tbl-wrap"><table class="tbl"><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>'+workbenchPager(total,pages)+'</div></div>';
 }
 
 /* ==================== 问AI ==================== */
@@ -5056,11 +5200,14 @@ function libDesc(name){
   return '知识库简介';
 }
 const LIB_TABS = [['doc','文档'],['wiki','Wiki'],['graph','图谱'],['gallery','画廊']];
+function libraryBack(action,label){
+ return `<nav class="libTrail" aria-label="返回上一级"><button type="button" data-act="${action}">${I('left',16)}<span>${esc(label)}</span></button></nav>`;
+}
 function libraryHeader(){
  const personal=S.lib==='cym的个人知识库';
  const tabs=LIB_TABS;
  const origin=S.libOrigin;
- const trail=personal?'':`<nav class="libTrail" aria-label="返回上一级"><button data-act="lib-origin">${ic('back','ic-14')}<span>${esc(origin?.label||currentLibraryTeam().name)}</span></button></nav>`;
+ const trail=personal?'':libraryBack('lib-origin',origin?.label||currentLibraryTeam().name);
  const [field,placeholder]=({gallery:['galQ','搜索图片描述或文字'],wiki:['wikiQ','搜索 Wiki 页面'],graph:['graphQ','搜索图谱节点']})[S.libTab]||['docQ','搜索知识'];
  const actions=S.libTab==='doc'?`<div class="cron-tools">
    <button class="cron-button" data-act="modal" data-modal="new-folder">${I('folder',16)}新建文件夹</button>
@@ -5088,9 +5235,9 @@ const DTMENU = [
 /* ==================== 文档行菜单 / 移动 / 批量管理 ==================== */
 const DOCMENU = [
   ['dm-dl','download','下载'],
-  ['dm-reup','upload','重新上传'],
-  ['dm-off','eye','下架知识'],
-  ['dm-move','expand','移动到…'],
+  ['dm-reup','replaceUpload','重新上传'],
+  ['dm-off','unpublishDoc','下架知识'],
+  ['dm-move','moveToFolder','移动到…'],
   ['dm-del','trash','删除文档']
 ];
 function curTree(){ return treeOf(S.lib); }
@@ -5261,7 +5408,7 @@ function docRowMenu(){
   if(S.dtDocMenu){
     return '<div class="row-menu dtrm" data-act="docmenu-stop">'+
       DOCMENU.map(function(m){
-        const mi = ic(m[1],'ic-14');
+        const mi = ic(m[1],'ic-16');
         return '<div class="mi '+(m[0]==='dm-del'?'danger':'')+'" data-act="'+m[0]+'" data-id="'+esc(S.dtDocMenu)+'">'+mi+m[2]+'</div>';
       }).join('')+
       '</div>';
@@ -5419,12 +5566,24 @@ function refreshParseTask(){
   const next = tmp.firstElementChild;
   if(next) el.replaceWith(next); else el.remove();
 }
-/* 文件夹「···」菜单：固定定位到触发按钮下方，避免被滚动容器裁剪 */
+// 文档、文件夹和标签共用一个浮层。关闭时保留当前滚动位置和点击目标。
+const docMenuAnchor='.doc-tree .rowops.on, .dtbl .rowops.on, .dtbl .tagadd.on, .dtbl .tagchip.on';
+function closeDocMenu(){
+  S.dtDocMenu=S.dtMenu=S.tagFor=null;
+  document.querySelector('.row-menu.dtrm')?.remove();
+  document.querySelectorAll(docMenuAnchor).forEach(el=>el.classList.remove('on'));
+}
+function dismissOutsideDocMenu(e){
+  if(!(S.dtDocMenu||S.dtMenu||S.tagFor))return;
+  if(!e.target.closest('.row-menu.dtrm')&&!e.target.closest(docMenuAnchor))closeDocMenu();
+}
+document.addEventListener('pointerdown',dismissOutsideDocMenu,true);
+document.addEventListener('click',dismissOutsideDocMenu,true);
 function placeDocMenu(){
   const m = document.querySelector('.row-menu.dtrm');
   if(!m) return;
-  const op = document.querySelector('.doc-tree .rowops.on, .dtbl .rowops.on, .dtbl .tagadd.on, .dtbl .tagchip.on');
-  if(!op) return;
+  const op = document.querySelector(docMenuAnchor);
+  if(!op) return closeDocMenu();
   const r = op.getBoundingClientRect();
   m.style.position = 'fixed';
   m.style.width = '156px';
@@ -5496,7 +5655,7 @@ function tabWiki(){
     return head+(closed?'':items.map(x=>`<button class="witem ${tree?'nested':''} ${S.wikiSel===x?'on':''}" data-act="wiki-pick" data-k="${esc(x)}" title="${esc(x)}">${ic('file','ic-14')}<span class="t">${esc(x)}</span>${summary?'':'<span class="n">30</span>'}</button>`).join(''));
   }).join('');
   const tab=(key,label)=>`<button data-act="wiki-kind" data-k="${key}" aria-pressed="${S.wikiKind===key}">${label}</button>`;
-  const view=(key,label,icon)=>`<button class="kbIcon" data-act="wiki-view" data-k="${key}" aria-pressed="${S.wikiView===key}" aria-label="${label}" data-sidebar-tooltip="${label}">${I(icon,16)}</button>`;
+  const view=(key,label,icon)=>`<button class="kbIcon" data-act="wiki-view" data-k="${key}" aria-pressed="${S.wikiView===key}" aria-label="${label}" data-sidebar-tooltip="${label}">${I(icon,14)}</button>`;
   const selected=groups.find(c=>c.items.includes(S.wikiSel));
   const brief=briefs.find(x=>x.name===S.wikiSel);
   const detail=selected?`<div class="wiki-doc-hd"><div class="crumbx"><button data-act="wiki-pick" data-k="索引">索引</button> / ${esc(selected.name)}</div><h1>${esc(S.wikiSel)}</h1></div>${brief?`<p>${esc(brief.excerpt)}</p>`:''}<h3>相关条目</h3>${selected.items.filter(x=>x!==S.wikiSel).map(x=>`<button class="witem" data-act="wiki-pick" data-k="${esc(x)}">${esc(x)}</button>`).join('')}`:'';
@@ -6028,7 +6187,7 @@ const ROUTES = [
     ['team-admin-basic','团队管理 · 基本信息'],['team-admin-members','团队管理 · 成员与权限'],['team-admin-libs','团队管理 · 知识库管理'],['team-admin-classify','团队管理 · 知识分类']
   ]],
   ['知识库管理', [
-    ['lib-admin-basic','知识库 · 基本信息'],['lib-admin-members','知识库 · 成员与权限'],['lib-admin-admins','知识库 · 管理员'],['lib-admin-list','知识库 · 知识列表']
+    ['lib-admin-basic','知识库 · 基本信息'],['lib-admin-members','知识库 · 成员与权限'],['lib-admin-admins','知识库 · 管理员'],['lib-admin-list','知识库 · 知识列表'],['lib-admin-attributes','知识库 · 知识属性']
   ]]
 ];
 function pageMap(){
@@ -6228,7 +6387,7 @@ function teamRows(){
     rows.push('<tr'+(isNew?' class="newrow"':'')+' data-tid="'+t.id+'">'+
       '<td><div class="tm-name" style="padding-left:'+(t.lv*16)+'px">'+
         (kids.length
-          ? '<button type="button" aria-expanded="'+t.open+'" aria-label="'+(t.open?"收起":"展开")+esc(t.name)+'" class="tm-caret'+(t.open?' open':'')+'" data-act="team-toggle" data-oid="'+t.id+'">'+I('orgCaret',16)+'</button>'
+          ? '<button type="button" aria-expanded="'+t.open+'" aria-label="'+(t.open?"收起":"展开")+esc(t.name)+'" class="tm-caret'+(t.open?' open':'')+'" data-act="team-toggle" data-oid="'+t.id+'">'+I('orgCaret',14)+'</button>'
           : '<span class="tm-caret ph"></span>')+
         '<span class="tm-ico">'+I('orgFolder',18)+'</span>'+
         '<span class="t" title="'+esc(teamPath(t.id))+'">'+esc(t.name)+'</span>'+
@@ -6297,14 +6456,13 @@ function mNewDir(){
     '<button class="btn" data-act="modal-close">取消</button><button class="btn btn-primary" data-act="dir-new-ok">确定</button>');
 }
 function pageAdminTeams(){
-  return '<div class="shell">'+userSidebar('')+'<div class="main"><div class="content" style="padding-top:26px">'+
-    '<div class="adm-title">目录管理</div>'+
-    '<div class="adm-desc">管理员可查看 / 管理本目录及下级目录</div>'+
-    '<div class="toolbar" style="margin:14px 0 14px">'+
-      '<button class="btn btn-sm btn-primary" data-act="modal" data-modal="new-dir">'+ic('plus','ic-14')+'新增目录</button>'+
-      '<span style="flex:1"></span>'+
-      kbSearchField('teamQ','搜索目录名称',S.teamQ||'')+'</div>'+
-    '<div class="tbl-wrap"><table class="tbl tm-tbl"><thead><tr><th style="width:56%">企业知识库目录</th><th style="width:16%">知识库数</th><th style="width:16%">知识数</th><th class="right">操作</th></tr></thead><tbody>'+teamRows()+'</tbody></table></div>'+
+  return '<div class="shell">'+userSidebar('')+'<div class="lib-main kbLibrary directoryPage"><div class="lib-body cron-page">'+
+    '<header class="libhead page-sticky-header"><div class="cron-head">'+
+      '<div class="libHeading"><h1>目录管理</h1></div>'+
+      '<div class="cron-tools">'+kbSearchField('teamQ','搜索目录名称',S.teamQ||'')+
+      '<button class="cron-create" data-act="modal" data-modal="new-dir">'+I('plus',16)+'新增目录</button></div></div>'+
+      '<p class="cron-summary">管理员可查看 / 管理本目录及下级目录</p></header>'+
+    '<div class="tbl-wrap directoryPanel"><table class="tbl tm-tbl"><thead><tr><th style="width:56%">企业知识库目录</th><th style="width:16%">知识库数</th><th style="width:16%">知识数</th><th class="right">操作</th></tr></thead><tbody>'+teamRows()+'</tbody></table></div>'+
   '</div></div></div>';
 }
 
@@ -6593,7 +6751,7 @@ function memFiltered(){
   return MEMBERS.filter(function(m){
     const okQ = !q || m.name.indexOf(q)>=0 || m.org.indexOf(q)>=0;
     const okO = org==='all' || m.org.indexOf(org)>=0;
-    return okQ && okO;
+    return okQ && okO && (!S.memPermission || m.perm===S.memPermission);
   });
 }
 function memRows(){
@@ -6604,23 +6762,21 @@ function memRows(){
     return '<tr><td><span class="cb '+(on?'on':'')+'" data-act="mem-cb" data-n="'+esc(m.name)+'">'+(on?ic('check'):'')+'</span></td>'+
       '<td>'+esc(m.name)+'</td>'+
       '<td class="muted">'+esc(m.org)+'</td>'+
-      '<td><select class="select" style="height:28px;width:112px">'+permOptions(m.perm)+'</select></td>'+
+      '<td>'+memberPick(m)+'</td>'+
       '<td class="right"><span style="display:inline-flex;vertical-align:middle;color:var(--quiet);cursor:pointer" data-act="stop">'+ic('trash','ic-14')+'</span></td></tr>';
   }).join('');
 }
 function memToolbar(){
-  return '<div class="toolbar">'+
-    '<button class="btn btn-sm btn-primary" data-act="modal" data-modal="people">添加成员</button>'+
-    '<button class="btn btn-sm" data-act="batch-perm">批量设置权限</button>'+
-    '<button class="btn btn-sm" data-act="batch-del">批量删除</button>'+
-    '<span style="flex:1"></span>'+
-    '<select class="select" style="width:130px">'+permFilter()+'</select>'+
+  return '<div class="toolbar memberToolbar">'+
+    '<button class="cron-create" data-act="modal" data-modal="people">添加成员</button>'+
+    '<button class="cron-button" data-act="batch-perm">批量设置权限</button>'+
+    '<button class="cron-button" data-act="batch-del">批量删除</button>'+
+    '<span style="flex:1"></span>'+memberPick()+
     '<div style="position:relative">'+
-      '<div class="select" data-act="org-open" style="width:130px;display:flex;align-items:center;cursor:pointer">'+
-        '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(S.memOrg&&S.memOrg!=='all'?esc(S.memOrg):'组织信息')+'</span></div>'+
+      '<button class="dirTrigger memberPick" data-act="org-open" aria-expanded="'+S.orgOpen+'">'+
+        (S.memOrg&&S.memOrg!=='all'?esc(S.memOrg):'组织信息')+I('down',16)+'</button>'+
       (S.orgOpen?orgPop():'')+
-    '</div>'+
-    '<div class="search-mini" style="width:176px">'+ic('search','ic-14')+'<input id="memQ" placeholder="成员姓名" value="'+esc(S.memQ||'')+'">'+ic('user','ic-14')+'</div>'+
+    '</div>'+kbSearchField('memQ','成员姓名',S.memQ||'')+
   '</div>';
 }
 function orgPop(){
@@ -6635,10 +6791,14 @@ function orgPop(){
     }).join(''):'<div class="empty" style="padding:14px 0;font-size:12px">没有匹配的组织</div>')+
   '</div>';
 }
+function refreshMemberTable(){
+  const table=document.querySelector('.memberTable');
+  if(table) table.outerHTML=memTable(table.closest('.kbSettings') ? '权限' : '所有权限');
+}
 function memTable(permTitle){
   const list=memFiltered();
   const allOn = list.length>0 && list.every(function(m){ return S.memSel.has(m.name); });
-  return '<div class="tbl-wrap"><table class="tbl"><thead><tr>'+
+  return '<div class="tbl-wrap memberTable"><table class="tbl"><thead><tr>'+
     '<th style="width:44px"><span class="cb '+(allOn?'on':'')+'" data-act="mem-cb-all">'+(allOn?ic('check'):'')+'</span></th><th style="width:34%">成员</th><th style="width:28%">组织信息</th><th style="width:20%">'+(permTitle||'权限')+'</th><th style="width:60px">操作</th>'+
   '</tr></thead><tbody id="memBody">'+memRows()+'</tbody></table></div>';
 }
@@ -6734,9 +6894,8 @@ function leaveLibAdmin(){
 function libAdminNav(){
   const it=(k,label)=>'<div class="adm-item '+(S.libAdmin===k?'active':'')+'" data-act="lib-admin" data-k="'+k+'">'+label+'</div>';
   return '<aside class="adm-sb" style="width:190px;flex:0 0 190px">'+
-    '<button type="button" class="adm-back" data-act="lib-admin-back">'+ic('back','ic-14')+'<span class="nm">'+esc(S.lib)+'</span></button>'+
-    '<div style="font-size:15px;font-weight:600;padding:8px 10px 14px;white-space:nowrap">知识库管理</div>'+
-    it('basic','基本信息')+it('members','成员与权限')+it('list','知识列表')+it('advanced','高级设置')+
+    '<div style="font-size:15px;font-weight:600;padding:8px 10px 4px;white-space:nowrap">知识库管理</div>'+
+    it('basic','基本信息')+it('members','成员与权限')+it('list','知识列表')+it('attributes','知识属性')+it('advanced','高级设置')+
   '</aside>';
 }
 function codePreview(rule){
@@ -6753,6 +6912,131 @@ function introPanel(lib){
     '<span class="ai-intro-text" role="status">'+esc(text||'尚未生成。上传文档并完成解析后，点击按钮即可生成。')+'</span>'+
     '<button class="btn btn-sm" data-act="ai-desc">'+I('spark',12)+(text?'重新生成':'生成 AI 简介')+'</button></div>'
 }
+// 知识属性仅保存在当前浏览器，各知识库独立配置。
+const attributeLimit=20;
+const attributeModes={文本:['单行','多行'],选项:['单选','多选']};
+let attributeDraft;
+function attributeKey(){
+  return 'kb-attributes:'+JSON.stringify([S.lib==='cym的个人知识库'?'personal':S.teamId,S.lib]);
+}
+function readAttributes(){
+  return JSON.parse(localStorage.getItem(attributeKey())||'[]');
+}
+function attrButton(action,label,icon,index,disabled=false){
+  return `<button type="button" class="kbIcon" aria-label="${label}" title="${label}" data-act="attr-${action}" data-i="${index}" ${disabled?'disabled':''}>${ic(icon,'ic-16')}</button>`;
+}
+function attributePage(){
+  const rows=readAttributes();
+  return `<div class="toolbar memberToolbar attributeBar">
+    <button class="cron-create" data-act="attr-new" ${rows.length>=attributeLimit?'disabled title="最多添加 20 个知识属性"':''}>${I('plus',16)}新增属性</button>
+    <span aria-live="polite">已添加 ${rows.length} / ${attributeLimit} 个属性</span></div>
+    <div class="tbl-wrap memberTable attributeTable"><table class="tbl"><thead><tr><th style="width:46%">属性名称</th><th>属性类型</th><th style="width:96px">操作</th></tr></thead>
+    <tbody>${rows.map((a,i)=>`<tr><td><div class="attrName" title="${esc(a.name)}">${esc(a.name)}</div></td><td>${a.type}（${a.mode}）</td>
+    <td><div class="attrActions">${attrButton('edit','编辑属性','edit',i)}${attrButton('delete','删除属性','trash',i)}</div></td></tr>`).join('')||'<tr><td colspan="3"><div class="empty">暂无数据</div></td></tr>'}</tbody></table></div>`;
+}
+function attrPicker(key,label,value,locked=false){
+  return `<button type="button" class="dirTrigger" aria-label="${label}" aria-haspopup="listbox" aria-expanded="false" data-act="attr-${key}" ${locked?'disabled':''}>${value}${I('down',16)}</button>`;
+}
+function attributeFields(){
+  const a=attributeDraft;
+  if(a.type==='文本')return `<div class="field"><div class="field-label">文本行数</div><div class="attrRadios">${attributeModes.文本.map(mode=>`<label><input type="radio" name="mode" value="${mode}" ${a.mode===mode?'checked':''}>${mode}</label>`).join('')}</div></div>
+    <label class="field-label" for="attrDefault">默认值（选填）</label>${a.mode==='单行'?`<input class="input" id="attrDefault" name="defaultText" maxlength="5000" value="${esc(a.defaultText)}">`:`<textarea class="textarea" id="attrDefault" name="defaultText" maxlength="5000" rows="3">${esc(a.defaultText)}</textarea>`}`;
+  return `<div class="field"><div class="field-label">选择模式</div>${attrPicker('mode','选择模式',a.mode)}</div>
+    <div class="attrRow"><span>序号</span><span>选项内容与默认选中项</span></div>
+    ${a.options.map((o,i)=>`<div class="attrRow"><span>${i+1}</span><input class="input" name="option" data-i="${i}" aria-label="选项${i+1}" maxlength="100" placeholder="选项内容" value="${esc(o.content)}">
+    <label><input type="checkbox" name="isDefault" data-i="${i}" ${o.isDefault?'checked':''}>默认</label>
+    ${attrButton('up','上移选项','up',i,i===0)}${attrButton('down','下移选项','down',i,i===a.options.length-1)}${attrButton('remove','删除选项','x',i)}</div>`).join('')}
+    <button type="button" class="btn btn-sm" data-act="attr-add">${I('plus',16)}新增选项</button>`;
+}
+function attributeModal(remove){
+  const a=attributeDraft,cancel='<button class="btn" data-act="modal-close">取消</button>';
+  if(remove)return modalWrap('sm attrDelete','删除知识属性','确定删除属性「'+esc(a.name)+'」？',cancel+'<button class="btn btn-danger" data-act="attr-confirm">删除</button>');
+  return modalWrap('sm attrEditor',a.index<0?'新增属性':'编辑属性',`<form id="attrForm">
+    <div class="field"><label class="field-label" for="attrName"><span class="req">*</span>属性名称</label><input class="input" id="attrName" name="name" maxlength="64" placeholder="请输入属性名称" value="${esc(a.name)}"></div>
+    <div class="field"><div class="field-label"><span class="req">*</span>属性类型</div>${attrPicker('type','属性类型',a.type,a.index>=0)}</div>
+    <div class="field"><label class="field-label" for="attrRemark">属性备注</label><textarea id="attrRemark" class="textarea" rows="2" name="remark" maxlength="500" placeholder="请填写属性备注，属性备注可以用于提示用户填写属性的规则。">${esc(a.remark)}</textarea></div>
+    <div id="attrFields">${attributeFields()}</div><div role="alert" id="attrError"></div></form>`,cancel+'<button type="submit" form="attrForm" class="btn btn-primary">确定</button>');
+}
+function refreshAttributeFields(){
+  document.getElementById('attrFields').innerHTML=attributeFields();
+  document.getElementById('attrError').textContent='';
+}
+document.addEventListener('input',e=>{
+  const field=e.target;
+  if(field.form?.id!=='attrForm')return;
+  const a=attributeDraft,i=Number(field.dataset.i);
+  document.getElementById('attrError').textContent='';
+  if(field.name==='option')a.options[i].content=field.value;
+  else if(field.name==='isDefault'){
+    if(a.mode==='单选')a.options.forEach(o=>o.isDefault=false);
+    a.options[i].isDefault=field.checked;
+    field.form.querySelectorAll('[name=isDefault]').forEach((box,j)=>box.checked=a.options[j].isDefault);
+  }else{
+    a[field.name]=field.value;
+    if(field.name==='mode'){
+      if(a.mode==='单行')a.defaultText=a.defaultText.replace(/[\r\n]+/g,' ');
+      refreshAttributeFields();
+      document.querySelector('#attrFields input:checked').focus();
+    }
+  }
+});
+function commitAttribute(remove){
+  const a=attributeDraft,rows=readAttributes();
+  if(remove)rows.splice(a.index,1);
+  else{
+    const error=message=>{const el=document.getElementById('attrError');el.textContent=message;el.scrollIntoView({block:'nearest'})};
+    const name=a.name.trim();
+    if(!name||name.length>64)return error('属性名称需为 1～64 个字符');
+    if(a.index<0&&rows.length>=attributeLimit)return error('每个知识库最多添加 20 个知识属性');
+    if(a.type==='选项'){
+      if(!a.options.length)return error('选项属性至少需要一个选项');
+      if(a.options.some(o=>!o.content.trim()||o.content.trim().length>100))return error('选项内容需为 1～100 个字符');
+      if(a.mode==='单选'&&a.options.filter(o=>o.isDefault).length>1)return error('单选属性只能设置一个默认选项');
+    }
+    const row={name,type:a.type,mode:a.mode,remark:a.remark.trim()};
+    if(a.type==='文本')row.defaultText=a.defaultText;
+    else row.options=a.options.map(o=>({...o,content:o.content.trim()}));
+    rows[a.index<0?rows.length:a.index]=row;
+  }
+  try{localStorage.setItem(attributeKey(),JSON.stringify(rows))}
+  catch{toast('无法保存，请检查浏览器存储空间');return}
+  S.modals=[];render();toast(remove?'知识属性已删除':'知识属性已保存');
+}
+document.addEventListener('submit',e=>{
+  if(e.target.id==='attrForm'){e.preventDefault();commitAttribute(false)}
+});
+function attributeAction(action,button){
+  const i=Number(button.dataset.i);
+  if(['new','edit','delete'].includes(action)){
+    attributeDraft={name:'',type:'文本',mode:'单行',remark:'',defaultText:'',options:[{content:'',isDefault:false}],...readAttributes()[i],index:action==='new'?-1:i};
+    S.modals=[action==='delete'?'attr-delete':'attr-form'];
+    render();document.getElementById('attrName')?.focus();return;
+  }
+  const a=attributeDraft;
+  if(action==='confirm')return commitAttribute(true);
+  if(action==='type'||action==='mode'){
+    const labels=action==='type'?Object.keys(attributeModes):attributeModes.选项;
+    return showPick(button,labels,labels.indexOf(a[action]),j=>{
+      if(a[action]===labels[j])return;
+      a[action]=labels[j];
+      if(action==='type'){
+        a.mode=attributeModes[a.type][0];
+        button.innerHTML=a.type+I('down',16);
+      }
+      refreshAttributeFields();
+    });
+  }
+  const items=a.options;
+  if(action==='add')items.push({content:'',isDefault:false});
+  else if(action==='remove')items.splice(i,1);
+  else if(action==='up'||action==='down'){
+    const j=i+(action==='up'?-1:1);
+    [items[i],items[j]]=[items[j],items[i]];
+  }
+  refreshAttributeFields();
+  if(action==='add')document.querySelector('#attrFields .attrRow:last-of-type .input').focus();
+}
+
 function pageLibAdmin(){
   let body='';
   if(S.libAdmin==='basic'){
@@ -6767,9 +7051,11 @@ function pageLibAdmin(){
       '<div class="field"><div class="field-label">AI 生成简介</div>'+introPanel(S.lib)+
         '<div class="hint">根据文档内容生成，不会自动覆盖上方手写简介。</div></div>'+
       '<button class="btn btn-primary" data-act="save">保存</button>'+
-      '<div class="danger-zone"><h4>删除知识库</h4><button class="btn btn-sm" disabled>'+ic('trash','ic-14')+'删除</button>'+
+      '<div class="danger-zone"><h4>删除知识库</h4><button class="btn" disabled>'+ic('trash','ic-16')+'删除</button>'+
         '<div class="hint">当前知识库已发布知识，不可删除。</div></div>'+
     '</div>';
+  } else if(S.libAdmin==='attributes'){
+    body=attributePage();
   } else if(S.libAdmin==='members'){
     body = memToolbar()+memTable()+
       '<div class="hint" style="margin-top:12px">同一成员权限优先级：个人 &gt; 按部门。如个人为【可管理】、部门为【仅查看】，则最终权限为【可管理】。</div>';
@@ -6820,8 +7106,8 @@ function pageLibAdmin(){
       '<div class="toolbar"><div class="search-mini">'+ic('search','ic-14')+'<input placeholder="搜索知识"></div><span style="flex:1"></span></div>'+
       '<div class="tbl-wrap"><table class="tbl"><thead><tr><th style="width:40px"></th><th style="width:44%">标题</th><th>所有者</th><th>更新时间</th><th>知识状态</th><th style="width:56px"></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
   }
-  return '<div class="adm-shell">'+libAdminNav()+'<div class="main"><div class="content" style="padding-top:26px">'+
-    '<div class="adm-title">'+(S.libAdmin==='basic'?'基本信息':S.libAdmin==='members'?'成员与权限':S.libAdmin==='classify'?'知识标签':S.libAdmin==='advanced'?'高级设置':'知识列表')+'</div>'+
+  return '<div class="adm-shell">'+libAdminNav()+'<div class="main kbSettings"><div class="content">'+libraryBack('lib-admin-back',S.lib)+
+    '<div class="adm-title">'+(S.libAdmin==='basic'?'基本信息':S.libAdmin==='members'?'成员与权限':S.libAdmin==='classify'?'知识标签':S.libAdmin==='attributes'?'知识属性':S.libAdmin==='advanced'?'高级设置':'知识列表')+'</div>'+
     '<div style="margin-top:20px">'+body+'</div></div></div></div>';
 }
 /* ==================== 弹窗 ==================== */
@@ -7232,14 +7518,15 @@ function mMoveFolder(){
 }
 function mMoveKb(){
   const folders=libFolders(S.lib);
-  return modalWrap('sm','移动到',
-    '<div class="hint" style="margin:0 0 10px">选择目标目录，移动到当前知识库「'+esc(S.lib)+'」下的任意目录'+(S.mvIds.length>1?'（共 '+S.mvIds.length+' 个知识）':'')+'</div>'+
+  return modalWrap('sm','移动到目录',
     '<div class="field"><label class="field-label">目标目录</label>'+
       '<select class="select" id="mvFolderSel">'+[['__root','根目录（不放入文件夹）']].concat(folders.map(function(f){ return [f,f]; })).map(function(o){
-        return '<option value="'+esc(o[0])+'" '+(S.mvFolder===o[0]?'selected':'')+'>'+esc(o[1])+'</option>'; }).join('')+'</select></div>',
+        return '<option value="'+esc(o[0])+'" '+(S.mvFolder===o[0]?'selected':'')+'>'+esc(o[1])+'</option>'; }).join('')+'</select>'+
+      '<div class="hint moveHint" id="moveHint">仅在当前知识库内移动，共 '+S.mvIds.length+' 项</div></div>',
     '<button class="btn" data-act="modal-close">取消</button><button class="btn btn-primary" data-act="mv-kb-ok">确定</button>');
 }
 function modalHTML(name){
+  if(name==='attr-delete'||name==='attr-form')return attributeModal(name==='attr-delete');
  if(name==='logout')return modalWrap('sm','退出登录','确定要退出当前账户吗？','<button class="btn" data-act="modal-close">取消</button><button class="btn btn-primary" data-act="end-session">退出登录</button>')
 
   if(name==='team-admins') return mTeamAdmins();
@@ -7279,6 +7566,8 @@ function modalHTML(name){
 
 /* ==================== 渲染 ==================== */
 function render(){
+  if((S.dtDocMenu||S.dtMenu||S.tagFor) &&
+     (!['lib-home','lib-folder'].includes(S.route)||S.libTab!=='doc'||S.modals.length||S.searchOpen))closeDocMenu();
   if(sessionStorage.getItem('kbBLoggedOut')){
     document.querySelector('#app').innerHTML='<main class="logoutView"><img width="144" src="mutone-knowledge-72-185.svg" alt="秒通知识库"><h2>已退出登录</h2><button class="btn btn-primary" data-act="resume-session">重新登录</button></main>';return
   }
@@ -7306,6 +7595,7 @@ function render(){
     case 'lib-admin-members':
     case 'lib-admin-admins':
     case 'lib-admin-classify':
+    case 'lib-admin-attributes':
     case 'lib-admin-list':
     case 'lib-admin-advanced':
       S.libAdmin = S.route.split('-')[2];
@@ -7337,6 +7627,8 @@ document.addEventListener('click', function(e){
   const act = el.dataset.act;
   const d = el.dataset;
 
+  if(act.startsWith('attr-'))return attributeAction(act.slice(5),el);
+  if(act==='modal-mask'&&S.modals.at(-1)?.startsWith('attr-'))return;
   if(act==='end-session'){sessionStorage.setItem('kbBLoggedOut','1');location.reload();return}
   if(act==='resume-session'){sessionStorage.removeItem('kbBLoggedOut');location.reload();return}
   if(act==='stop'){ e.stopPropagation(); return; }
@@ -7523,7 +7815,7 @@ document.addEventListener('click', function(e){
   if(act==='doc-folder'){ S.docFolder=d.key; S.dtMenu=null; S.dtDocMenu=null; render(); return; }
 
   if(act==='team-home'){
-    if(el.hasAttribute('aria-expanded')){
+    if(!el.closest('.railTree')&&el.hasAttribute('aria-expanded')){
       if(S.orgClosed.has(d.id)) S.orgClosed.delete(d.id);
       else S.orgClosed.add(d.id);
     }
@@ -7996,6 +8288,17 @@ document.addEventListener('click', function(e){
     const s=el.querySelector('.s'); if(s) s.innerHTML='已选择：<b style="color:var(--ink)">'+esc(S.uploadFile)+'</b>'; return; }
   if(act==='save'){ toast('已保存'); return; }
   if(act==='warn'){ toast('当前团队已发布知识，不可删除'); return; }
+  if(act==='member-pick'){
+    if(S.orgOpen){ S.orgOpen=false; document.querySelector('.memberToolbar .org-pop')?.remove(); document.querySelector('[data-act="org-open"]')?.setAttribute('aria-expanded','false'); }
+    const member=MEMBERS.find(m=>m.name===d.n);
+    const options=member?PERMS:['所有权限',...PERMS];
+    showPick(el,options,options.indexOf(member?member.perm:S.memPermission||'所有权限'),i=>{
+      if(member) member.perm=options[i];
+      else S.memPermission=i?options[i]:'';
+      render();
+    });
+    return;
+  }
   if(act==='mem-cb'){ const n=d.n; if(S.memSel.has(n)) S.memSel.delete(n); else S.memSel.add(n); render(); return; }
   if(act==='mem-cb-all'){
     const list=memFiltered();
@@ -8042,7 +8345,7 @@ document.addEventListener('change', function(e){
   if(e.target.id==='favFilter'){ S.favFilter=e.target.value; render(); }
   if(e.target.id==='orgFilterSel'){
     S.memOrg=e.target.value;
-    const tb=document.getElementById('memBody'); if(tb) tb.innerHTML=memRows();
+    refreshMemberTable();
   }
 });
 
@@ -8096,7 +8399,7 @@ document.addEventListener('input', function(e){
   }
   if(e.target.id==='memQ'){
     S.memQ=e.target.value;
-    const tb=document.getElementById('memBody'); if(tb) tb.innerHTML=memRows();
+    refreshMemberTable();
     return;
   }
   if(e.target.id==='searchInput'){
@@ -8148,6 +8451,7 @@ document.addEventListener('input', function(e){
 
 document.addEventListener('keydown', function(e){
   if(e.key==='Escape'){
+    if(S.dtDocMenu||S.dtMenu||S.tagFor){closeDocMenu();return}
     if(S.modals.length){ S.modals=[]; render(); return; }
     if(S.searchOpen){ S.searchOpen=false; render(); return; }
     if(S.drawer){ S.drawer=false; render(); return; }
@@ -8168,7 +8472,7 @@ document.addEventListener('keydown', function(e){
   }
   if(e.target.id==='memQ'){
     S.memQ=e.target.value;
-    const tb=document.getElementById('memBody'); if(tb) tb.innerHTML=memRows();
+    refreshMemberTable();
     return;
   }
   if(e.target.id==='searchInput'){ const first=document.querySelector('.sr'); if(first) first.click(); }
@@ -8177,10 +8481,93 @@ document.addEventListener('keydown', function(e){
 
 const rootKB=document.documentElement, prefs={collapse:innerWidth<=700,...JSON.parse(localStorage.getItem('hqKnowledgeUI')||'{}')};
 const englishUI={'按名称搜索企业知识库':'Search enterprise libraries by name','搜索企业知识库':'Search enterprise libraries','请输入企业知识库名称':'Enter an enterprise library name','搜索图谱节点':'Search nodes','搜索 Wiki 页面':'Search Wiki pages','搜索图片描述或文字':'Search images','想了解哪些知识？':'What would you like to know?','更多':'More','选择成员':'Select members','知识分类':'Categories','团队管理':'Team settings','知识库名称':'Library name','团队名称':'Team name','管理员':'Administrators','知识库简介':'Description','新增成员':'Add member','新建组织':'New organization','新建员工':'New employee','导入员工':'Import employees','调整组织':'Move to organization','移除':'Remove','名称':'Name','描述':'Description','操作':'Actions','状态':'Status','已发布':'Published','审核中':'In review','已驳回':'Rejected','审批通过':'Approved','待处理':'Pending','清除提醒':'Clear notifications','基本信息':'Details','摘要':'Summary','缩略图':'Thumbnails','目录':'Contents','新建会话':'New chat','搜索知识库名称':'Search by name','知识库':'Library','搜索图片描述或文字':'Search images','知识库设置':'Library settings','上传':'Upload','文件夹名称':'Folder name','添加要上传的知识':'Add files','点击添加':'Choose files','将文件拖拽至此处':'Drop files here','，或 ':' or ','创建后可在「知识库管理」中添加成员并设置权限':'After creation, add members and set permissions in Library settings.','支持上传文档、表格、幻灯片、图片、音频、视频等格式文件':'Documents, spreadsheets, presentations, images, audio and video','单次上传 100 个，单文件上传不超过 10GB':'Up to 100 files, 10 GB per file','该文件夹下暂无知识':'This folder is empty','近期':'Recent','近7天':'Last 7 days','回答内容均由 AI 生成，仅供参考':'AI-generated content. Please verify.','批量下载':'Download','批量移动到目录':'Move to folder','全选':'Select all','清空':'Clear','收起':'Collapse','展开':'Expand','删除文档':'Delete document','下架知识':'Unpublish','移动到…':'Move to…','重新上传':'Upload again','审批意见':'Review comments','通过':'Approve','驳回':'Reject','企业知识库':'Company libraries','个人知识库':'Personal library','问AI':'Ask AI','工作台':'Workspace','全部知识库':'All libraries','搜索知识库':'Search libraries','新建知识库':'New library','知识库管理':'Library settings','搜索知识':'Search documents','消息中心':'Notifications','深色模式':'Dark mode','云帆蓝':'Blue','松石绿':'Green','玫瑰粉':'Rose','页面地图':'Page map','外观设置':'Appearance','目录管理':'Directories','收起侧边栏':'Collapse sidebar','展开侧边栏':'Open sidebar','我的上传':'My uploads','文档':'Documents','图谱':'Graph','画廊':'Gallery','设置':'Settings','上传知识':'Upload','新建文件夹':'New folder','批量管理':'Manage','文件夹':'Folders','全部':'All','文件名称':'File name','所有者':'Owner','更新时间':'Updated','取消':'Cancel','确定':'Confirm','暂无知识库':'No libraries yet','没有匹配的知识库':'No matching libraries','返回知识库':'Back to libraries','管理员设置':'Administrators','组织管理':'Organization','员工管理':'Employees','成员与权限':'Members and access','基本信息':'Details','知识列表':'Documents','高级设置':'Advanced','新会话':'New chat','历史对话':'History','关闭':'Close','发送':'Send','清除':'Clear','搜索':'Search','删除':'Delete','下载':'Download','重命名':'Rename','保存':'Save','编辑':'Edit','返回上一级':'Back','请输入知识库名称':'Library name','请输入知识库简介':'Description','新建':'Create','HQ 知识库':'HQ Knowledge','管理后台':'Admin console'};
+function bindRailTree(trigger){
+ if(!trigger)return;
+ let timer;
+ const cancel=()=>clearTimeout(timer);
+ const leave=()=>{cancel();timer=setTimeout(()=>{
+   if(activePopup?.trigger===trigger&&!activePopup.host.contains(document.activeElement))closePick()
+ },180)};
+ function open(keyboard=false){
+   cancel();
+   if(activePopup?.trigger===trigger){
+     if(keyboard)activePopup.host.querySelector('.sb-group')?.focus();
+     return;
+   }
+   closePick();hideSidebarTooltip();
+   const closed=new Set(S.orgClosed);
+   const host=document.createElement('div');
+   host.className='hq-web dirHost railTree';
+   const panel=document.createElement('div');
+   panel.className='cron-pop kbScroll';
+   const heading=document.createElement('div');
+   heading.className='nav-sec sidebar-section-heading';
+   heading.id='railTreeHeading';
+   heading.textContent=trigger.getAttribute('aria-label');
+   const tree=document.createElement('div');
+   tree.setAttribute('role','tree');
+   tree.setAttribute('aria-labelledby',heading.id);
+   panel.append(heading,tree);host.append(panel);document.body.append(host);
+   activePopup={host,trigger};trigger.setAttribute('aria-expanded','true');
+   function draw(focusId){
+     tree.innerHTML=ORG_TREE.filter(o=>!o.lv).map(o=>orgRow(o,closed)).join('');
+     const rows=[...tree.children];
+     for(const row of rows){
+       row.tabIndex=-1;row.setAttribute('role','treeitem');
+       row.setAttribute('aria-level',Number(row.classList[1].slice(2))+1);
+       row.onclick=e=>{
+         if(row.hasAttribute('aria-expanded')&&e.target.closest('.caret')){
+           e.stopPropagation();toggle(row);return;
+         }
+         closePick();
+       };
+       row.onkeydown=e=>{
+         const index=rows.indexOf(row),expanded=row.getAttribute('aria-expanded');
+         if(e.key==='Enter'||e.key===' '){e.preventDefault();row.click();return}
+         if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+           e.preventDefault();
+           if(expanded!==null&&(expanded==='true')===(e.key==='ArrowLeft'))toggle(row);
+           else if(e.key==='ArrowRight'&&expanded==='true')rows[index+1]?.focus();
+           else if(e.key==='ArrowLeft')rows.slice(0,index).reverse().find(r=>+r.getAttribute('aria-level')<+row.getAttribute('aria-level'))?.focus();
+           return;
+         }
+         const next={ArrowUp:index-1,ArrowDown:index+1,Home:0,End:rows.length-1}[e.key];
+         if(next!==undefined){e.preventDefault();rows[next]?.focus()}
+       };
+     }
+     const rect=trigger.getBoundingClientRect();
+     panel.style.left=rect.right+8+'px';
+     panel.style.top=Math.max(8,Math.min(rect.top-6,innerHeight-panel.offsetHeight-8))+'px';
+     if(focusId)rows.find(row=>row.dataset.id===focusId)?.focus();
+   }
+   function toggle(row){
+     const id=row.dataset.id;
+     if(closed.has(id))closed.delete(id);else closed.add(id);
+     draw(row===document.activeElement?id:null);
+   }
+   host.onpointerenter=cancel;host.onpointerleave=leave;
+   draw();
+   if(keyboard)tree.firstElementChild?.focus();
+ }
+ trigger.onpointerenter=e=>{if(e.pointerType!=='touch')open()};
+ trigger.onpointerleave=leave;
+ trigger.onclick=e=>open(!e.detail);
+ trigger.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();open(true)}};
+}
+function syncRail(){
+ const toggle=document.querySelector('.sb .sb-logo [data-kb=collapse]');
+ if(!toggle)return;
+ const label=prefs.collapse?(prefs.en?'Expand sidebar':'展开侧边栏'):(prefs.en?'Collapse sidebar':'收起侧边栏');
+ toggle.removeAttribute('title');
+ toggle.setAttribute('aria-label',label);
+ toggle.setAttribute('aria-expanded',String(!prefs.collapse));
+ hideSidebarTooltip();
+}
 function kbAppearance(){
  rootKB.dataset.theme=prefs.dark?'dark':'light';rootKB.dataset.skin=prefs.skin||'blue';rootKB.lang=prefs.en?'en':'zh-CN';
  rootKB.style.setProperty('--kbWidth',(prefs.width||264)+'px');
  for(const key of ['collapse','enterprise'])rootKB.classList.toggle(key,!!prefs[key]);
+ syncRail();
  localStorage.setItem('hqKnowledgeUI',JSON.stringify(prefs));
 }
 function kbHead(collapsible=true){return `<header class="sb-logo"><button data-act="go" data-route="team-home"><img alt="秒通知识库" width="108" height="20" src="mutone-knowledge-72-185.svg"></button>${collapsible?`<button class="kbIcon" data-kb="collapse" title="收起侧边栏">${I('sidebarPanel',18)}</button>`:''}</header>`}
@@ -8198,17 +8585,29 @@ function kbReady(){
   <circle cx="20" cy="30" r="2.6" fill="var(--ink)"/><circle cx="19.3" cy="29.2" r=".9" fill="var(--surface)"/>
  </svg><span><strong>${esc(DATA.user.name)}</strong><small>${esc(ORG_SEGS[0].name)}</small></span></button></div></footer>`)
  const account=side.querySelector('.side-account')
+ if(side.matches('.sb')){
+   syncRail();
+   bindRailTree(side.querySelector('[data-kb=openDirectory]'));
+   for(const item of side.querySelectorAll('.nav-item,.side-account,.sb-logo [data-kb=collapse]')){
+     if(item.dataset.kb==='openDirectory')continue;
+     if(!item.hasAttribute('aria-label'))item.setAttribute('aria-label',item.matches('.side-account')?DATA.user.name:(prefs.en?englishUI[item.textContent.trim()]:null)||item.textContent.trim());
+     const hint=()=>{if(prefs.collapse||item.matches('[data-kb=collapse]'))showSidebarTooltip(item)};
+     item.addEventListener('pointerenter',hint);
+     item.addEventListener('focus',()=>{if(item.matches(':focus-visible'))hint()});
+     for(const event of ['pointerleave','blur','pointerdown','click'])item.addEventListener(event,hideSidebarTooltip);
+   }
+ }
  account.onclick=e=>{
    e.stopPropagation()
    if(activePopup?.trigger===account){closePick(true);return}
    closePick()
    const host=document.createElement('div'),r=account.getBoundingClientRect()
    host.className='hq-web dirHost'
-   host.innerHTML=`<div class="cron-pop account-menu" role="menu" style="left:${r.left}px;top:auto;bottom:${innerHeight-r.top+4}px;width:${r.width}px"><button role="menuitem" class="composer-option" data-act="modal" data-modal="logout">${I('signOut',16)}退出登录</button></div>`
+   host.innerHTML=`<div class="cron-pop account-menu" role="menu" style="left:${r.left}px;top:auto;bottom:${innerHeight-r.top+4}px;width:${Math.min(innerWidth-r.left-8,Math.max(176,r.width))}px"><button role="menuitem" class="composer-option" data-act="modal" data-modal="logout">${I('signOut',16)}退出登录</button></div>`
    document.body.append(host);account.setAttribute('aria-expanded','true');activePopup={host,trigger:account}
    const item=host.querySelector('button');item.onclick=()=>closePick();if(!e.detail)item.focus({preventScroll:true})
  }
- if(!side.querySelector('.sb-logo'))side.insertAdjacentHTML('afterbegin',kbHead(!side.querySelector('[data-act=lib-admin-back]')));
+ if(!side.querySelector('.sb-logo'))side.insertAdjacentHTML('afterbegin',kbHead(!side.closest('.adm-shell:has(.kbSettings)')));
  side.insertAdjacentHTML('beforeend','<div class="kbDrag" tabindex="0" role="separator" aria-label="调整侧边栏宽度"></div>');
  const drag=side.lastElementChild;
  function resize(x){prefs.width=Math.max(240,Math.min(480,x));kbAppearance()}
@@ -8238,6 +8637,7 @@ document.addEventListener('click',e=>{
  
  if(!key){if(innerWidth<=700&&e.target.closest('.sb [data-act],.adm-sb [data-act]')&&!e.target.closest('.caret,.kbFoot,.pop')){prefs.collapse=true;kbAppearance()}return}
  
+ if(key==='openDirectory')return;
  if(key==='clear'){const i=document.querySelector('#kbFilter');i.value='';i.oninput();i.focus();return}
  if(['blue','green','rose'].includes(key))prefs.skin=key;else prefs[key]=!prefs[key];
  if(key==='enterprise')e.target.closest('[data-kb]').setAttribute('aria-expanded',String(!prefs.enterprise));
@@ -8270,6 +8670,8 @@ document.addEventListener('keydown',e=>{if(activePopup&&['Escape','Tab'].include
 window.addEventListener('resize',()=>closePick());
 document.addEventListener('scroll',e=>{if(activePopup&&!activePopup.host.contains(e.target))closePick()},true);
 function initShared(){
+ const pager=document.querySelector('.wb-pager');
+ if(pager)bindWorkbenchPager(pager);
  const graphQuery=document.querySelector('#graphQ');
  if(graphQuery){
    function matchNodes(){
@@ -8279,7 +8681,7 @@ function initShared(){
    }
    graphQuery.addEventListener('input',matchNodes);matchNodes();
  }
- for(const button of document.querySelectorAll('.sidebar-section-actions button, .kbManage, #attachFile, #atSource, .kbAsk .send-btn')){
+ for(const button of document.querySelectorAll('.sidebar-section-actions button, .kbManage, #attachFile, #atSource, .kbAsk .send-btn, .wb-arrow:enabled')){
    button.dataset.sidebarTooltip='';
    button.onpointerenter=()=>showSidebarTooltip(button);
    button.onfocus=()=>{if(button.matches(':focus-visible'))showSidebarTooltip(button)};
@@ -8289,9 +8691,10 @@ function initShared(){
 
  stopSidebarNameMotion();
  closePick();
- for(const sel of document.querySelectorAll('#dirParent,#dirRenameParent')){
+ for(const sel of document.querySelectorAll('#dirParent,#dirRenameParent,#mvFolderSel')){
   sel.hidden=true;
-  const trigger=document.createElement('button');trigger.className='dirTrigger';trigger.type='button';trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-label','所属上级目录');
+  const trigger=document.createElement('button');trigger.className='dirTrigger';trigger.type='button';trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-label',sel.id==='mvFolderSel'?'目标目录':'所属上级目录');
+  if(sel.id==='mvFolderSel')trigger.setAttribute('aria-describedby','moveHint');
   const sync=()=>trigger.innerHTML=esc(sel.selectedOptions[0]?.text.trim()||'顶级目录')+I('down',16);
   sel.after(trigger);sync();
   trigger.onclick=()=>showPick(trigger,[...sel.options].map(o=>o.text),sel.selectedIndex,i=>{sel.selectedIndex=i;sync();sel.dispatchEvent(new Event('change',{bubbles:true}))});
