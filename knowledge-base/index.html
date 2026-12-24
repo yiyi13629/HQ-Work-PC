@@ -1170,15 +1170,15 @@ h1,h2,h3,h4{margin:0;font-weight:600}
 .wiki-toc .sum{display:flex;align-items:center;gap:8px;padding:9px 12px;color:var(--quiet);font-size:12px;border-bottom:1px solid #f2f3f7}
 .wiki-toc .sum b{color:var(--muted);font-weight:500}
 .wiki-toc .sum .ops{margin-left:auto;display:flex;gap:6px;color:var(--neutral-25)}
-.wiki-toc .list{flex:1;overflow:auto;padding:6px 8px 14px}
+.wiki-toc .list{flex:1;overflow:auto}
 .wsec{display:flex;align-items:center;gap:6px;padding:7px 8px 4px;color:var(--quiet);font-size:12px;font-weight:600}
 .wsec .n{margin-left:auto;color:var(--neutral-25);font-weight:400}
 .witem{display:flex;align-items:center;gap:7px;height:30px;padding:0 8px;border-radius:6px;font-size:14px;color:var(--ink);cursor:pointer}
-.witem:hover{background:#f2f4f8}
-.witem.on{background:var(--soft);color:var(--primary);font-weight:500}
+.witem:hover{background:var(--neutral-03)}
+.witem.on{background:var(--neutral-08);color:var(--ink);font-weight:500}
 .witem .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .witem .n{color:var(--neutral-25);font-size:11px}
-.witem.on .n{color:#7ea6ff}
+.witem.on .n{color:var(--quiet)}
 .wiki-body{flex:1;min-width:0;overflow:auto;padding:22px 34px 40px}
 .wiki-doc-hd{margin-bottom:6px}
 .wiki-doc-hd .crumbx{display:flex;align-items:center;gap:6px;color:var(--quiet);font-size:12px;margin-bottom:10px}
@@ -3607,7 +3607,7 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 @media(max-width:1100px){.kbAI .composer-bar{flex-wrap:wrap}.kbAI .composer-right{margin-left:auto}}
 
 /* 知识库工作区采用定时任务页的固定页头 */
-@scope (.kbLibrary) {
+@scope (.kbLibrary, .kbHome) {
 .cron-summary{margin:5px 0 46px;color:var(--quiet);font-size:14px;line-height:20px}
 .cron-tabs,.cron-tools,.cron-filters,.cron-card-actions,.cron-run-actions{display:flex;align-items:center}
 .cron-tabs{gap:24px;white-space:nowrap;user-select:none}.cron-tabs button{line-height:34px;padding:0;font-size:24px;font-weight:600;color:var(--quiet)}
@@ -3664,7 +3664,8 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
   }
 }
 .kbLibrary{border-top:calc(var(--page-top) - 8px) solid var(--surface)}
-.kbLibrary .lib-body{--cron-ink:var(--ink);--cron-line:var(--neutral-15);width:100%;padding:0 var(--page-side) var(--page-bottom)}
+.kbLibrary .lib-body,.kbHome{--cron-ink:var(--ink);--cron-line:var(--neutral-15)}
+.kbLibrary .lib-body{width:100%;padding:0 var(--page-side) var(--page-bottom)}
 .kbLibrary .libhead{position:sticky;top:0;padding:8px 0 0;z-index:12}
 .kbLibrary .libHeading{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 280px}
 .kbLibrary h1{font-size:24px;line-height:34px;font-weight:600;overflow-wrap:anywhere}
@@ -3681,23 +3682,45 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .kbLibrary :is(.doc-tree,.wiki-toc){background:var(--sidebar-surface);border-inline-end:1px solid var(--line)}
 .kbLibrary .wiki-toc .sum{border-color:var(--line)}
 .kbLibrary .doc-split{
- display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;flex:1 0 auto;
+ display:grid;grid-template-columns:238px minmax(0,1fr);gap:24px;flex:1 0 auto;
  padding-right:28px;
 }
 .kbLibrary .doc-list{padding-block:10px 24px}
 .kbLibrary .dtbl thead th{font-size:14px}
-.kbLibrary .doc-tree{padding:16px 12px 30px 16px}
+.kbLibrary :is(.doc-tree,.wiki-toc .list){padding:6px 8px 14px}
+.kbLibrary :is(.dt-item,.witem){width:100%;text-align:left;height:30px;gap:7px;border-radius:6px}
+.kbLibrary .wiki-toc .witem{flex:none}
+.kbLibrary .wiki-toc .sum{gap:10px;padding:8px 10px}
+.wiki-toc .sum button{white-space:nowrap;color:var(--quiet)}
+.wiki-toc .sum button[aria-pressed=true]{color:var(--ink);font-weight:600}
+.wiki-toc .sum button:hover,.libTrail button:hover{color:var(--ink)}
+.wiki-toc .sum .ops{gap:2px}
+.wiki-toc .sum .ops button{width:26px;height:26px}
+.wiki-toc .sum .ops [aria-pressed=true]{background:var(--neutral-08)}
+.wiki-toc .wsec{width:100%;cursor:pointer;border-radius:6px}
+.wiki-toc .wsec:hover{background:var(--neutral-03)}
+.wiki-toc [aria-expanded=false] svg{transform:rotate(-90deg)}
+.wiki-toc .nested{padding-left:26px}
+.wiki-toc .witem svg{flex:none}
+.kbLibrary:has(.libTrail){border-top:0}
+.libTrail{flex:none;height:max(40px,calc(var(--page-top) - 8px));display:flex;align-items:center;gap:6px;color:var(--quiet);font-size:13px}
+.libTrail :is(button,span){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libTrail span{color:var(--muted)}
+.libTrail svg,.libHeading .kbIcon{flex:none}
+.libHeading .kbIcon:hover{background:var(--neutral-03);color:var(--ink)}
 @container cron-page (max-width:840px){
- .kbLibrary .doc-split{grid-template-columns:176px minmax(0,1fr);gap:16px;padding-right:16px}
+ .kbLibrary .doc-split{grid-template-columns:218px minmax(0,1fr);gap:16px;padding-right:16px}
  .kbLibrary .doc-list{padding-bottom:16px}
- .kbLibrary .doc-tree{padding:16px 8px 22px 12px}
+ .kbLibrary .wiki-toc{width:218px;flex-basis:218px}
 }
 @container cron-page (max-width:580px){
  .kbLibrary .doc-split{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:8px;padding:0}
  .kbLibrary .doc-list{padding:0 12px 12px}
- .kbLibrary .doc-tree{max-height:144px;overflow:auto;padding:12px 12px 8px;border-inline-end:0;border-bottom:1px solid var(--line)}
+ .kbLibrary .wiki{flex-direction:column}
+ .kbLibrary .wiki-toc{width:100%;flex-basis:186px;border-inline-end:0;border-bottom:1px solid var(--line)}
+ .kbLibrary .doc-tree{max-height:144px;overflow:auto;border-inline-end:0;border-bottom:1px solid var(--line)}
 }
-.kbLibrary .dt-item+.dt-item{margin-block-start:2px}
+
 .kbLibrary .dt-item .cnt{font-variant-numeric:tabular-nums;text-align:right}
 .kbLibrary .gnode.dimmed{opacity:.12}
 .kbScroll .sidebar-section-heading{padding:16px 0 4px 8px;gap:0;cursor:default}
@@ -3718,6 +3741,7 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .kbAI .historyTools{position:relative;flex:none;--cron-line:var(--line);--cron-ink:var(--ink)}
 .kbAI #historyToggle{display:flex;align-items:center;gap:6px;color:var(--ink)}
 #historyToggle[aria-expanded=true]{background:var(--neutral-05)}
+#historyToggle svg:last-child{stroke-width:2.25}
 #historyToggle[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
 .kbAI #historyList{width:min(352px,calc(100vw - 40px));top:calc(100% + 6px);z-index:30;gap:6px;text-align:left}
 .kbAI #historyList [hidden],.kbAI #historyList[hidden]{display:none!important}
@@ -3790,7 +3814,8 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .kbAI .citeTag:is(:hover,:focus-visible){background:var(--neutral-08);color:var(--ink)}
 .kbAI .citeTag svg,.citeCard svg{flex:none;color:var(--quiet)}
 .citeCard[popover]{position:fixed;inset:auto;margin:0;width:min(300px,calc(100vw - 24px));padding:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px var(--neutral-08),0 2px 5px var(--neutral-05);font-size:12px;line-height:19px;overflow-wrap:anywhere}
-.citeCard strong{display:flex;align-items:baseline;gap:6px;color:var(--ink);font-size:13px;line-height:20px;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
+.citeCard strong svg{margin-top:3px}
+.citeCard strong{display:flex;align-items:flex-start;gap:6px;color:var(--ink);font-size:13px;line-height:20px;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
 .citeCard .excerpt{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
 .kbAI .assistant-text .policyTitle{font-size:18px;line-height:28px;margin:0 0 8px;font-weight:600}
 .policyPreview{line-height:1.75;white-space:normal}
@@ -4005,6 +4030,8 @@ const extraIcons = {
   arrowUp:'<path d="M12 19.4V4.6M5.6 11l6.4-6.4L18.4 11"/>'
 };
 paths.directoryGear=extraIcons.gear;
+paths.wikiTree='<path d="M5 4v14h4M5 8h4"/><rect x="10" y="5" width="10" height="6" rx="1.5"/><rect x="10" y="15" width="10" height="6" rx="1.5"/>';
+paths.wikiList='<path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/>';
 paths.directorySettings='<path d="M4 7.5h3m5 0h8M4 16.5h8m5 0h3"/><circle cx="9.5" cy="7.5" r="2.5"/><circle cx="14.5" cy="16.5" r="2.5"/>';
 function ic(n,cls=''){
  const key=({more:'dots',edit:'groupEdit',check:'menuCheck',x:'threadSearchClose',down:'threadSearchDown'})[n]||n;
@@ -4177,7 +4204,7 @@ const S = {
   galFilter:'all',
   galQ:'',
   wikiQ:'',
-  wikiSel:'索引',
+  wikiSel:'索引',wikiKind:'knowledge',wikiView:'tree',wikiClosed:new Set(),
   libQ:'',
   libSearchOpen:false,
   libSQ:'',
@@ -4468,7 +4495,7 @@ function pageTeamHome(){
   <section class="kbPage">
    <header class="kbTitle"><h1>${esc(team.name)}</h1>
    <div class="kbActions"><label class="kbSearch">${I('search',16)}<input id="kbFilter" placeholder="搜索知识库" autocomplete="off"><button hidden data-kb="clear" title="清除">${I('searchClear',16)}</button></label>
-   <button class="btn btn-primary" data-act="modal" data-modal="new-lib">${I('plus',16)}新建知识库</button></div></header>
+   <button class="cron-create" data-act="modal" data-modal="new-lib">${I('plus',16)}新建知识库</button></div></header>
    <div class="kbGrid">${libs.map((l,i)=>{
     const desc=l.desc||(l.name.endsWith('项目沉淀')?'收录实施方案、过程记录、验收文档和项目复盘，方便同类项目查阅与复用。':libDescOf(l.name).split('：').pop().replace(/^.*?知识库用于/,''));
     const count=treeOf(l.name).filter(x=>x.t==='doc').length;
@@ -5025,18 +5052,20 @@ function libDesc(name){
   if(name==='cym的个人知识库') return '我的个人知识空间，用于沉淀个人工作文档、临时资料与学习笔记';
   return '知识库简介';
 }
-const LIB_TABS = [['doc','文档'],['wiki','Wiki'],['graph','图谱'],['gallery','画廊'],['settings','设置']];
+const LIB_TABS = [['doc','文档'],['wiki','Wiki'],['graph','图谱'],['gallery','画廊']];
 function libraryHeader(){
  const personal=S.lib==='cym的个人知识库';
- const tabs=LIB_TABS.filter(([id])=>!personal||id!=='settings');
+ const tabs=LIB_TABS;
+ const origin=S.libOrigin;
+ const trail=personal?'':`<nav class="libTrail" aria-label="面包屑"><button data-act="lib-origin">${esc(origin?.label||currentLibraryTeam().name)}</button>${I('right',14)}<span aria-current="page">${esc(S.lib)}</span></nav>`;
  const [field,placeholder]=({gallery:['galQ','搜索图片描述或文字'],wiki:['wikiQ','搜索 Wiki 页面'],graph:['graphQ','搜索图谱节点']})[S.libTab]||['docQ','搜索知识'];
  const actions=S.libTab==='doc'?`<div class="cron-tools">
    <button class="cron-button" data-act="modal" data-modal="new-folder">${I('folder',16)}新建文件夹</button>
    ${S.batchMode?'':'<button class="cron-button" data-act="batch-start">'+I('batchSelect',16)+'批量管理</button>'}
  </div>`:'';
- return `<header class="libhead page-sticky-header">
+ return `${trail}<header class="libhead page-sticky-header">
    <div class="cron-head">
-    <div class="libHeading"><h1>${esc(S.lib)}</h1></div>
+    <div class="libHeading"><h1>${esc(S.lib)}</h1>${personal?'':`<button class="kbIcon" aria-label="知识库设置" data-sidebar-tooltip="知识库设置" data-act="lib-admin-go">${I('directorySettings',18)}</button>`}</div>
     <div class="cron-tools">${kbSearchField(field,placeholder,S[field]||'')}<button class="cron-create" data-act="modal" data-modal="upload">${I('plus',16)}上传知识</button></div>
    </div>
    <p class="cron-summary">${esc(libDesc(S.lib))}</p>
@@ -5448,14 +5477,26 @@ function wikiList(items){
 }
 function tabWiki(){
   const q=(S.wikiQ||'').trim();
-  const toc = DATA.wikiCats.map(function(c){
-    const items = c.items.filter(function(x){ return !q || x.indexOf(q)>=0 || c.name.indexOf(q)>=0; });
-    if(!items.length) return '';
-    return '<div class="wsec">'+esc(c.name)+'<span class="n">'+items.length+'</span></div>'+
-      items.map(function(x){
-        return '<div class="witem '+((S.wikiSel===x)?'on':'')+'" data-act="wiki-pick" data-k="'+esc(x)+'">'+ic('file','ic-14')+'<span class="t">'+esc(x)+'</span><span class="n">30</span></div>';
-      }).join('');
+  const summary=S.wikiKind==='summary',tree=S.wikiView==='tree';
+  const briefs=WIKI_SUMMARY.map(line=>{
+    const [title,excerpt]=line.split(' ｜ ');
+    const name=title.replace(/^华强方特集团|（.*?）|\.txt/g,'');
+    const group=/档案|印章|公文|着装|组织/.test(name)?'行政管理':/台风|应急/.test(name)?'应急管理':'人力资源';
+    return {name,excerpt,group}
+  });
+  const groups=summary?[...new Set(briefs.map(x=>x.group))].map(name=>({name,items:briefs.filter(x=>x.group===name).map(x=>x.name)})):DATA.wikiCats;
+  const toc=groups.map(c=>{
+    const items=c.items.filter(x=>!q||x.toLowerCase().includes(q.toLowerCase())||c.name.includes(q));
+    if(!items.length)return '';
+    const closed=tree&&S.wikiClosed.has(c.name);
+    const head=tree?`<button class="wsec" data-act="wiki-group" data-k="${esc(c.name)}" aria-expanded="${!closed}">${I('down',12)}${esc(c.name)}<span class="n">${items.length}</span></button>`:'';
+    return head+(closed?'':items.map(x=>`<button class="witem ${tree?'nested':''} ${S.wikiSel===x?'on':''}" data-act="wiki-pick" data-k="${esc(x)}" title="${esc(x)}">${ic('file','ic-14')}<span class="t">${esc(x)}</span>${summary?'':'<span class="n">30</span>'}</button>`).join(''));
   }).join('');
+  const tab=(key,label)=>`<button data-act="wiki-kind" data-k="${key}" aria-pressed="${S.wikiKind===key}">${label}</button>`;
+  const view=(key,label,icon)=>`<button class="kbIcon" data-act="wiki-view" data-k="${key}" aria-pressed="${S.wikiView===key}" aria-label="${label}" data-sidebar-tooltip="${label}">${I(icon,16)}</button>`;
+  const selected=groups.find(c=>c.items.includes(S.wikiSel));
+  const brief=briefs.find(x=>x.name===S.wikiSel);
+  const detail=selected?`<div class="wiki-doc-hd"><div class="crumbx"><button data-act="wiki-pick" data-k="索引">索引</button> / ${esc(selected.name)}</div><h1>${esc(S.wikiSel)}</h1></div>${brief?`<p>${esc(brief.excerpt)}</p>`:''}<h3>相关条目</h3>${selected.items.filter(x=>x!==S.wikiSel).map(x=>`<button class="witem" data-act="wiki-pick" data-k="${esc(x)}">${esc(x)}</button>`).join('')}`:'';
   const total = DATA.wikiCats.reduce(function(a,c){ return a+c.items.length; },0);
   const shown = WIKI_SUMMARY.filter(function(s){ return !q || s.indexOf(q)>=0; });
   const body =
@@ -5466,14 +5507,14 @@ function tabWiki(){
     '</div>'+
     '<div class="wiki-callout"><div class="h">Wiki Index</div>'+
       '本索引收录集团人力资源与行政管理制度，涵盖荣誉评选与表彰、聘用管理、印章管理（含电子印章）、组织管理、员工着装、任职资格、绩效管理、薪酬管理、职级管理、出差管理、考勤与休假、培训管理、档案管理、员工折扣券、台风暴雨应急防御及公文管理等主题，适用于集团深圳本部及各下属公司员工查阅。</div>'+
-    '<h3><span class="n">摘要</span><span style="color:var(--quiet);font-weight:400;font-size:12px">（18）</span></h3>'+
-    '<div class="wl">'+wikiList(shown.length?shown:WIKI_SUMMARY)+'</div>';
+    '<h3><span class="n">摘要</span><span style="color:var(--quiet);font-weight:400;font-size:12px">（'+shown.length+'）</span></h3>'+
+    '<div class="wl">'+wikiList(shown)+'</div>';
   return '<div class="wiki">'+
     '<div class="wiki-toc">'+
-      '<div class="sum"><span>首页</span><b>知识 104</b><span>摘要 16</span><span class="ops">'+ic('grid','ic-14')+ic('upload','ic-14')+'</span></div>'+
+      `<div class="sum">${tab('knowledge','知识 '+total)}${tab('summary','摘要 '+briefs.length)}<span class="ops">${view('tree','树形视图','wikiTree')}${view('list','列表视图','wikiList')}</span></div>`+
       '<div class="list">'+(toc || '<div class="empty" style="padding:24px 0">没有匹配的条目</div>')+'</div>'+
     '</div>'+
-    '<div class="wiki-body">'+body+'</div>'+
+    '<div class="wiki-body">'+(detail||body)+'</div>'+
   '</div>';
 }
 /* ---------------- 图谱 Tab ---------------- */
@@ -7347,8 +7388,21 @@ document.addEventListener('click', function(e){
     const i=document.getElementById('libQ'); if(i) i.focus(); return; }
   if(act==='lsp-recent'){ S.libSQ=d.v; render(); const i=document.getElementById('libQ'); if(i) i.focus(); return; }
   if(act==='lib-q-clear'){ S.libSQ=''; render(); const i=document.getElementById('libQ'); if(i) i.focus(); return; }
+  if(act==='lib-origin'){
+    const o=S.libOrigin;
+    S.route=o?.route||'team-home';S.teamId=o?.teamId||S.teamId;
+    if(o?.lib){S.lib=o.lib;S.libTab=o.tab;S.libOrigin=o.previous}
+    S.modals=o?.modal?['kb-search']:[];
+    S.libSQ=o?.query||'';render();
+    const input=document.getElementById(o?.query!=null?'directoryQuery':'kbFilter');
+    if(input){input.value=o?.query||o?.filter||'';input.dispatchEvent(new Event('input',{bubbles:true}))}
+    const grid=document.querySelector('.kbGrid');if(grid)grid.scrollTop=o?.scroll||0;
+    return
+  }
   if(act==='lsp-open'){
     const q=(document.getElementById('directoryQuery')?.value||S.libSQ||'').trim();
+    S.libOrigin={label:'搜索企业知识库',route:S.route,teamId:S.teamId,lib:S.lib,tab:S.libTab,previous:S.libOrigin,modal:!!document.getElementById('libQ'),query:q};
+    S.teamId=d.id;S.wikiQ='';S.wikiSel='索引';
     if(q){ S.libRecent=[q].concat(S.libRecent.filter(function(v){ return v!==q; })).slice(0,6); }
     S.modals=[]; S.libSQ=''; S.docQ=''; S.docFolder='all'; S.lib=d.lib; S.route='lib-home'; S.libTab='doc'; S.folder='f1'; S.dd=null; render(); return; }
   if(act==='search'){ S.searchOpen=true; S.msgOpen=false; render();
@@ -7480,6 +7534,8 @@ document.addEventListener('click', function(e){
     render(); return;
   }
   if(act==='open-lib'){
+    S.libOrigin=el.closest('.kbGrid')?{route:'team-home',label:currentLibraryTeam().name,teamId:S.teamId,filter:document.querySelector('#kbFilter').value,scroll:el.closest('.kbGrid').scrollTop}:null;
+    S.wikiSel='索引';
     e.stopPropagation();
     S.docFolder='all'; S.batchMode=false; S.lib = d.lib || '集团知识库';
     S.libTab = 'doc';
@@ -7493,8 +7549,6 @@ document.addEventListener('click', function(e){
     render(); return;
   }
   if(act==='lib-tab'){
-    /* 「设置」是 Tab 而非普通页签：点击即跳转知识库管理 */
-    if(d.tab==='settings'){enterLibAdmin(S.lib);return}
     S.libTab=d.tab; S.dtMenu=null; render(); return;
   }
   if(act==='lib-fav'){
@@ -7609,7 +7663,16 @@ document.addEventListener('click', function(e){
     while(fi<curTree().length && curTree()[fi].t!=='folder'){ curTree().splice(fi,1); n++; }
     toast('已删除文件夹「'+d.nm+'」'+(n?'及其中 '+n+' 个知识':'')); render(); return;
   }
-  if(act==='wiki-pick'){ S.wikiSel=d.k; render(); return; }
+  if(['wiki-kind','wiki-view','wiki-group','wiki-pick'].includes(act)){
+    const scroll=document.querySelector('.wiki-toc .list').scrollTop;
+    if(act==='wiki-kind'){S.wikiKind=d.k;S.wikiSel='索引'}
+    if(act==='wiki-view')S.wikiView=d.k;
+    if(act==='wiki-group')S.wikiClosed.has(d.k)?S.wikiClosed.delete(d.k):S.wikiClosed.add(d.k);
+    if(act==='wiki-pick')S.wikiSel=d.k;
+    render();
+    if(act==='wiki-pick'||act==='wiki-group')document.querySelector('.wiki-toc .list').scrollTop=scroll;
+    return;
+  }
   if(act==='gal-filter'){ S.galFilter=d.f; render(); return; }
   if(act==='graph-reset'||act==='graph-relayout'||act==='graph-fit'){
     const msg = act==='graph-reset'?'视图已重置':(act==='graph-relayout'?'已按关联度重新布局':'已适应画布大小');
@@ -8066,7 +8129,7 @@ document.addEventListener('input', function(e){
     return;
   }
   if(e.target.id==='wikiQ'){
-    S.wikiQ = e.target.value;
+    S.wikiClosed.clear(); S.wikiSel='索引'; S.wikiQ = e.target.value;
     S.focusId='wikiQ';
     render();
     return;
