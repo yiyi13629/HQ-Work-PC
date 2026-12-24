@@ -3890,14 +3890,16 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .srcCol:not(:last-child){border-right:1px solid var(--neutral-15)}
 .srcCol>header{display:flex;align-items:center;justify-content:space-between;min-height:26px;margin:0 16px 4px 18px;gap:4px;font-size:12px;line-height:18px;color:var(--muted)}
 .srcCol>header button{color:var(--ink);min-height:24px}
-.srcCol>header button:hover{text-decoration:underline}
+.srcCol>header button:hover{color:var(--muted)}
+.srcRow.srcPersonal{flex:none;margin:0 12px 8px;width:auto}
 .srcScroll{padding:0 12px;overflow:auto;min-height:0;overscroll-behavior:contain;flex:1}
 .srcCol .srcScroll{padding-bottom:8px}
 .srcRow,.srcRecord,.srcBrowse{display:flex;align-items:center;min-width:0;gap:6px;text-align:left;cursor:pointer}
 .srcRow{padding:0 8px 0 calc(6px + var(--depth,0)*16px);height:32px;border-radius:7px;width:100%}
 .srcRow+.srcRow{margin-top:2px}
-.srcRow:is(:hover,:focus-within),.srcRecord:is(:hover,:focus-within){background:var(--neutral-03)}
-.srcRow[aria-current=true]{background:var(--neutral-05);font-weight:500}
+.srcRow:hover,.srcRecord:hover{background:var(--neutral-03)}
+.srcRow[aria-current=true]{background:var(--neutral-05)}
+.srcRow[aria-current=true]:not(.srcPersonal){font-weight:500}
 .srcBrowse{height:100%;flex:1;line-height:inherit}
 .srcName,.srcPath{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .srcCaret{display:grid;place-items:center;width:14px;height:24px;flex:none;color:var(--quiet)}
@@ -3924,7 +3926,7 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 .srcChosen .srcRecord{padding:0 8px 0 6px;cursor:default}
 .srcRecordText{min-width:0;flex:1}
 .srcRecord small{color:var(--quiet);font-size:12px;line-height:18px}
-.srcRecord .srcPath{margin-top:2px;color:var(--muted)}
+.srcRecord .srcPath{color:var(--muted)}
 .srcIcon{flex:none;width:30px;height:30px;display:grid;place-items:center}
 .srcIcon .attachment-type-icon{width:20px;height:22.5px}
 .srcDoc .attachment-type-icon{width:16px;height:18px;flex:none}
@@ -5019,10 +5021,19 @@ function openSourcePicker(){
  dialog.id='sourcePanel'
  dialog.className='modal'
  dialog.setAttribute('aria-labelledby','sourceTitle')
- const col=(title,id,all)=>`<section class="srcCol"><header>${t(title)}${all?`<button data-all="${id}"></button>`:''}</header><div class="srcScroll" id="${id}"></div></section>`
+ const personal=teams.find(o=>o.id==='personal')
+ const col=(title,id)=>`<section class="srcCol"><header>${t(title)}<button data-all="${id}"></button></header><div class="srcScroll" id="${id}"></div></section>`
  dialog.innerHTML=`<div class="m-hd"><span id="sourceTitle">${t('选择更多')}</span><button class="x" data-dismiss aria-label="${t('关闭')}">${I('x',18)}</button></div>
  ${kbSearchField('srcQuery',t('搜索知识库、知识'),'')}
- <div class="srcGrid">${col('企业知识库','srcTeams')}${col('知识库','srcLibs',true)}${col('知识库目录','srcDocs',true)}</div>
+ <div class="srcGrid">
+   <section class="srcCol">
+     <header>${t('个人知识库')}</header>
+     <button class="srcRow srcPersonal" data-org="${personal.index}">${I('book',16)}<span class="srcName">${esc(personal.libs[0].name)}</span></button>
+     <header>${t('企业知识库')}</header>
+     <div class="srcScroll" id="srcTeams"></div>
+   </section>
+   ${col('知识库','srcLibs')}${col('知识库目录','srcDocs')}
+ </div>
  <section class="srcResults" hidden><header aria-live="polite"></header><div class="srcScroll"></div></section>
  <footer class="m-ft"><button class="srcCount" aria-expanded="false" aria-controls="srcChosen"><span aria-live="polite"></span><i class="srcArrow"></i></button>
  <section class="srcChosen" id="srcChosen" hidden><header></header><div class="srcScroll"></div></section>
@@ -5052,7 +5063,9 @@ function openSourcePicker(){
    ${selected?`<button class="kbIcon" data-remove-source="${esc(item.key)}" aria-label="${t('移除')}${esc(item.name)}" data-sidebar-tooltip="${t('移除')}">${I('x',16)}</button>`:`<small>${t(item.lib?'文档':'知识库')}</small>`}</${tag}>`
  }
  function drawTeams(){
+   get('.srcPersonal').setAttribute('aria-current',String(team===personal))
    get('#srcTeams').innerHTML=teams.map(o=>{
+     if(o===personal)return ''
      for(let p=o.parent;p;p=p.parent)if(p.closed)return ''
      return `<div class="srcRow" aria-current="${team===o}" style="--depth:${o.lv}">${o.hasChildren?caret(o,'org-toggle'):'<span class="srcSpacer"></span>'}<button class="srcBrowse" data-org="${o.index}">${folder}${name(o)}</button></div>`
    }).join('')
