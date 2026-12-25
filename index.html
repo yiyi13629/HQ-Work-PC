@@ -1026,7 +1026,6 @@ html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;
 .hq-web .task-page > .cron-thread-head{box-shadow:inset 0 -1px var(--line);position:relative;z-index:5}
 .cron-thread-head .cron-menu{flex:none}
 .cron-thread-head .cron-pop{top:calc(100% + 4px)}
-.cron-thread-head .cron-switch{margin-inline:4px}
 /* 与侧栏面板图标同宽，保留公共顶栏图标尺寸和线宽 */
 .cron-thread-head [data-action="cron-history-panel"] > svg > circle{r:8px}
 .hq-web .cron-thread-head .thread-nav-action[aria-pressed=true],.hq-web .cron-thread-head details[open] summary{background:var(--neutral-05);color:var(--ink)}
@@ -1132,6 +1131,21 @@ html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;
   .assistant-heading:hover + .assistant-message .turn-actions .turn-time,
   .assistant-message:is(:hover,:focus-within) .turn-actions .turn-time { opacity:1; }
 }
+.history-status .history-failure{display:flex;color:var(--dialog-danger)}
+.outcome-note{font-size:14px;line-height:22px;color:var(--neutral-65)}
+.assistant-text+.outcome-note{margin-top:16px}
+.outcome-heading,.outcome-buttons{display:flex;align-items:center;gap:8px}
+.outcome-heading.is-error{color:var(--dialog-danger);font-weight:600}
+.outcome-detail{margin-top:8px}
+.turn-artifact-grid.outcome-draft{max-width:356px;margin:12px 0}
+.thread-decision.quota-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px}
+.quota-message{display:flex;align-items:center;flex:1 1 240px;gap:8px}
+.quota-message svg{flex:none;color:var(--dialog-danger)}
+.quota-notice .outcome-buttons{margin:0 0 0 auto}
+.outcome-buttons{margin-top:12px;flex-wrap:wrap}
+.outcome-buttons :is(.cron-button,.cron-create),.decision-auth .cron-button{min-height:32px;padding-inline:12px;border-radius:999px;font-size:14px}
+.outcome-buttons .cron-button,.decision-auth .cron-button{border:0;background:var(--neutral-05);color:var(--ink)}
+.outcome-buttons .cron-button:hover,.decision-auth .cron-button:hover{background:var(--neutral-08)}
 .thread-decision{width:100%;max-width:var(--thread-max-width);margin:0 auto 16px;padding:16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 20px 4px var(--neutral-03);color:var(--ink);font-size:14px;line-height:22px;max-height:min(48dvh,420px);overflow:auto;overscroll-behavior:contain}
 .decision-head,.decision-auth,.decision-foot,.decision-pages{display:flex;align-items:center;gap:8px}
 .decision-head{margin-bottom:8px}
@@ -1159,6 +1173,22 @@ html,body,#root{height:100%;overflow:hidden}.spacer{flex:1}.pc-host{height:100%;
 .decision-badge::after{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
 .hq-web .thread-composer { position:relative; }
 .hq-web .thread-composer .composer-v4 { background:transparent; }
+.hq-web .thread-composer .composer-v4:has(>.message-queue){background:var(--composer-context-surface)}
+.queue-paused:has(.message-queue){max-width:var(--thread-max-width);margin:0 auto 16px;background:var(--composer-context-surface);border-radius:18px}
+.queue-paused .queue-scroll{max-height:min(96px,14dvh)}
+.queue-paused:has(.message-queue)+.thread-decision{max-height:min(36dvh,420px)}
+.message-queue{min-width:0;padding:8px 0;color:var(--ink);border-radius:var(--composer-radius)}
+.queue-scroll{max-height:min(192px,24dvh);overflow:auto;overscroll-behavior:contain;border-radius:inherit}
+.queue-row{height:48px;padding:0 16px 0 24px;display:flex;align-items:center;gap:12px}
+.queue-label{min-width:0;flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:14px;line-height:20px}
+.hq-web .queue-row .quick-action{width:24px;height:24px;color:var(--ink);border-radius:8px}
+.hq-web .queue-row .quick-action:is(:hover,:focus-visible){background:var(--neutral-05)}
+.queue-row .quick-action svg{width:16px;height:16px}
+.message-queue>.quick-link{margin-left:16px}
+.hq-web .composer-right .send-btn[hidden]{display:none}
+.hq-web .composer-right [data-action=cancel]{width:32px;height:32px;background:var(--ink);color:var(--surface);border-radius:50%}
+.hq-web .composer-right [data-action=cancel]:hover{background:var(--neutral-65)}
+
 .hq-web .thread-composer .composer-v4 :is(textarea,.composer-rich-input) { padding-inline:2px; }
 .hq-web .thread-composer::before {
   content:""; position:absolute; inset:auto 0 100%; height:var(--thread-fade-height);
@@ -2007,6 +2037,7 @@ html.has-overlay-scrollbars::-webkit-scrollbar,
 #dialog .sidebar-search-form,#dialog .sidebar-search-form:has(input:focus){border-bottom-color:var(--neutral-08)}
 </style></head><body class="pc hq-web"><div id="root"></div><div id="thread-hover-card" role="tooltip" hidden></div><div id="sidebar-tooltip" aria-hidden="true" hidden></div><div id="account-menu" class="composer-options sidebar-group-menu account-menu" popover="manual" role="group" aria-label="外观设置"></div><div id="account-options" class="composer-options sidebar-group-menu account-options" popover="manual" role="group"></div><div id="sidebar-group-menu" class="composer-options sidebar-group-menu" popover="manual" role="group" aria-label="分组操作"></div><div id="thread-move-picker" class="composer-options sidebar-group-menu" popover="manual" role="group"></div><div id="toast" role="status"></div><dialog id="dialog" aria-label="详细操作"></dialog><script>const MODE="pc";const ASSETS={"logo": "data:image/webp;base64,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", "pc": ["data:image/webp;base64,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", "data:image/webp;base64,UklGRnwEAABXRUJQVlA4IHAEAADwFwCdASpIAEgAPjkWikMiISEa3D2AIAOEth5CjGPQmxT4/8RPZZr79U++n465oZyT/ofs37XfmAfjd/APxV7jfmA/XvqAegB/duos9AD9o/TS/Xr4Of3G/Zn2zLohXZ1pMsrSrTPvIx9Ub830LxUu7Sp93m73BRU8FSvzhgQfBoyqwYdk1o1rsJVtbPZQAgItiWQ4EC+WuFXpW9iW5AvydrAC4FeN/5BAD75Qjc5ujmWe7r67dGm+SP6mhKRRi24OlqqeqhKUAAD+/0Gn8/bgsKMqufYtFB180S1lpPp+HB27aIwMiz+cyvUlbPEtZk9utguaHoShbg2PP3sPdCHwdfT3U2SPrZfBXAi7uYFYoWdkaduqv/O6jfzrjuo0zntUpJzb3ghor2CXrrjtLGR1FMgYUfWgknm7qA+LkqtwzDcEIAf1PqGI7FRyaFIc5UiC/z03fOQ2k54OUv1B5neQUsZ1wXzzMBcb6X9vojI8ejRLfZSernh+vh2KXnunx9vC/6L3/UTq//2+C8XBfPHE75BjRRd4Mzu56f+Zh+/csPunRkd/15o5jNmKv4hLH4NSWpnq4seMrv7roCaVO0+M01RAAF0KN5B3QiE7DSi7tH8dIujwWIFBxFroaDHAiy5Ix0k4b87ItFcjqtfer+yUSfTL45Qw1t2/wd9p6eZFmXwzXnxnU7//SR2r5HY5HtpWMUtv8NvU6a1uVqEL+/DISQI5kX5jBzzJnw9wZgVqcMe8+k2QuN1hRo/He1qTKgTHlJaF1QCeoeiv4TiqHvunzBgPyIRZffmiwk7pdwJS9PF9eu4SVVDChO0RNCdXEolMDsJGhVmJMU7R4Oqon2j63TNwmZp/3O4af4+j/7OSlpL1GuADxKiyykMxTmJgQ0FwxqVjG2GYtpfXNKYD9p5LM/Z6QsIPvSPIu3A4/TxzbS+vdJjZuFk3smnIPxb0wi/+qRLYXLqGXT4P2/Sn6A6PKQHuurIS3XoQNvXIL0fDY1W6lOULwc69dV7nWfS0JFySCGUuLq1zbXHeGJSIOZVS6PU+Lr/zwsxqRZ13aIHpH7CnUpuUWJBZIVqSIwD0HP7+j5si+RfwfZwTPtI8OVxwEDL+7WHNKvl7pELINnLGYLOYIKOfCL+gOh4k0tsAKJDBPq//fTu2ZT/U8PdnOMbSkLe0nr8JN+SnMJV78ew84fQ7fT4piG6cbnIZaL+w5KOacB0R0Iq9nbJjov7QWQpYvhP1TNYs1WHZV0CKhJKUGWvml6XEkeS08kaALXMZ+e4Mr4eNWQlA5RHcG8Rk7ouDfkyo0e69BDce1qfnZyM6rv84WRmM/EzREL5MsfS6xZBCG7B6am1dWk3q9gX1qLFMWiwNLdMWePl1SNgGaco6FJqOpU6Ao4hQY6OTwqr6e7E8pXFfiBab4eGeBteUl1tFO8VMInqRD6Qa+eGdq9rJCcK6DCPInZO/N8P9Q/7ltu062Evv+1/aaxHhcINcEiEm4SAmYqQbUzN4YP0afiygAA==", "data:image/webp;base64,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", "data:image/webp;base64,UklGRuQDAABXRUJQVlA4INgDAACQFACdASpIAEgAPj0YikMiIaEZmZ4AIAPEtgBOmXs/w91/KL2Wa8/evv9h9/7n7gPe16pfFG6U3mA/ZXqMegB/dv4B1oHoAeWj+2fwb/uP6XqfVlk6VloHeIA1wPUCF12fnGc70TsnaxOAbBKfQ38HWjXBGlVhAJyd9qVmHdvZjYOkTudvIeE7qzbqSmU9aAZvhpTZd0xKiA2ZDMKDdmo7nvCxWC9fGFUn3QO4AAD+/11lE2dSXmM2gXsJbBcFCFtWAWl/HsCYZvZrVTr6kqzl6LylC3eC7cuy1Q+OdB6u2tTOfC/xZ9gwbRKqhKwBKKSvMDyeZrRkYkDuDL/uBjqeCxBy850CuXsjm/sWSYAXE1mCrnxp/ZvT/0IbX+uejvFO9zeyFZytjFDR+i7FLZt+ZMMrKxFV/zW4RxJ4WjUkqjP5q7UL6OCL2L7JZK9X/OZaF3L71cwSgS6tC6qLzZNVl8/G0f/TtrIUc8LL5jgbRvLNWD8jGxTd7ohgNtuc+UqcbDeAutCb+QcLROS09vSnESXn2rm99PgDufCxs36SR6BG3XKNKuNKrsUfwFS4zzzHtAgdUoNAM+6FWpAY8idyRvkbLzPPe+nRGVhXGX5xuqUe7zI9rGIJMfzIP3bbpvC5ZnlXob4SGTJeRhM+bmdv285Y1vzM55MVd+vSNpAe9JWjQdCuFRcbaj4D1I832ux+X6Ybsm3xbdIpH14NDVZ6vEJtnhMaz+m1bbHk5ZxIP7EFZEWBoR84ZVPICrpZZhXZZBFneaNE4WriKO0dKkGnqPPwQMx9/VzoUrIkORkm/jxlKawXb3AN0lONhyGKY0TALXUOw1COkKMZ+5+amg5yeGH4ue5FDtV+i+tTCdSCDhJcpxorBbfka2h6V/isGvEW7PcrTHnpf8rW3wSgMTkkx0+S5dWKQHlD5cEUKumYn6ZbO2rej5IkUqFkAg5MR2q8ks2MQqFR/nHO3sP6m/tzwWCTU64LR89LNLppOzKLSBRzy9in1+8Aa0zB2EP+FQjpZPoRtoTrzKHx9+vQkN9gF6cF6isWqcky3UWYa9ff5P5qf7JCF2sIvQMNdxIuY67SouCI9gHl+kHlrJPXWDWTiSSir04z1/E3PjrGp2afzMWe4pse4H99MWnulXUALmSLERN1g1PAjhUwRIsTb2S9/LQK4O853hPHZHce1DZrOp3L1MnSkKVdiO2yKkX29ijmcCU0hQ2nrVhFGoJ1qCUrVdXzyEcwncVvAy9dxn/1mH/Tsumxrj1fjPbVwKFwNU3gaOoHaJN7kUVEw9sU2E2MhqcynxclAAA=", "data:image/webp;base64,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", "data:image/webp;base64,UklGRlYFAABXRUJQVlA4IEoFAAAwGQCdASpIAEgAPj0WikMiISEXqgcQIAPEoAqo9yDtfK+c1bXA/IT7VZw+3C8y3RA84Dqdd5/rSPL4yuqZeDbvvzOuhD609gnpLEQs5KHeIKnn1q3q4bRCIBvCD1ORqlHnb/negBoqMlWHXlSooh+wxv06iUDdgelA55yBBPGsp3+K+73yC//JWLeVDMJVbnB/YF3elvSJH4ZJ1hOihLLbBlcok8Dsanz1BNpfoEIrpDk9XK0rtPTTneq73qm8oeYvYBJwNcUqQMqQ/aZWb0SQgAAA/v/OQU1clu4GLCoLzbtHcEU5hvIYZMEhc5697gXYO5EPdD35YTuDvmQzOhArwSle6ENdiL9NBJW7DUtWMVaAzOMtbbCDi7poC1PGotBb+e/yb7ZS6MXvh8qk54KC0ep906/hUqsxhpz5JWBpa94LBc/x87feghGInwPh/CbA6Xm9r7VqbtLBUnGD8AQgg0+WMC+T4Zr0KHSu0UvGFMnSrnrJDbcIP18k3hG5radqsLrYo+W0tgWr33ZPGnSiBQNoT+ZPjws4NBzuwsEmrE+nhOm/wiwEAKk7y+NHC2PxB7GeKjX/MmT3PZjVKQu353Y11x+VIfyIj7zOC5BM1wWRDcw/ekJ8MY/9RWiDonBp8Qfva0tuRFe5CPAOCUyUqiBN/B4HX4xQyZ6s/WUdrhBdPiKIHTn4EYveqbpLBOp3z3tDTLgddjlyl5HLnsmBpdPQOULhdi7dPi+xG2eS2wO+f0WkI60tVbAElvMiVitWPrQLHcTadfXt0jbHhfdm+3pAfFnZ4aAWmUCXvL9TUitit8gPEu/EDlvztKVKltujFRWASU31E8wuVy1RElmyKjmMEG+JCn3hU+oyCa3hlFo1mZBfeTx9rwjd4DLUgu3FC1MGQmt69rwTpVY90NAEefSkAZxmwk3odvfmCXD/LP/s+GW5IzIwP4M4qooPvm8T0KUm5HNAkEmCakTqey0++o+idRZG5ZmhcP3Kf8CnSkzWNzuIdZtsXxzmFVGUxpi7UNA+xg5jNpIqitP42+wxf9kvbnJrkONn/ePrYCbdnl08PqHw//H/PfSTWv8eryxOEahGantXmNijjkq202B8ZMm3117zpnjUTPcxgxjLo25tPNnuiLvRyVqLZbHPyHijvFwgex4bYYwTIGce7KPSJbNjPsBrsWdxGx9Afk69T+/jrcD/Cc/Qb9+Z6tVxHH2Hq8PGgyw9lPIfTjtXG28uYXUHeY/L3sHUxWxrmhbRsrn9O37Ao1PBltL4nf5FXsewmYEJOYf8Sj6dfxaWMW+1Irvzafv6fFeYs61I/AouaU6JD5r3RE2aluK5GRo/HFCCfjOdvcyp27WPYJeAL7r1Km4s7/is99udicRO67SWOj4CRqaKJ5fa7G2DL9xcuXL3x9j63dTE6MkCB+rYrsdvXtezQvpWjmx/QgnsYXIXhhS0QaeOkNGlyVbGrTe2oZm9xe5WkrSyJVpQ2jaLB+mpK4fpTGSlE0PICaZbtcJ6ZCAGMEOocsv6PBmxJDVWHiovDqViSluF/z6872fyr3TbVonr5EYF53Gd6I7zZAQWP94YRmZwHY3TKBkiTlkzPLHYHqheinmh8nB2WQOirD6QmBUT4zbYsrAEfAP9XSfYM3tDyCKi5I+1Yn0J8YI9N3WxLGscFS+r2/0OYPdfsET+VPBrfxmJZje4tychEGkbt8+GeGz3Bio+MZjDeuB4+bR1mS1b1SLSqGHxKJagW6u02SGFg0FrgfVme2Ul1Eo4BO58phoG1qwBRiSYhlfIeq5JV2oCmdYo9AAA", "data:image/webp;base64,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", "data:image/webp;base64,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", "data:image/webp;base64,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", "data:image/webp;base64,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"]};
 const paths={
+ outcomeError:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/>',
  editInfo:'<circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7h.01" stroke-width="2"/>',
  appUpgrade:'<circle cx="12" cy="12" r="9"/><path d="M12 16V8m-4 4 4-4 4 4"/>',
  threadSearchUp:'<path d="m6 15 6-6 6 6"/>',
@@ -2018,7 +2049,9 @@ groupFolderOpen:'<path d="M3.2 18 2.9 7.3A2.3 2.3 0 0 1 5.2 5h4.1l2.2 2.2h6.7a2 
 cronRunDone:'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',
 cronRunFailed:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',
 cronRunStopped:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/>',
+queueGuide:'<path d="M11 3.5a1.1 1.1 0 0 1 2 0l8 15.7c.5 1-.4 2-1.5 1.5L12 17l-7.5 3.7C3.4 21.2 2.5 20.2 3 19.2Z"/>',
 sendArrow:'<path d="M10.7 3.1a1.5 1.5 0 0 1 2.6 0l8.35 15.3a1.25 1.25 0 0 1-1.6 1.77L12 16.7l-8.05 3.47a1.25 1.25 0 0 1-1.6-1.77Z" fill="currentColor" stroke="none"/>',
+cronPower:'<path d="M12 3.75v8.25M6.16637 6.16637a8.25 8.25 0 1 0 11.66726 0"/>',
 cronPause:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9v6m5-6v6"/>',
 cronPlay:'<path d="M6 4.8a1.2 1.2 0 0 1 1.8-1L20 11a1.2 1.2 0 0 1 0 2L7.8 20.2A1.2 1.2 0 0 1 6 19.2Z"/>',
 cronNext:'<path d="m4 4 16 8-16 8 3-8-3-8Z"/>',
@@ -2736,6 +2769,7 @@ const englishUI={
  "没有匹配的定时任务": "No matching scheduled tasks",
  "任务操作": "Task actions",
  "立即运行": "Run now",
+ "开启": "Enable",
  "不指定专家": "No expert assigned",
  "立即执行": "Run now",
  "查看运行记录": "View run history",
@@ -3127,6 +3161,9 @@ function render(){
  syncInlineComposerScope();
  $('.host-hq').setAttribute('aria-expanded',String(open));
  if(!open){closeWorkSurface(target);return}
+ const focusedPrompt=document.activeElement?.id==='prompt'&&section==='task'&&threadId(active())===target.querySelector('.thread-composer')?.dataset.thread;
+ const caret=focusedPrompt?promptTextOffset(document.activeElement):null;
+ const oldQueue=$('.queue-scroll'),queueTop=oldQueue?.scrollTop||0;
  const oldTrack=target.querySelector('.attachment-track');
  const attachmentOffset=oldTrack?.dataset.slot===draftSlot()?oldTrack.scrollLeft:0;
  const oldRuns=target.querySelector('.cron-history-list');
@@ -3173,6 +3210,8 @@ function render(){
  if(section==='task'){scrollThread(streamState);if(threadSearchOpen&&threadQuery)applyThreadSearch(false)}
  else threadJumpObserver.disconnect();
  const sidebarEl=$('.sidebar-scroll');if(sidebarEl&&!sidebarCollapsed)sidebarEl.scrollTop=sidebarScrollTop;
+ if(oldQueue&&$('.queue-scroll'))$('.queue-scroll').scrollTop=queueTop;
+ if(caret!==null&&$('#prompt'))focusPromptAt(caret);
  if(retainScroll){$('#work-main').scrollTop=scroll;retainScroll=false}
 }
 function home(){
@@ -3228,9 +3267,10 @@ function decisionCard(t){
  if(t?.phase!=='waiting'||!t.decision)return '';
  const {name,auth,index:i,answers}=t.decision,n=roomQuestions.length;
  const button=(key,title,icon,disabled=false)=>sidebarTooltipButton('decision-'+key,title,icon,'cron-icon',disabled);
- const heading=auth?'连接器需要重新连接':roomQuestions[i][0];
+ const heading=t.outcome==='auth'?'允许读取项目文档吗？':auth?'连接器需要重新连接':roomQuestions[i][0];
  const pages=auth?'':'<div class="decision-pages">'+button('prev','上一题','left',i===0)+'<span>'+ (i+1)+'/'+n+'</span>'+button('next','下一题','right',i===n-1)+'</div>';
  const head='<section class="thread-decision" data-turn-id="'+E(t.id)+'" aria-label="'+heading+'"><div class="decision-head"><strong aria-live="polite">'+heading+'</strong>'+pages+button('close','关闭','x')+'</div>';
+ if(t.outcome==='auth')return head+'<div class="decision-auth">'+marketCardIcon('connectors',connectCatalog().find(x=>x.name===name)||{id:'demo'})+'<div><strong>'+E(name)+'</strong><small>仅本次读取《试点评审纪要》。模拟授权，不访问真实文档。</small></div>'+act('outcome-deny','拒绝','','cron-button',t.id)+act('outcome-allow','允许','','cron-create',t.id)+'</div></section>';
  if(auth)return head+'<div class="decision-auth">'+marketCardIcon('connectors',connectCatalog().find(x=>x.name===name)||{id:'demo'})+'<div><strong>'+E(name)+'</strong><small>此连接器的授权已失效，请重新连接以继续当前任务。</small></div><button type="button" class="cron-create" data-action="decision-link">'+I('link',14)+'重新连接</button></div></section>';
  const a=answers[i]||{},custom=a.custom;
  const rows=roomQuestions[i].slice(1).concat([['其他…']]).map(([label,desc],j)=>{
@@ -3264,7 +3304,8 @@ function handleDecision(el,action){
  const t=decisionOwner(el);if(!t)return;
  const d=t.decision,i=d.index,n=roomQuestions.length;
  if(action==='decision-close'){
-  t.phase='cancelled';t.failure=d.auth?'已取消重新连接。':'已取消选择。';delete t.decision;
+  if(t.outcome==='auth'){outcomeAction('outcome-deny',t.id);return}
+  delete t.outcome;t.phase='cancelled';t.failure=d.auth?'已取消重新连接。':'已取消选择。';delete t.decision;
  }else if(d.auth){
   if(action!=='decision-link')return;
   if(blockedReason(t)){toast(blockedReason(t));return}
@@ -3279,21 +3320,106 @@ function handleDecision(el,action){
    const missing=roomQuestions.findIndex((_,k)=>!answerValue(d.answers[k]));
    if(missing===-1){
     const values=d.answers.map((a,k)=>a.pick==null?roomQuestions[k][1][0]:answerValue(a));
-    t.demoReply='会议室预订建议（演示）\n'+['区域','日期','时段','人数'].map((label,k)=>label+'：'+values[k]).join('\n')+'\n尚未实际预订。';
+    delete t.outcome;t.demoReply='会议室预订建议（演示）\n'+['区域','日期','时段','人数'].map((label,k)=>label+'：'+values[k]).join('\n')+'\n尚未实际预订。';
     delete t.decision;launch(t);return;
    }
    d.index=action==='decision-auto'&&i<n-1?i+1:missing;
    if(i===n-1)toast('请补充第 '+(missing+1)+' 题');
   }
  }
+ save();if(!advanceQueue(t))render();
+}
+function queueMarkup(root,running){
+ const list=root?.messageQueue;
+ if(!list?.length)return '';
+ const icon=(a,title,image,id)=>quickIcon('queue-'+a,title,image,id,true).replace('data-sidebar-tooltip','data-sidebar-tooltip data-tooltip-side="attachment"');
+ return '<section class="message-queue" aria-label="排队中的消息"><div class="queue-scroll">'+list.map(q=>{
+  const label=!historyScope(q)?'资料访问权限已变更':[q.skillName,...q.files.filter(f=>!f.carried).map(f=>f.name),q.prompt].filter(Boolean).join(' · ');
+  const guide=running?icon('guide','引导会话，消息将被发出但模型不会中断','queueGuide',q.id):'';
+  return '<div class="queue-row"><span class="queue-label" title="'+E(label)+'">'+E(label)+'</span>'+guide+icon('edit','编辑排队消息','groupEdit',q.id)+icon('remove','删除排队消息','trash',q.id)+'</div>';
+ }).join('')+'</div>'+(!running&&!turnsFor(root).some(pendingTurn)?act('queue-resume','继续执行','cronPlay','quick-link',root.id):'')+'</section>';
+}
+function enqueueMessage(root,context,authorKind){
+ const q=createTask(draft,{threadId:root.id,files:structuredClone(context),exactMaterials:true,sample:null,localFolder});
+ if(!q)return;
+ q.skipPrior=skipPriorReply;
+ q.queueAuthor=authorKind||null;
+ (root.messageQueue??=[]).push(q);
+ clearCurrentDraft();selectedSkills=[];save();render();
+ const scroller=$('.queue-scroll');if(scroller)scroller.scrollTop=scroller.scrollHeight;
+ focusPromptAt(0);
+ if(!turnsFor(root).some(pendingTurn))advanceQueue(root);
+}
+let editingQueued=null;
+function advanceQueue(turn){
+ const root=threadRoot(turn),list=root?.messageQueue;
+ if(!list?.length||!tasks.includes(root)||root.archivedAt||turnsFor(root).some(pendingTurn)||editingQueued?.id===list[0].id)return false;
+ const next=list.shift(),prior=recentTurn(root);
+ if(!list.length)delete root.messageQueue;
+ const visible=section==='task'&&threadId(active())===root.id;
+ if(visible){activeId=next.id;scrollNextTurn=true}
+ if(next.queueAuthor)Object.assign(next,creatorSettings(next.prompt,next.queueAuthor,turnsFor(root)));
+ if(!next.skipPrior&&finished(prior)&&historyScope(prior)&&prior.files.every(f=>next.files.some(x=>materialKey(x)===materialKey(f))))next.parent={title:prior.title,prompt:prior.prompt,body:resultText(prior)};
+ next.sentAt=new Date().toISOString();
+ next.date=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric'});
+ next.queuedTurn=true;
+ tasks.unshift(next);
+ const error=blockedReason(next);
+ if(error){next.phase='failed';next.failure=error;save();render();return true}
+ if(next.mode==='先出计划'){
+  if(!requestDecision(next)){next.phase='plan';save();render()}
+ }else launch(next);
+ return true;
+}
+function queueAction(action,id){
+ const root=threadRoot(active()),list=root?.messageQueue;
+ if(!list?.length)return;
+ if(action==='queue-resume'){advanceQueue(root);return}
+ const i=list.findIndex(q=>q.id===id);if(i<0)return;
+ const q=list[i];
+ if(action!=='queue-remove'&&!historyScope(q)){toast('资料访问权限已变更');return}
+ if(action==='queue-edit'){
+  editingQueued={root,id};
+  dialog('编辑排队消息','<form data-form="queue-edit"><label class="field">消息内容<textarea name="message" rows="4">'+E(q.prompt)+'</textarea></label><div class="actions">'+act('dialog-close','取消')+'<button class="primary">保存</button></div></form>');
+  $('#dialog textarea').focus();return;
+ }
+ if(action==='queue-guide'){
+  const current=turnsFor(root).find(x=>x.phase==='running'&&!x.withdrawn);
+  if(!current)return;
+  const error=blockedReason(q);if(error){toast(error);return}
+  const extra=q.files.filter(f=>!current.files.some(x=>materialKey(x)===materialKey(f)));
+  const offset=current.prompt.length+1;
+  current.skillRefs=[...turnSkills(current),...turnSkills(q).map(x=>({...x,offset:offset+x.offset}))];
+  current.skillName=current.skillRefs.map(x=>x.name).join('、');
+  current.prompt+='\n'+q.prompt;
+  current.files.push(...extra);
+  current.rules=[...new Set([...(current.rules||[]),...q.rules])];
+  toast('已补充到当前任务');
+ }
+ list.splice(i,1);if(!list.length)delete root.messageQueue;
  save();render();
 }
+function updateQueuedMessage(value){
+ const q=editingQueued?.root.messageQueue?.find(x=>x.id===editingQueued.id);
+ if(!q){closeDialog();return}
+ if(!value.trim()&&!q.skillName&&!q.files.some(f=>!f.carried)){toast('请输入消息内容');return}
+ q.prompt=value.trim();
+ for(const ref of turnSkills(q))ref.offset=Math.min(ref.offset,q.prompt.length);
+ q.title=q.prompt.slice(0,26)||q.skillName||q.title;
+ const delivery=q.files.some(f=>f.fileId&&!f.carried&&(!q.prompt||f.status==='unreadable'))?'chat':inferDelivery(q.prompt);
+ q.output=delivery==='chat'?'chat':'file';q.format=delivery==='chat'?'txt':delivery;
+ save();closeDialog();render();
+}
+$('#dialog').addEventListener('close',()=>{
+ if(!editingQueued)return;
+ const {root}=editingQueued;editingQueued=null;advanceQueue(root);
+});
 function launch(t){
  if(requestDecision(t))return;
  t.phase='running';plans[t.id]=0;save();render();
  clearInterval(runs[t.id]);
  runs[t.id]=setInterval(()=>{plans[t.id]+=1;
- if(plans[t.id]>=3){clearInterval(runs[t.id]);delete runs[t.id];t.failure=blockedReason(t);t.phase=t.failure?'failed':'done';const ended=new Date().toISOString();if(t.scheduled)t.runEndedAt=ended;if(!t.failure)t.completedAt=ended;t.unreadUpdate=!isViewingConversation(t);recordRun(t);save();refreshHistoryStatuses();if(!open)toast(t.phase==='done'?'HQ Work 任务已完成':'HQ Work 任务未完成');}
+ if(plans[t.id]>=3){clearInterval(runs[t.id]);delete runs[t.id];t.failure=blockedReason(t);t.phase=t.failure?'failed':'done';const ended=new Date().toISOString();if(t.scheduled)t.runEndedAt=ended;if(!t.failure)t.completedAt=ended;t.unreadUpdate=!isViewingConversation(t);recordRun(t);save();refreshHistoryStatuses();if(advanceQueue(t))return;if(!open)toast(t.phase==='done'?'HQ Work 任务已完成':'HQ Work 任务未完成');}
  if(open&&section==='task'&&threadId(active())===threadId(t)){
   if(t.phase!=='running')render();
   else if(!isChat(t)){
@@ -3306,7 +3432,7 @@ function launch(t){
   const start=focused?query.selectionStart:null,end=focused?query.selectionEnd:null;
   render();const input=$('#cron-query');if(input&&unsubmitted!==undefined){input.value=unsubmitted;if(focused){input.focus();if(start!==null)input.setSelectionRange(start,end)}}
  }
- },650);
+ },t.scheduled||t.exampleKey||t.demoReply?650:t.queuedTurn?1500:3000);
 }
 function hasMessage(){
  return (draft.trim()||chosenSkills().length||files.some(f=>f.fileId))&&!files.some(f=>f.status==='reading');
@@ -3321,7 +3447,7 @@ function newTask(){
   return;
  }
  if(!hasMessage()){toast(files.some(f=>f.status==='reading')?'正在读取附件，请稍候':'请先描述要完成的任务');$('#prompt')?.focus();return}
- if(section==='task'&&turnsFor(active()).some(pendingTurn))return;
+ if(section==='task'&&turnsFor(active()).some(x=>pendingTurn(x)&&x.phase!=='running'))return;
  stopVoice(true);polishRequest=null;polishUndo=null;closeInlineMenus();submitConversation();
 }
 function go(id){
@@ -3338,6 +3464,8 @@ document.addEventListener('click',async ev=>{
  const el=ev.target.closest('[data-action]');if(!el)return;
  const action=el.dataset.action,id=el.dataset.id;
  if(el.matches('[data-sidebar-tooltip]'))hideSidebarTooltip();
+ if(action.startsWith('queue-')){queueAction(action,id);return}
+ if(action.startsWith('outcome-')){outcomeAction(action,id);return}
  if(action.startsWith('decision-')){handleDecision(el,action);return}
  if(action==='group-thread-move'){openMovePicker(id,true);return}
  if(el.closest('#sidebar-group-menu,#thread-move-picker')&&action!=='search-clear')closeSidebarGroupMenu(true);
@@ -3440,7 +3568,7 @@ document.addEventListener('click',async ev=>{
   case 'remove-file':files.splice(Number(id),1);render();break;
   case 'download':{const a=id?tasks.find(x=>x.id===id):t;if(a)downloadResult(a);break}
   case 'copy':{const turn=id?tasks.find(x=>x.id===id):t;if(turn)await copyTurn(turn);break}
-  case 'cancel':{const running=id?tasks.find(x=>x.id===id):t;if(running?.phase==='running'){clearInterval(runs[running.id]);delete runs[running.id];running.phase='cancelled';if(running.scheduled){running.runEndedAt=new Date().toISOString();updateCronLatest(running)}save();render()}break;}
+  case 'cancel':{const running=id?tasks.find(x=>x.id===id):t;if(running?.phase==='running'){clearInterval(runs[running.id]);delete runs[running.id];running.phase='cancelled';if(running.scheduled){running.runEndedAt=new Date().toISOString();updateCronLatest(running)}save();if(!advanceQueue(running))render()}break;}
   case 'prefs':dialog('HQ Work 使用说明','<p class="dialog-note">此原型使用演示结果。任务记录保存在当前浏览器。实际产品由秒通提供身份，后台集中管理组织授权、技能白名单与数据访问。</p>');break;
   case 'dialog-close':closeDialog();break;
   default:if(!v17Action(action,id,el)&&!resourceV16(action,id)&&!v13Action(action,id)&&!v12Action(action,id)&&!v8Action(action,id)&&!v6Action(action,id,el)&&!v5Action(action,id,el)&&!v4Action(action,id,el)&&!v3Action(action,id,el))featureAction(action,id,t);
@@ -3470,6 +3598,7 @@ document.addEventListener('submit',ev=>{
  const value=input?.value;
  const start=input?.selectionStart,end=input?.selectionEnd,direction=input?.selectionDirection;
  try{
+  if(type==='queue-edit'){updateQueuedMessage(data.get('message'));return}
   if(type==='message-edit'){sendMessageEdit();return}
   if(type==='task-send')newTask();
   if(type.startsWith('shelf-')){submitShelf(type,data).catch(()=>toast('操作未完成，请重试。'));return}
@@ -3674,6 +3803,7 @@ function startRequest(request,opts={}){
  if(!opts.scheduled&&!opts.preserveDraft)clearCurrentDraft();else stashDraft();
  tasks.unshift(t);activeId=t.id;section='task';draft='';files=[];sample=null;selectedSkills=[];draftToolOffsets={};excludedMaterials=[];skipPriorReply=false;scrollNextTurn=true;
  if(t.mode==='先出计划'){if(requestDecision(t))return;t.phase='plan';save();render()}else launch(t);
+ if(t.phase==='running'&&!opts.scheduled)focusPromptAt(0);
 }
 function recordEvent(event,object,result='通过'){
  const items=get('hq-employee-audit-v2',[]);
@@ -3718,7 +3848,7 @@ function featureAction(a,id,t){
   case 'project-new':editProject();break;
   case 'project-edit':editProject(projects.find(x=>x.id===id));break;
   case 'plan-approve':if(t?.phase==='plan'){recordEvent('确认执行计划',t.title);launch(t)}break;
-  case 'plan-reject':if(t?.phase==='plan'){t.phase='rejected';save();recordEvent('拒绝执行计划',t.title,'拦截');render()}break;
+  case 'plan-reject':if(t?.phase==='plan'){t.phase='rejected';save();recordEvent('拒绝执行计划',t.title,'拦截');if(!advanceQueue(t))render()}break;
  }
 }
 function featureSubmit(type,data){
@@ -4318,15 +4448,15 @@ function composer(){
  const part=splitComposerMaterials(materials);
  const isPending=section==='task'&&turnsFor(active()).some(pendingTurn);
  const running=section==='task'?turnsFor(active()).find(x=>!x.withdrawn&&x.phase==='running'):null;
- const sendBlocked=isPending||!models.length||!!messageEdit;
- const sendStatus=messageEdit?'请先完成或取消消息编辑':isPending?(turnsFor(active()).some(x=>x.phase==='waiting')?'请先处理待确认事项':'请先确认或拒绝计划'):!models.length?'当前组织暂无可用模型，请联系管理员':'发送';
+ const sendBlocked=(isPending&&!running)||!models.length||!!messageEdit;
+ const sendStatus=messageEdit?'请先完成或取消消息编辑':running?'加入队列':isPending?(turnsFor(active()).some(x=>x.phase==='waiting')?'请先处理待确认事项':'请先确认或拒绝计划'):!models.length?'当前组织暂无可用模型，请联系管理员':'发送';
  const expertTool=expert&&expertId!=='general'&&expert.id!=='general'?
   '<span class="composer-expert">'+tool('expert',expert.name,homeHubIcons.expert,true)+
   '<button type="button" class="expert-clear" data-action="clear-expert" data-sidebar-tooltip="移除专家" aria-label="移除专家">'+I('x',14)+'</button></span>':'';
  const modeTool=tool('mode',modeLabel(taskMode),taskMode==='直接问答'?'chat':'bolt',true);
- return '<form class="composer composer-v4 composer-v17-input" data-form="task-send"><div class="composer-surface">'+draftTools()+
+ return '<form class="composer composer-v4 composer-v17-input" data-form="task-send">'+(section==='task'&&active()?.phase!=='waiting'?queueMarkup(threadRoot(active()),running):'')+'<div class="composer-surface">'+draftTools()+
  '<div class="composer-writing">'+compactMaterialChips(part.files.filter(({f,origin})=>!f.fileId||origin==='本轮添加'))+composerPrompt(composerToolRefs(skills,part.connectors))+'<div class="composer-rich-input voice-transcript" hidden role="status"></div></div>'+
- '<div class="composer-bar"><div class="composer-left">'+tool('hub','添加工具','plus')+modeTool+expertTool+connectorStack()+'</div>'+voiceControls()+'<div class="composer-right">'+tool('model',activeModel,'',true)+composerIcon('polish','增强提示词','polishSpark')+composerIcon('voice','语音输入','voiceMic')+(running?quickIcon('cancel','停止生成','stop',running.id): '<button class="send-btn" data-send-blocked="'+sendBlocked+'" aria-label="'+(section==='task'?'发送消息':'提交任务')+'" title="'+sendStatus+'" '+(sendBlocked||!hasMessage()?'disabled':'')+'>'+I('sendArrow',17)+'</button>')+'</div></div>'+
+ '<div class="composer-bar"><div class="composer-left">'+tool('hub','添加工具','plus')+modeTool+expertTool+connectorStack()+'</div>'+voiceControls()+'<div class="composer-right">'+tool('model',activeModel,'',true)+composerIcon('polish','增强提示词','polishSpark')+composerIcon('voice','语音输入','voiceMic')+(running?quickIcon('cancel','停止生成','stop',running.id,true):'')+'<button class="send-btn" '+(running&&!hasMessage()?'hidden ':'')+' data-send-blocked="'+sendBlocked+'" aria-label="'+(section==='task'?'发送消息':'提交任务')+'" title="'+sendStatus+'" '+(sendBlocked||!hasMessage()?'disabled':'')+'>'+I('sendArrow',17)+'</button></div></div>'+
  '</div><input id="upload-file" type="file" multiple hidden><input id="image-upload" type="file" accept="image/png,image/jpeg,image/webp" hidden><div id="composer-popup">'+composerOptions()+'</div>'+
  (section==='home'?'<div class="composer-context">'+tool('workspace',conversationGroupLabel(projects.find(p=>p.name===space)?.name,localFolder),'folder',true)+'</div>':'')+(models.length?'':'<p class="composer-option-note" role="status">当前组织暂无可用模型，请联系管理员。</p>')+'</form>';
 }
@@ -4570,10 +4700,14 @@ function markViewedConversationRead(){
  save();
 }
 function historyStatus(t){
- if(turnsFor(t).some(x=>x.phase==='waiting'&&!x.withdrawn&&historyScope(x)))return {label:'待确认',content:'<span class="decision-badge">'+E(uiText('待确认'))+'</span>'};
- if(threadSchedule(t))return {label:uiText('定时任务'),content:I('clock',16)};
  const turns=turnsFor(t).filter(turn=>!turn.withdrawn);
+ const last=turns.at(-1);
+ const pending=turns.some(x=>x.phase==='waiting'&&historyScope(x))||
+   (last&&historyScope(last)&&((last.outcome==='partial'&&last.phase==='done')||(last.outcome==='limit'&&last.phase==='failed')));
+ if(pending)return {label:'待确认',content:'<span class="decision-badge">'+E(uiText('待确认'))+'</span>'};
+ if(threadSchedule(t))return {label:uiText('定时任务'),content:I('clock',16)};
  if(turns.some(turn=>turn.phase==='running'))return {label:'运行中',content:composerLoadingIcon()};
+ if(last?.phase==='failed'&&historyScope(last))return {label:uiText('执行失败'),content:'<span class="history-failure">'+I('outcomeError',16)+'</span>'};
  if(turns.some(turn=>turn.unreadUpdate))return {label:'有未读更新',content:'<span class="history-unread-dot" aria-hidden="true"></span>'};
  const date=recentTurn(t).date||'';
  return {label:date,content:E(date)};
@@ -4630,10 +4764,17 @@ function submitConversation(){
  if(!materialSubmission(rows,draft))return;
  const skills=chosenSkills();
  const authorKind=skills.length?(skills.length===1&&skills[0].creator):(root&&historyScope(root)?root.authoring?.kind:null);
- if(authorKind){creatorSubmission(draft,authorKind,root,files);return}
  const context=rows.map(({f,origin})=>f.fileId?{...f,carried:origin!=='本轮添加'}:{...f});
+ if(root&&(prior?.phase==='running'||root.messageQueue?.length)){enqueueMessage(root,context,authorKind);return}
+ if(authorKind){creatorSubmission(draft,authorKind,root,files);return}
  const carry=prior&&finished(prior)&&historyScope(prior)&&!skipPriorReply&&prior.files.every(f=>(f.fileId&&f.status==='unreadable')||context.some(x=>materialKey(x)===materialKey(f)));
  const parent=carry?{title:prior.title,body:resultText(prior),prompt:prior.prompt}:root&&root===cronPreview?{title:root.title,prompt:root.prompt,body:root.demoReply||root.prompt}:undefined;
+ if(prior?.outcome==='partial'&&/更新试点名单|负责人|截止日期/.test(draft)&&draft.trim()&&!context.length&&!skills.length){
+  const next=createTask(draft,{threadId:root.id,files:[],exactMaterials:true,sample:null});
+  if(!next)return;
+  next.demoReply=actionExample+'\n3. '+draft.trim();next.output='chat';
+  clearCurrentDraft();tasks.unshift(next);activeId=next.id;scrollNextTurn=true;launch(next);return;
+ }
  const preview=!!root&&root===cronPreview;
  startRequest(draft,{threadId:preview?undefined:root?.id,...(preview?{cronSource:root.cronSource,title:root.title}:{}),localFolder,files:context,exactMaterials:true,...(root?{sample:null,parent}:{} )});
 }
@@ -5058,6 +5199,105 @@ function sidebarPlanExample(key){
  const run=visibleCronRuns().find(r=>r.scheduled===key);
  return {id:'sidebar-plan:'+key,sidebarExample:true,scheduled:key,title:plan.name,space:plan.space,sentAt:run?.sentAt};
 }
+const fileLimitMessage='已达到文件生成使用限制，预计今天 15:00 恢复。';
+const outcomeCases={
+ success:['执行成功','试点周报','把本周试点进展整理成一份可下载的周报。','done','cronRunDone'],
+ stop:['用户主动停止','周报初稿','整理试点进展、风险和下周计划。','cancelled','cronRunStopped'],
+ failure:['执行失败','会议纪要','从集团文档中提取评审会的决议和待办。','failed','outcomeError'],
+ partial:['部分完成','行动清单','整理评审待办，标明负责人和截止日期。','done','editInfo'],
+ auth:['等待授权','读取项目文档','读取集团文档中的《试点评审纪要》，整理待办。','waiting','shield'],
+ info:['缺少必要信息','预订会议室','帮我预订一间会议室。','waiting','clock'],
+ limit:['达到使用限制','反馈摘要','把本周的试点反馈归纳成三点。','failed','clock']
+};
+const weeklyExample='本周进展\n完成办公写作和会议纪要两项验证，收集到 12 条反馈，已解决 9 条。\n\n风险与待办\n剩余 3 条与跨部门文档权限有关，暂不扩大试点范围。\n\n下周计划\n周二完成权限复测，周五根据复测结果确定扩容名单。';
+const meetingExample='评审决议\n先解决跨部门资料访问问题，复测通过后再扩大试点。\n\n行动清单\n1. 林晓负责核对权限配置，周二前完成。\n2. 陈晨负责整理复测结果，周五前提交。';
+const actionExample='1. 核对文档权限 · 林晓 · 周二前\n2. 汇总复测结果 · 陈晨 · 周五前';
+function outcomeTitle(key){
+ const [label,title]=outcomeCases[key];
+ return label+' · '+title+'（示例）';
+}
+function makeOutcome(key){
+ const [,title,prompt,phase]=outcomeCases[key];
+ const t=createTask(prompt,{title,files:[],skillRefs:[],exactMaterials:true,space:'个人工作区',sample:null,expert:'general',mode:'执行任务'});
+ if(!t)return;
+ Object.assign(t,{exampleKey:key,outcome:key,conversationTitle:outcomeTitle(key),phase,output:'chat',format:'txt'});
+ if(key==='success')Object.assign(t,{unreadUpdate:true,demoReply:weeklyExample,output:'file',format:'doc'});
+ if(key==='partial')t.demoReply=actionExample;
+ if(key==='stop')t.failure='你已停止生成，已保留初稿。';
+ if(key==='failure')t.failure='集团文档服务响应超时，未能读取评审纪要。';
+ if(key==='limit')t.failure=fileLimitMessage;
+ if(phase==='waiting')t.decision={name:key==='auth'?'集团文档服务':'会议室',auth:key==='auth',room:key==='info',index:0,answers:[]};
+ if(phase==='done')t.completedAt=t.sentAt;
+ return t;
+}
+function seedRecentOutcomes(){
+ const flag='hq-recent-outcomes-v1';
+ if(!userEnabled())return;
+ if(!get('hq-outcome-titles-v2',false)){
+  let changed=false;
+  for(const t of tasks){
+   if(t.exampleKey&&Object.hasOwn(outcomeCases,t.exampleKey)&&t.conversationTitle===outcomeCases[t.exampleKey][1]){
+    t.conversationTitle=outcomeTitle(t.exampleKey);
+    changed=true;
+   }
+  }
+  if(changed)save();
+  put('hq-outcome-titles-v2',true);
+ }
+ if(get(flag,false))return;
+ const added=[];
+ for(const key of Object.keys(outcomeCases)){
+  if(tasks.some(t=>t.exampleKey===key))continue;
+  const sample=makeOutcome(key);
+  if(!sample)return;
+  added.push(sample);
+ }
+ tasks.unshift(...added);
+ save();put(flag,true);
+}
+function quotaNotice(t){
+ if(t?.outcome!=='limit'||t.phase!=='failed'||!historyScope(t)||t.withdrawn)return '';
+ return '<section class="thread-decision quota-notice" aria-label="使用限制"><div class="quota-message" role="status">'+I('outcomeError',18)+fileLimitMessage+'</div><div class="outcome-buttons">'+act('outcome-text','查看文字版','','cron-create',t.id)+act('outcome-quota','查看额度','','cron-button',t.id)+'</div></section>';
+}
+function outcomeBody(t,latest){
+ const k=t.outcome;
+ const links=(...items)=>!latest?'':'<div class="turn-actions quick-actions message-actions" data-latest>'+items.map(([key,label,icon])=>quickIcon('outcome-'+key,label,icon,t.id,true)).join('')+'</div>';
+ const text=s=>'<div class="assistant-text">'+renderAssistantParagraphs(s)+'</div>';
+ switch(k){
+  case 'success':return text('本周收集到 12 条反馈，已解决 9 条。剩余 3 条涉及跨部门文档权限，已列入下周复测计划。');
+  case 'stop':return text(weeklyExample.split('\n\n')[0])+'<div class="outcome-note" role="status"><div class="outcome-heading">已停止生成</div></div>'+links(['retry','重新发送','regenerate'],['edit','调整要求','groupEdit']);
+  case 'failure':return '<div class="outcome-note" role="status"><div class="outcome-heading is-error">'+I('outcomeError',16)+'读取评审纪要失败</div><div class="outcome-detail">集团文档服务响应超时，请重试或直接粘贴会议内容。</div></div>'+links(['retry','重试','regenerate'],['edit','修改指令','groupEdit']);
+  case 'partial':return '<div class="assistant-text">已整理 3 项待办，其中 2 项信息完整。<strong>「更新试点名单」</strong>的负责人和截止日期仍待确认。</div>';
+  case 'auth':return text('需要你允许读取《试点评审纪要》，才能提取会议待办。');
+  case 'info':return text('请确认会议室的区域、日期、时段和参会人数。');
+  case 'limit':return latest?'':text(fileLimitMessage);
+ }
+}
+function outcomeAction(action,id){
+ const t=tasks.find(x=>x.id===id);
+ if(!t?.outcome||!historyScope(t)||t.withdrawn)return;
+ if(recentTurn(t)!==t)return;
+ if(action==='outcome-edit'){beginMessageEdit(t);return}
+ if(action==='outcome-supply'){
+  if(!draft)setInputDraft('更新试点名单：负责人王琳，截止日期为周四。');
+  $('#prompt')?.focus();return;
+ }
+ if(action==='outcome-deny'){
+  delete t.decision;delete t.outcome;t.phase='cancelled';t.failure='已拒绝授权，未读取项目文档。';save();render();return;
+ }
+ if(action==='outcome-quota'){
+  dialog('文件生成额度','<p class="dialog-note">本周期文件生成额度已用完，预计今天 15:00 恢复。文字回复仍可使用。</p>');
+  return;
+ }
+ if(action!=='outcome-text'&&blockedReason(t)){toast(blockedReason(t));return}
+ t.demoReply={stop:weeklyExample,failure:meetingExample,auth:'已模拟授权，仅使用示例资料。\n\n'+meetingExample,partial:actionExample+'\n3. 更新试点名单 · 负责人待定 · 截止日期待定',limit:'1. 会议纪要生成速度得到认可。\n2. 跨部门资料仍有权限问题。\n3. 用户希望周报支持直接下载。'}[t.outcome];
+ delete t.decision;delete t.outcome;delete t.failure;delete t.completedAt;
+ if(action==='outcome-text'){
+  t.phase='done';t.completedAt=new Date().toISOString();t.output='chat';
+  save();render();return;
+ }
+ launch(t);
+}
 function sidebarNavigation({fixedMenu=false}={}){
  const heads=conversationHeads();
  const represented=new Set(heads.map(t=>threadSchedule(t)?.id));
@@ -5137,6 +5377,7 @@ function branchChat(id){
  const first=newId();
  const copies=history.map((turn,i)=>{
   const copy=structuredClone(turn);
+  delete copy.messageQueue;delete copy.exampleKey;
   copy.id=i?newId():first;
   copy.threadId=first;
   copy.space=group?.name||'个人工作区';
@@ -5161,7 +5402,8 @@ function branchChat(id){
 }
 function turnActions(t,latest){
  return '<div class="turn-actions quick-actions message-actions"'+(latest?' data-latest':'')+'>'+
-  quickIcon('copy','复制回复','copyImage',t.id,true)+branchButton(t.id)+quickIcon('v12-regenerate','重新生成','regenerate',t.id,true)+turnTime(t)+'</div>';
+  quickIcon('copy','复制回复','copyImage',t.id,true)+branchButton(t.id)+quickIcon('v12-regenerate','重新生成','regenerate',t.id,true)+
+  (latest&&t.outcome==='partial'?quickIcon('outcome-supply','补充信息','plus',t.id,true)+quickIcon('outcome-continue','继续执行','cronPlay',t.id,true):'')+turnTime(t)+'</div>';
 }
 function artifactProductCard(a){
  const ext=attachmentFileExtension(a.name);
@@ -5219,13 +5461,15 @@ function renderTurn(t,latest){
  const final=finished(t), artifacts=turnAssets(t), sources=turnSourceRows(t);
  let body=turnStatus(t);
  if(final&&(isChat(t)||t.scheduled||t.branchText))body='<div class="assistant-text">'+renderAssistantParagraphs(resultText(t))+'</div>'+creatorCard(t);
- if(artifacts.length)body+=(artifacts.length>1?'<div class="assistant-text artifact-intro">已整理出以下试点周报及配套资料。</div>':'')+'<div class="turn-artifact-grid">'+artifacts.slice(0,4).map(artifactProductCard).join('')+'</div>';
+ if(t.outcome&&t.phase===outcomeCases[t.outcome][3])body=outcomeBody(t,latest);
+ if(artifacts.length)body+=(artifacts.length>1?'<div class="assistant-text artifact-intro">已整理出以下试点周报及配套资料。</div>':'')+'<div class="turn-artifact-grid'+(t.outcome==='partial'?' outcome-draft':'')+'">'+artifacts.slice(0,4).map(artifactProductCard).join('')+'</div>';
  else if(hasFile(t))body+='<p class="artifact-note">此产物的源资料已不可用。</p>';
  const links=(artifacts.length>4?'<button type="button" class="quick-link" data-action="v12-asset-all" data-id="'+E(t.id)+'">'+E(uiText('查看所有产物'))+' ('+artifacts.length+')'+I('sidebarHeadingChevron',15)+'</button>':'')+(sources.length?act('v12-sources',sources.length+' 个来源','link','quick-link',t.id):'');
  const userActions='<div class="quick-actions user-actions message-actions"'+(latest&&!final?' data-latest':'')+'>'+
   turnTime(t,'user')+quickIcon('v12-user-copy','复制提问','copyImage',t.id,true)+quickIcon('v12-reedit','编辑消息','groupEdit',t.id,true)+'</div>';
  const attachments=compactMaterialChips(sentFiles(t),t.id);
  const request=attachments+(messageEdit?.id===t.id?renderMessageEdit(t):(t.prompt?.trim()||t.skillName)?'<div class="user-request">'+sentPrompt(t)+'</div>'+userActions:'<div class="quick-actions user-actions message-actions">'+turnTime(t,'user')+'</div>');
+ if(!body&&t.outcome==='limit')return '<article class="conversation-turn" data-turn="'+E(t.id)+'">'+request+'</article>';
  return '<article class="conversation-turn" data-turn="'+E(t.id)+'">'+request+'<div class="assistant-heading"><strong>'+E(t.expertName||'HQ Work')+'</strong></div><div class="assistant-message">'+body+(links?'<div class="turn-meta-links">'+links+'</div>':'')+(final?turnActions(t,latest):'')+'</div></article>';
 }
 function taskPage(t){
@@ -5234,7 +5478,7 @@ function taskPage(t){
  const latest=turns.findLast(turn=>!turn.withdrawn&&historyScope(turn));
  return '<div class="task-page"><div class="task-top v12-task-top'+(plan?' cron-thread-head':'')+'"><div class="v12-task-title"><h2>'+E(plan?plan.name:root.withdrawn?'已撤回的会话':historyTitle(root))+'</h2></div><div class="spacer"></div>'+threadSearchBar()+(plan?cronThreadTools(plan):'')+(conversationFilesOpen||plan&&cronHistoryOpen?'':sidebarTooltipButton('thread-files','打开右侧面板','sidebarPanel','icon-btn thread-nav-action v12-panel-toggle'))+'</div>'+
  '<div class="thread-stage"><div class="task-stream" id="task-stream" aria-label="会话消息" tabindex="-1"><div class="thread-content">'+(plan&&root.cronSource?cronIntro(plan,root.cronSource,!latest):'')+turns.map(turn=>renderTurn(turn,turn===latest)).join('')+'</div></div>'+threadRail(turns)+'</div>'+
- '<div class="thread-composer handoff-compose"><button type="button" class="thread-jump" data-action="thread-latest" data-sidebar-tooltip aria-label="跳到最新对话" aria-controls="task-stream" hidden>'+I('down',18)+'</button>'+decisionCard(latest)+composer()+'<p class="thread-ai-notice">内容由 AI 生成，请注意核实</p></div></div>';
+ '<div class="thread-composer handoff-compose" data-thread="'+E(threadId(t))+'"><button type="button" class="thread-jump" data-action="thread-latest" data-sidebar-tooltip aria-label="跳到最新对话" aria-controls="task-stream" hidden>'+I('down',18)+'</button>'+(latest?.phase==='waiting'?'<div class="queue-paused">'+queueMarkup(root,null)+'</div>':'')+quotaNotice(latest)+decisionCard(latest)+composer()+'<p class="thread-ai-notice">内容由 AI 生成，请注意核实</p></div></div>';
 }
 
 let threadRailTimer=null,threadRailPreviewId=null;
@@ -5551,10 +5795,11 @@ function sidebarSectionHeading(id,label,action=''){
  return '<div class="nav-label sidebar-section-heading"><button type="button" class="sidebar-section-toggle" data-action="sidebar-section-toggle" data-id="'+id+'" aria-controls="sidebar-section-'+id+'" aria-expanded="'+open+'">'+label+I('sidebarHeadingChevron',15)+'</button>'+action+'</div><div id="sidebar-section-'+id+'" class="sidebar-section-content"'+(open?'':' hidden')+'>';
 }
 function recentNavigation(recent){
- const rows=recentExpanded?recent:recent.slice(0,5);
+ const limit=recent.slice(0,7).some(t=>t.exampleKey)?7:5;
+ const rows=recentExpanded?recent:recent.slice(0,limit);
  return '<section class="nav-section nav-history" aria-label="最近会话">'+sidebarSectionHeading('recent','最近',mobile?B('section-history','查找最近会话','search','icon-btn'):'')+
  rows.map(t=>recentRow(t)).join('')+
- (recent.length>5?'<button type="button" class="nav-more" data-action="toggle-recent" aria-expanded="'+recentExpanded+'">'+(recentExpanded?'收起':'查看更多<span class="nav-more-count">（'+recent.length+'）</span>')+'</button>':'')+'</div></section>';
+ (recent.length>limit?'<button type="button" class="nav-more" data-action="toggle-recent" aria-expanded="'+recentExpanded+'">'+(recentExpanded?'收起':'查看更多<span class="nav-more-count">（'+recent.length+'）</span>')+'</button>':'')+'</div></section>';
 }
 function recentRow(t){
  const {label,content}=historyStatus(t);
@@ -5587,7 +5832,7 @@ function openSidebarGroupMenu(trigger){
  const expired=plan&&cronExpired(plan);
  const actions=plan?[
   ['cron-run','立即运行','cronPlay',expired||tasks.some(t=>t.scheduled===plan.id&&t.phase==='running'&&!t.withdrawn)],
-  ['cron-toggle',plan.on?'暂停':'恢复',plan.on?'cronPause':'cronPlay',expired],
+  ['cron-toggle',plan.on?'暂停':'恢复',plan.on?'cronPause':'cronPower',expired],
   ['cron-edit','编辑','groupEdit'],
   ['group-thread-move','分组','folder'],
   ['cron-delete-task','删除','trash']
@@ -5843,6 +6088,10 @@ const panelDemoFiles=[
 ];
 function assetKey(id,index){return id+'~'+index;}
 function turnAssets(t){
+ if(t?.outcome==='partial'&&finished(t)&&historyScope(t)){
+  const preview={...t,title:'行动清单（草稿）',format:'doc',output:'file',edited:actionExample+'\n3. 更新试点名单 · 负责人待确认 · 截止日期待确认'};
+  return [{preview,owner:t,key:assetKey(t.id,0),name:fileName(preview)}];
+ }
  if(!hasFile(t)||t.withdrawn||!turnMaterialsAllowed(t))return [];
  const extra=!t.previousEdit&&(t.branchDemoFiles||['demo-weekly','demo-multi-artifacts'].includes(t.id))?panelDemoFiles:[];
  return [t,...extra.map(a=>({...t,title:a.title,format:a.format,edited:a.text,files:[]}))].map((preview,index)=>({preview,owner:t,key:assetKey(t.id,index),name:fileName(preview)}));
@@ -6413,6 +6662,7 @@ function v12Action(a,id){
   case 'v12-regenerate':
    if(!finished(t)||turnsFor(t).some(pendingTurn))break;
    if(blockedReason(t)){toast(blockedReason(t));break;}
+   if(t.outcome==='partial'&&recentTurn(t)===t){outcomeAction('outcome-continue',t.id);break}
    delete t.edited;delete t.completedAt;delete t.sharedTo;
    launch(t);break;
   default:return false;
@@ -6834,16 +7084,20 @@ function creatorCard(t){
  const entries=Object.entries(creatorFields[a.kind]).filter(([key])=>a.fields[key]);
  return '<div class="author-card"><strong>'+creatorKinds[a.kind].label+'草稿</strong><dl>'+entries.map(([key,[label]])=>'<dt>'+E(label)+'</dt><dd>'+E(a.fields[key])+'</dd>').join('')+'</dl>'+act('v16-save-author','保存到我的'+creatorKinds[a.kind].label,'check','primary',t.id)+'</div>';
 }
-function creatorSubmission(request,kind,current,attachments){
- const all=current?turnsFor(current):[],thread=all.filter(x=>x.authoring&&!x.withdrawn);
- if(all.some(t=>t.authoring?.savedId)){toast('这项资源已保存。如需另建，请从资源页发起。');return}
+function creatorSettings(request,kind,all){
+ const thread=all.filter(x=>x.authoring?.kind===kind&&!x.withdrawn);
  const spec=creatorKinds[kind], prior=thread.at(-1)?.authoring.fields||{}, next=creatorFieldsFrom(kind,request);
  const missing=creatorMissing(kind,prior);
  if(!Object.keys(next).length&&missing.length===1&&!/[：:〔〕]/.test(request))next[missing[0]]=request.trim().slice(0,6000);
  const fields={...prior,...next};
+ return {output:'chat',format:'txt',authoring:{kind,fields},expertName:'HQ Work · '+spec.name};
+}
+function creatorSubmission(request,kind,current,attachments){
+ const all=current?turnsFor(current):[],spec=creatorKinds[kind];
+ if(all.some(t=>t.authoring?.savedId)){toast('这项资源已保存。如需另建，请从资源页发起。');return}
  const t=createTask(request,{title:spec.name,threadId:current?threadId(current):undefined,skillId:spec.id,mode:'执行任务',sample:null,space:'个人工作区',files:structuredClone(attachments),exactMaterials:true});
  if(!t)return;
- Object.assign(t,{output:'chat',format:'txt',authoring:{kind,fields},expertName:'HQ Work · '+spec.name});
+ Object.assign(t,creatorSettings(request,kind,all));
  clearCurrentDraft();tasks.unshift(t);activeId=t.id;section='task';draft='';files=[];sample=null;selectedSkills=[];scrollNextTurn=true;launch(t);
 }
 function saveCreator(t){
@@ -7095,7 +7349,7 @@ function resizeHomePrompt(){
 function patchDraftButtons(){
  resizeHomePrompt();
  const send=$('.handoff-compose .send-btn');
- if(send)send.disabled=send.dataset.sendBlocked==='true'||!hasMessage();
+ if(send){send.disabled=send.dataset.sendBlocked==='true'||!hasMessage();send.hidden=!!send.parentElement.querySelector('[data-action=cancel]')&&!hasMessage()}
  const status=$('#v17-draft-persist');if(status)status.hidden=!draftStorageBlocked;
 }
 function usePromptExample(category,index){
@@ -8128,8 +8382,10 @@ function cronThreadTools(s){
  const id=String(s.id),expanded=cronHistoryOpen&&!conversationFilesOpen;
  const busy=tasks.some(t=>t.scheduled===s.id&&t.phase==='running'&&!t.withdrawn);
  return '<details class="cron-menu"><summary class="icon-btn thread-nav-action" data-sidebar-tooltip aria-label="更多">'+I('dots',18)+'</summary><div class="cron-pop">'+
-  cronMenuButton('run','立即运行',id,'cronPlay',busy||cronExpired(s))+cronMenuButton('edit','编辑',id,'groupEdit')+'</div></details>'+
-  cronToggleControl(s)+'<button type="button" class="icon-btn thread-nav-action" data-action="cron-history-panel" aria-pressed="'+expanded+'" data-sidebar-tooltip aria-label="'+(expanded?'收起运行记录':'展开运行记录')+'">'+I('clock',18)+'</button>';
+  cronMenuButton('run','立即运行',id,'cronPlay',busy||cronExpired(s))+
+  cronMenuButton('toggle',s.on?'暂停':'开启',id,s.on?'cronPause':'cronPower',cronExpired(s))+
+  cronMenuButton('edit','编辑',id,'groupEdit')+'</div></details>'+
+  '<button type="button" class="icon-btn thread-nav-action" data-action="cron-history-panel" aria-pressed="'+expanded+'" data-sidebar-tooltip aria-label="'+(expanded?'收起运行记录':'展开运行记录')+'">'+I('clock',18)+'</button>';
 }
 function cronHistoryDate(raw){
  const d=new Date(raw),p=shanghaiParts(d);
@@ -8327,4 +8583,12 @@ document.addEventListener('click',e=>{
 });
 $('#dialog').addEventListener('close',()=>{cronEditor=null;$('#dialog').classList.remove('cron-dialog')});
 
-installCronPlanExamples();installCronScrollExamples();applyAppearance();applySidebarWidth();open=true;maximized=true;restoreDraft();renderHost();</script></body></html>
+installCronPlanExamples();installCronScrollExamples();applyAppearance();applySidebarWidth();open=true;maximized=true;restoreDraft();seedRecentOutcomes();renderHost();
+function showLinkedOutcome(){
+ const key=location.hash.slice(1);
+ if(!Object.hasOwn(outcomeCases,key))return;
+ const t=tasks.find(x=>x.exampleKey===key&&!x.archivedAt&&!x.withdrawn&&historyScope(x));
+ if(t)showTask(t.id);
+}
+window.addEventListener('hashchange',showLinkedOutcome);
+showLinkedOutcome();</script></body></html>
